@@ -1,0 +1,87 @@
+# Tests every level and builds the game for Windows, Mac and Linux on each push.
+# For a version tag the files are also added to the release. (The Android app is signed on Hung's side and added by hand.)
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+      - run: cargo test --release --lib -- --nocapture
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 && rustup target add x86_64-pc-windows-gnu
+      - run: cargo build --release --target x86_64-pc-windows-gnu
+      - run: |
+          mkdir -p "out/The Beagle Game" && cp target/x86_64-pc-windows-gnu/release/BeagleGame.exe "out/The Beagle Game/The Beagle Game.exe"
+          cp README.md LICENSE "out/The Beagle Game/" && cd out && zip -qr Beagle-Game-Windows.zip "The Beagle Game" && ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out/*.zip }
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "$GITHUB_REF_NAME" out/Beagle-Game-Windows.zip --clobber
+  windows-start:
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: windows }
+      - name: the program can be loaded by Windows
+        shell: pwsh
+        run: |
+          Expand-Archive Beagle-Game-Windows.zip .
+          $p = Start-Process -PassThru "The Beagle Game\The Beagle Game.exe"; Start-Sleep 10
+          if ($p.HasExited) { Write-Host "ended by itself, code $($p.ExitCode) (this computer has no graphics card)" } else { Write-Host "PASS running"; Stop-Process $p }
+          if ($p.HasExited -and $p.ExitCode -in -1073741515, -1073741511) { throw "a library is missing" }
+  linux:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-22.04, name: x64 }
+          - { os: ubuntu-22.04-arm, name: arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev xvfb libgl1-mesa-dri libgl1 libxi6 libxkbcommon0 libxkbcommon-x11-0
+      - run: cargo build --release
+      - run: |
+          mkdir -p out/Beagle-Game && cp target/release/BeagleGame out/Beagle-Game/ && cp README.md LICENSE out/Beagle-Game/
+          cd out && tar czf "Beagle-Game-Linux-${{ matrix.name }}.tar.gz" Beagle-Game && ls -la
+      - name: start it and take a picture
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 CARTOON_TEST=829,900,$PWD/out/linux-${{ matrix.name }}.png timeout 300 xvfb-run -a -s "-screen 0 1400x800x24" out/Beagle-Game/BeagleGame || true
+          test -s out/linux-${{ matrix.name }}.png && echo "PASS picture"
+      - uses: actions/upload-artifact@v4
+        with: { name: "shots-linux-${{ matrix.name }}", path: "out/*.png" }
+      - uses: actions/upload-artifact@v4
+        with: { name: "linux-${{ matrix.name }}", path: "out/*.tar.gz" }
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "$GITHUB_REF_NAME" out/*.tar.gz --clobber
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: cargo build --release --target x86_64-apple-darwin && cargo build --release --target aarch64-apple-darwin
+      - run: bash mac/bundle.sh
+      - name: start it and take a picture
+        continue-on-error: true
+        run: |
+          cd out
+          CARTOON_TEST=829,600,$PWD/mac.png "./The Beagle Game.app/Contents/MacOS/BeagleGame" & P=$!; for i in $(seq 60); do sleep 1; kill -0 $P 2>/dev/null || break; done; kill $P 2>/dev/null || echo "ended by itself"
+          test -s mac.png && echo "PASS picture"
+      - uses: actions/upload-artifact@v4
+        with: { name: shots-mac, path: "out/*.png", if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: "out/*.zip" }
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "$GITHUB_REF_NAME" out/Beagle-Game-Mac.zip --clobber

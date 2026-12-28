@@ -1,0 +1,365 @@
+Sausage Heist	Крадци на наденички
+Brave Dad	Смелият татко
+Warm Blanket	Топлото одеяло
+Jenny Fan	Джени Вентилатора
+Zoomies!	Бегом!
+Family Adventure	Семейно приключение
+Bath Day	Ден за къпане
+Tết Road Trip	Пътуване за Тет
+Pull Together	Дърпаме заедно
+Dinner Time	Време за вечеря
+Night of the Storm	Нощта на бурята
+Beagle Choir	Хор на бигълите
+Winnie can smell a sausage three rooms away.	Winnie подушва наденичка през три стаи.
+Snoopy keeps the family safe while they nap.	Snoopy пази семейството, докато дреме.
+Joy makes the cold floor warm and cuddles everybody.	Joy топли студения под и прегръща всички.
+Jenny's tail spins like a fan. So she can fly!	Опашката на Jenny се върти като вентилатор. Затова лети!
+Puppy never walks. Puppy runs!	Puppy никога не ходи. Puppy тича!
+Each one can do something special. Nobody stays behind.	Всеки умее нещо специално. Никой не остава назад.
+Five muddy dogs, two towels. Run to the garden!	Пет кални кучета, две кърпи. Бягай в градината!
+Find a seat for everybody, then drive! Every dog has a power.	Намери място за всички и потегляй! Всяко куче има сила.
+Just enough strength, and let the tired ones rest.	Точно толкова сила, а уморените почиват.
+Food falls from the table. Everybody gets a share.	Храна пада от масата. Има за всички.
+The lights are out. Joy looks for her family.	Токът спря. Joy търси семейството си.
+Five dogs sing 30 famous songs.	Пет кучета пеят 30 известни песни.
+The father	Бащата
+Big and strong.	Голям и силен.
+Guards the whole pack.	Пази цялата глутница.
+Joy's husband.	Съпругът на Joy.
+The mother	Майката
+Small and very sweet.	Малка и много мила.
+Loves to be cuddled.	Обича да я гушкат.
+Snoopy's wife.	Съпругата на Snoopy.
+Child of Snoopy and Joy	Дете на Snoopy и Joy
+Medium size, big belly.	Среден ръст, голям корем.
+Steals food first,	Първо краде храна,
+asks later.	после пита.
+Daughter, and Puppy's mum	Дъщеря и мама на Puppy
+Small, called Jenny Fan:	Малка, наричана Jenny Fan:
+her tail spins	опашката ѝ се върти
+like a fan.	като вентилатор.
+Jenny's little girl	Малкото момиче на Jenny
+The smallest one.	Най-малката.
+Very naughty,	Много палава,
+runs everywhere.	тича навсякъде.
+Sharing makes it taste better.	Споделено е по-вкусно.
+A full belly, a happy heart.	Пълен корем, щастливо сърце.
+Nobody should be hungry.	Никой не бива да е гладен.
+They scold us, and love us.	Карат ни се и ни обичат.
+Strong means gentle, too.	Силен значи и нежен.
+There is room for one more.	Винаги има място за още един.
+Sleep well, I am here.	Спи спокойно, тук съм.
+Not every stranger is an enemy.	Не всеки непознат е враг.
+A cuddle helps.	Прегръдката помага.
+Everybody is warm now.	Сега на всички им е топло.
+Nobody was forgotten.	Никой не беше забравен.
+Love grows when you give it.	Любовта расте, когато я даваш.
+Home again, little ones.	Отново у дома, малки мои.
+Small wings, big thanks.	Малки крила, голямо благодаря.
+We carry each other.	Носим се един друг.
+Every mother knows this joy.	Всяка майка познава тази радост.
+Half for you, half for me.	Половината за теб, половината за мен.
+A new friend!	Нов приятел!
+Fall down, get up, wag your tail.	Паднеш, станеш, махнеш с опашка.
+Mum is waiting with a hug.	Мама чака с прегръдка.
+Nobody stays behind.	Никой не остава назад.
+Together we can do it.	Заедно можем.
+Everybody is needed.	Всеки е нужен.
+Home is where the pack is.	Домът е там, където е глутницата.
+Five clean dogs, one towel.	Пет чисти кучета, една кърпа.
+Wet, warm and loved.	Мокри, стоплени и обичани.
+They laughed all evening.	Смяха се цяла вечер.
+Mud today, bath tomorrow.	Днес кал, утре баня.
+Everybody sits well. Let us go!	Всички седят добре. Да тръгваме!
+The best place is beside you.	Най-хубавото място е до теб.
+We listen to every wish.	Чуваме всяко желание.
+Happy New Year, family!	Честита Нова година, семейство!
+Small ones help, too.	И малките помагат.
+Rest, friend. I will pull.	Почини си, приятелю. Аз ще дърпам.
+One rope, one heart.	Едно въже, едно сърце.
+Thank you, dogs!	Благодарим ви, кучета!
+There is enough for everybody.	Има за всички.
+Even Winnie shared.	Дори Winnie сподели.
+The guest eats first.	Гостът яде пръв.
+Good food, good family.	Добра храна, добро семейство.
+All together, not afraid.	Всички заедно, без страх.
+I will always look for you.	Винаги ще те търся.
+The storm is outside. We are inside.	Бурята е навън. Ние сме вътре.
+A small light is enough.	Малка светлинка стига.
+Sleep well, everybody.	Спете спокойно, всички.
+Every voice is needed.	Всеки глас е нужен.
+The moon is listening.	Луната слуша.
+What a beautiful song!	Каква красива песен!
+All sausages are safe	Всички наденички са наши
+Never caught	Нито веднъж хванати
+Shared with a hungry friend	Споделено с гладен приятел
+The family slept	Семейството поспа
+At least 4 hearts left	Останаха поне 4 сърца
+Every lonely friend is home	Всички самотни приятели са у дома
+Everybody is warm	На всички им е топло
+Without a hint	Без подсказка
+Only a few steps back	Само няколко крачки назад
+All chicks are home	Всички пиленца са у дома
+Before sunset	Преди залез
+No bump with a bee	Без сблъсък с пчела
+Puppy reached her mum	Puppy стигна до мама
+Never tripped	Нито едно спъване
+Enough biscuits to share	Достатъчно бисквити за споделяне
+All five are home	И петимата са у дома
+The lost friend came along	Изгубеният приятел дойде с нас
+All three biscuits found	Намерени са трите бисквити
+Three dogs in the garden	Три кучета в градината
+All five in the garden	И петимата в градината
+Found the rubber duck	Намерено гумено пате
+We arrived	Пристигнахме
+At most one bump	Най-много един удар
+Took a lonely friend along	Взехме самотен приятел
+We made it	Успяхме
+The rope never slipped	Въжето не се изплъзна
+Nobody was too tired	Никой не се преумори
+All five have eaten	И петимата ядоха
+Nothing bad was eaten	Нищо вредно не беше изядено
+The guest has eaten, too	И гостът яде
+The family is together	Семейството е заедно
+Joy was never too afraid	Joy не се уплаши твърде много
+Found the kitten, too	Намерено е и котето
+Half of the notes	Половината ноти
+Three quarters	Три четвърти
+Almost every note	Почти всички ноти
+Hmm…?	Хм…?
+Who is there?	Кой е там?
+Winnie! My sausages!	Winnie! Наденичките ми!
+Naughty dogs! Come here!	Палави кучета! Елате тук!
+Winnie smells sausages!	Winnie подушва наденички!
+Puppy comes too!	И Puppy идва!
+Jenny comes too!	И Jenny идва!
+Joy comes too!	И Joy идва!
+Even dad Snoopy comes!	Дори татко Snoopy идва!
+Arrow keys, or hold mouse or finger, to walk. Bring the sausages to the basket!	Стрелки или задръж мишката или пръста, за да вървиш. Носи наденичките в коша!
+"Hmm…?" means STOP, or hide under a table!	„Хм…?“ значи СТОП или се скрий под масата!
+A hungry friend sits at the door. Bring one sausage!	На вратата седи гладен приятел. Занеси му една наденичка!
+Cooking: stay out of the yellow light. That is what they see.	Готвят: пази се от жълтата светлина. Там виждат.
+Watching TV: when the adverts come, they look around!	Гледат телевизия: при реклами се оглеждат!
+Squeaky toys make them turn their head.	Пискливите играчки ги карат да се обърнат.
+Cleaning: they walk all around. Sneak behind the broom!	Чистят: ходят навсякъде. Промъкни се зад метлата!
+A butterfly!	Пеперуда!
+Thunder! Daddy, stay with us!	Гръм! Тате, остани при нас!
+WOOF!	БАУ!
+Run into the crows to bark them away!	Тичай към враните и ги прогони с лай!
+Somebody lonely? Go close, then lead them slowly to the blanket.	Някой е самотен? Приближи се и бавно го заведи до одеялото.
+Monkeys never run straight.	Маймуните никога не тичат направо.
+Puppy likes to run away. Bring her back!	Puppy обича да бяга. Върни я!
+A goose needs two barks.	За гъската трябват два лая.
+When thunder comes, be with your family on the blanket.	Когато гърми, бъди при семейството на одеялото.
+Friends home	Приятели у дома
+Warm all the tiles first!	Първо стопли всички плочки!
+First, cuddle number	Първо прегърни номер
+Back	Назад
+Hint	Подсказка
+This way does not work. Go back a bit!	Така не става. Върни се малко!
+Step on every cold tile once. The last one is a sad friend: cuddle!	Стъпи веднъж на всяка студена плочка. Накрая има тъжен приятел: прегърни го!
+Drag your finger, or use the arrow keys. Z goes one step back.	Плъзгай пръст или ползвай стрелките. Z е крачка назад.
+Cuddle the friends in order: 1, 2, 3…	Прегръщай приятелите поред: 1, 2, 3…
+peep!	пи!
+Phew… my tail is tired	Уф… опашката ми се умори
+Hold Up (or Space, or a finger above Jenny) and her tail spins: she flies!	Задръж Нагоре (или Интервал, или пръст над Jenny): опашката се върти и тя лети!
+Pick up the fallen baby birds and bring them to the nest.	Вдигни падналите птиченца и ги занеси в гнездото.
+The tail gets tired. Rest on the ground or on a branch.	Опашката се уморява. Почивай на земята или на клон.
+Bees are only busy. Do not bump into them!	Пчелите просто работят. Не се блъскай в тях!
+The wind pushes. Use it!	Вятърът бута. Използвай го!
+Jenny is stronger now: she can carry two.	Jenny е по-силна: вече носи две.
+Rain makes the tail wet and tired.	Дъждът мокри и уморява опашката.
+For you!	За теб!
+I only have a little…	Имам само малко…
+Jump: Space, Up, or tap the right side. Hold for a higher jump.	Скок: Интервал, Нагоре или докосни вдясно. Задръж за по-висок скок.
+Collect biscuits. Somebody hungry waits at the end.	Събирай бисквити. Накрая чака някой гладен.
+Slide: Down, or hold the left side.	Плъзгане: Надолу или задръж вляво.
+Tall books: hold the jump!	Високи книги: задръж скока!
+Look out, rolling balls!	Внимавай, търкалящи се топки!
+THE BEAGLE GAME	СЕМЕЙСТВО БИГЪЛ
+All five together: 7 games	Петимата заедно: 7 игри
+Our family	Нашето семейство
+More games	Още игри
+Quit	Изход
+new friend	нов приятел
+Home	У дома
+Never mind. Come here!	Нищо. Ела тук!
+First a hug, then we try again.	Първо прегръдка, после пак.
+Try again	Опитай пак
+List	Списък
+All five together	Петимата заедно
+pushes boxes	бута
+calms friends	успокоява
+digs up keys	копае
+flies over water	лети
+fits in holes	малка
+I cannot go there!	Не мога да отида там!
+I am scared…	Страх ме е…
+I can help now!	Сега мога да помогна!
+Joy, comfort the scared friend at the door. Click a dog, then where to go (or arrow keys, Tab).	Joy, утеши уплашения приятел на вратата. Щракни куче, после къде да иде (или стрелки, Tab).
+Winnie smells a key under the ground. Walk onto the star!	Winnie подушва ключ под земята. Иди на звездата!
+Snoopy is strong: push the box into the water, then everybody can cross.	Snoopy е силен: бутни кутията във водата и всички ще минат.
+Jenny flies over the water to the button A. It opens gate A.	Jenny лети над водата до бутон A. Той отваря порта A.
+Only Puppy is small enough for the hole in the log.	Само Puppy минава през дупката в дънера.
+Everybody is needed. Find the way home for all five!	Всеки е нужен. Заведи и петимата у дома!
+Not that way!	Не натам!
+Got you! Into the bath!	Хванах те! Във ваната!
+Snoopy is too heavy to lift!	Snoopy е твърде тежък!
+Run up into the garden! Keep away from towels and buckets.	Тичай нагоре в градината! Пази се от кърпи и кофи.
+People slow down when they see sweet Joy.	Хората забавят крачка, щом видят милата Joy.
+Snoopy is heavy: the first time they cannot lift him.	Snoopy е тежък: първия път не могат да го вдигнат.
+Jenny's fan blows the bubbles away.	Вентилаторът на Jenny издухва мехурите.
+Puppy is the smallest and the fastest.	Puppy е най-малка и най-бърза.
+Find the lost rubber duck, too.	Намери и гуменото пате.
+And in the evening: five clean dogs!	А вечерта: пет чисти кучета!
+Dragon Bridge	Драконовият мост
+Tết is coming. "Nobody should be alone," says Joy. So the family starts the car.	Идва Тет. „Никой не бива да е сам“, казва Joy. И семейството пали колата.
+Marble Mountains	Мраморните планини
+At the foot of the mountain somebody waits for a bus that never comes.	В полите на планината някой чака автобус, който никога не идва.
+Trà Quế gardens	Градините на Ча Куе
+The farmers give fresh herbs for the Tết table. Winnie wants sausages.	Селяните подаряват подправки за празничната трапеза. Winnie иска наденички.
+Hội An	Хой Ан
+Lanterns everywhere! Under the smallest one sits a small friend.	Навсякъде фенери! Под най-малкия седи малък приятел.
+Cẩm Thanh palms	Палмите на Кам Тан
+The round boats are sleeping. Somebody is afraid of the water.	Кръглите лодки спят. Някой се страхува от водата.
+Tam Kỳ	Там Ки
+The village painted its walls. One picture looks just like Snoopy.	Селото изрисува стените си. Една рисунка е същият Snoopy.
+Sa Kỳ harbour	Пристанище Са Ки
+The last ship has left. Somebody missed it.	Последният кораб замина. Някой го изпусна.
+Quy Nhơn	Куи Нон
+Puppy sees the sea and wants to drink it all.	Puppy вижда морето и иска да го изпие цялото.
+Gành Đá Đĩa	Ган Да Диа
+Stones like honeycomb! Jenny looks for the bees.	Камъни като пчелна пита! Jenny търси пчелите.
+Tuy Hoà	Туи Хоа
+Wide rice fields, and one small lost voice in the middle.	Широки оризища, а по средата едно изгубено гласче.
+Nha Trang	Ня Чанг
+A postcard for Grandma: "We bring guests. Many guests."	Картичка за баба: „Водим гости. Много гости.“
+Đà Lạt	Да Лат
+It is cold here. Joy shares her blanket.	Тук е студено. Joy споделя одеялото си.
+The flower farm	Цветната ферма
+They choose flowers for the house. Winnie eats one.	Избират цветя за вкъщи. Winnie изяжда едно.
+The tea hill	Чаеният хълм
+Tea for Grandma, and a rest for tired feet.	Чай за баба и почивка за уморените лапи.
+Buôn Ma Thuột	Буон Ма Туот
+It smells of coffee. Nobody can sleep, so they sing.	Мирише на кафе. Никой не може да заспи и всички пеят.
+Pleiku lake	Езерото Плейку
+The lake is as clear as an eye. It sees who is lonely.	Езерото е ясно като око. То вижда кой е самотен.
+Kon Tum	Кон Тум
+Children wave at the wooden church. Snoopy waves back.	Деца махат до дървената църква. Snoopy им маха.
+Măng Đen	Манг Ден
+Fog between the pines. Good that Winnie has a nose.	Мъгла между боровете. Добре, че Winnie има нос.
+The mountain road	Планинският път
+A long road. They tell each other stories.	Дълъг път. Разказват си истории.
+Phong Nha	Фон Ня
+In the big cave every bark comes back three times.	В голямата пещера всеки лай се връща три пъти.
+The village market	Селският пазар
+Sticky rice, leaves and string: now they can make bánh chưng.	Ориз, листа и връв: вече могат да направят бан чунг.
+Huế	Хюе
+The old palace is quiet. One guest has nowhere to go.	Старият дворец е тих. Един гост няма къде да иде.
+Perfume River	Ароматната река
+They let a paper boat go, with a wish for everybody.	Пускат хартиена лодка с пожелание за всички.
+Bạch Mã forest	Гората Бак Ма
+Rain on the leaves. The car is full, but there is always room.	Дъжд по листата. Колата е пълна, но място винаги има.
+Lập An lagoon	Лагуната Лап Ан
+The mountains look into the water like a mirror.	Планините се оглеждат във водата.
+Lăng Cô	Ланг Ко
+One more hill, then the sea of home.	Още един хълм и морето на дома.
+Hải Vân Pass	Проходът Хай Ван
+Above the clouds! Jenny thinks the car is flying already.	Над облаците! Jenny мисли, че колата вече лети.
+Mỹ Khê beach	Плажът Ми Ке
+Everybody must wash their paws before Tết.	Преди Тет всички си мият лапите.
+The night market	Нощният пазар
+A peach tree on the roof, and lucky money in every pocket.	Праскова на покрива и пари за късмет във всеки джоб.
+Home for Tết	У дома за Тет
+Grandma opens the door. She counts the guests and laughs: "Come in, all of you!"	Баба отваря вратата, брои гостите и се смее: „Влизайте, влизайте всички!“
+Woof!	Бау!
+Calm	Покой
+Sniff	Нюх
+Fly	Полет
+Zoom	Турбо
+{a} wants to sit beside {b}	{a} иска да седи до {b}
+{a} not beside {b}	{a} да не е до {b}
+{a} wants a window	{a} иска до прозореца
+{a} wants the middle	{a} иска в средата
+{a} wants the front row	{a} иска на първия ред
+{a} wants the back row	{a} иска на задния ред
+{a} must not sit beside the food	{a} не бива да е до храната
+Click to go on	Щракни за напред
+Thank you for taking me along!	Благодаря, че ме взехте!
+Happy New Year, everybody!	Честита Нова година на всички!
+We are here!	Пристигнахме!
+Come with us!	Ела с нас!
+A short break. Everybody stretches their legs.	Кратка почивка. Всички се разтъпкват.
+honk!	бип!
+{a}, help us!	{a}, помогни ни!
+Up and down: steer. Right: faster, left: slower. Keys 1 to 5 or a click: the dog's power.	Нагоре и надолу: волан. Надясно: по-бързо, наляво: по-бавно. Клавиши 1 до 5 или щракване: силата на кучето.
+Somebody alone at the roadside? Drive close to pick them up.	Някой е сам край пътя? Мини близо, за да го вземеш.
+The road is broken! Jenny's fan lifts the car.	Пътят е прекъснат! Вентилаторът на Jenny вдига колата.
+Everybody honks before Tết. Joy calms them down.	Преди Тет всички свирят с клаксони. Joy ги успокоява.
+Hay on the road! With Puppy the car races right through.	Сено на пътя! С Puppy колата минава направо през него.
+In the fog, Winnie smells the way.	В мъглата Winnie подушва пътя.
+Dogs in the front row are ready again sooner.	Кучетата на първия ред са готови по-бързо.
+Wishes	Желания
+Click two seats to swap them. A heart means the wish is fulfilled.	Щракни две места, за да ги размениш. Сърце: желанието е изпълнено.
+Beside = left, right, in front or behind.	До = вляво, вдясно, отпред или отзад.
+Everybody is happy. Off we go!	Всички са доволни. Тръгваме!
+so tired…	толкова съм уморен…
+Weight	Тежест
+Strength	Сила
+Everybody rests	Всички почиват
+Too weak!	Твърде слабо!
+Just right!	Точно така!
+Too strong, the rope slips!	Твърде силно, въжето се хлъзга!
+Click the dogs who should pull. The strength must be the weight, or up to 2 more.	Щракни кучетата, които да дърпат. Силата трябва да е колкото тежестта или най-много с 2 повече.
+Pulling makes tired (green bar). Take turns!	Дърпането уморява (зелената лента). Редувайте се!
+Thank you, all of you!	Благодаря на всички ви!
+guest	гост
+Yuck!	Пфу!
+Move left and right. Each dog needs food in its own bowl.	Движи се наляво и надясно. Всяко куче яде от своята купа.
+Crossed-out food is bad for dogs: chocolate, onion, chili, grapes!	Зачеркнатата храна вреди на кучетата: шоколад, лук, чили, грозде!
+When a bowl is full, let the others eat. The guest, too!	Пълна ли е купата, остави другите да ядат. И госта!
+You come with us!	Ти идваш с нас!
+Too dark! Quick, to the bed!	Много е тъмно! Бързо в леглото!
+meow…	мяу…
+awooo…	ауу…
+Everybody is here. Back to bed!	Всички са тук. Обратно в леглото!
+Arrow keys, or hold the mouse or a finger. Find your family by their voices.	Стрелки или задръж мишката или пръста. Намери семейството по гласовете.
+Courage gets smaller in the dark. Candles and the bed bring it back.	В тъмното смелостта намалява. Свещите и леглото я връщат.
+All together. Not afraid any more.	Всички заедно. Вече без страх.
+in a row!	поред!
+When a bubble reaches the ring, tap that dog. Keys 1 to 5, mouse or finger.	Щом мехурът стигне кръга, докосни кучето. Клавиши 1 до 5, мишка или пръст.
+Sound on	Звук вкл.
+Sound off	Звук изкл.
+Paused	Пауза
+Continue	Продължи
+Start again	Започни отново
+Level list	Списък с нива
+Again	Пак
+The end!	Край!
+Next	Напред
+Let's go	Хайде
+Twinkle, Twinkle, Little Star	Блести, звездичке
+Mary Had a Little Lamb	Мери имаше агънце
+Brother Jacques	Братко Яков
+London Bridge	Лондонският мост
+Happy Birthday	Честит рожден ден
+Row, Row, Row Your Boat	Греби, греби лодката
+Old MacDonald Had a Farm	Старият Макдоналд
+By the Light of the Moon	На лунна светлина
+Lullaby (Brahms)	Приспивна песен (Брамс)
+Jingle Bells	Звънчета звънят
+Silent Night	Тиха нощ
+We Wish You a Merry Christmas	Весела Коледа
+Auld Lang Syne	Старото приятелство
+Ode to Joy	Ода на радостта
+Joy to the World	Радвай се, свят
+O Christmas Tree	О, елхово дърво
+Wedding March (Here Comes the Bride)	Сватбен марш
+Greensleeves	Зелените ръкави
+Swan Lake (Tchaikovsky)	Лебедово езеро (Чайковски)
+Spring (Vivaldi)	Пролет (Вивалди)
+For Elise (Beethoven)	За Елиза (Бетовен)
+A Little Night Music (Mozart)	Малка нощна музика (Моцарт)
+The Blue Danube (Strauss)	На хубавия син Дунав (Щраус)
+Can-can (Offenbach)	Канкан (Офенбах)
+Language	Език

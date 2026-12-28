@@ -1,0 +1,371 @@
+Sausage Heist	ソーセージどろぼう
+Brave Dad	ゆうかんなパパ
+Warm Blanket	あったか毛布
+Jenny Fan	せんぷうきジェニー
+Zoomies!	ダッシュ！
+Family Adventure	家族の大ぼうけん
+Bath Day	おふろの日
+Tết Road Trip	テトのドライブ
+Pull Together	みんなで引っぱれ
+Dinner Time	ばんごはん
+Night of the Storm	あらしの夜
+Beagle Choir	ビーグル合唱団
+Winnie can smell a sausage three rooms away.	Winnie は三つ先の部屋のソーセージもかぎつけます。
+Snoopy keeps the family safe while they nap.	Snoopy はお昼寝中の家族を守ります。
+Joy makes the cold floor warm and cuddles everybody.	Joy は冷たい床をあたため、みんなをぎゅっとします。
+Jenny's tail spins like a fan. So she can fly!	Jenny のしっぽは扇風機みたいに回る。だから飛べる！
+Puppy never walks. Puppy runs!	Puppy は歩かない。いつも走る！
+Each one can do something special. Nobody stays behind.	みんな特別なことができる。だれも置いていかない。
+Five muddy dogs, two towels. Run to the garden!	どろんこ犬が5匹、タオルは2枚。庭へ走れ！
+Find a seat for everybody, then drive! Every dog has a power.	みんなの席を決めて、さあ運転！ どの犬にも力がある。
+Just enough strength, and let the tired ones rest.	ちょうどいい力で。疲れた子は休ませて。
+Food falls from the table. Everybody gets a share.	テーブルから食べ物が落ちてくる。みんなで分けよう。
+The lights are out. Joy looks for her family.	停電だ。Joy が家族をさがします。
+Five dogs sing 30 famous songs.	5匹が歌う名曲30曲。
+The father	お父さん
+Big and strong.	大きくて強い。
+Guards the whole pack.	群れを守る。
+Joy's husband.	Joy の夫。
+The mother	お母さん
+Small and very sweet.	小さくてとてもやさしい。
+Loves to be cuddled.	抱っこが大好き。
+Snoopy's wife.	Snoopy の妻。
+Child of Snoopy and Joy	Snoopy と Joy の子ども
+Medium size, big belly.	中くらいで、おなかが大きい。
+Steals food first,	まず食べ物を盗んで、
+asks later.	あとで聞く。
+Daughter, and Puppy's mum	娘で、Puppy のママ
+Small, called Jenny Fan:	あだ名はジェニー・ファン：
+her tail spins	しっぽが回る、
+like a fan.	扇風機みたいに。
+Jenny's little girl	Jenny の小さな娘
+The smallest one.	いちばん小さい。
+Very naughty,	とてもいたずらで、
+runs everywhere.	どこでも走る。
+Sharing makes it taste better.	分け合うともっとおいしい。
+A full belly, a happy heart.	おなかいっぱい、心もしあわせ。
+Nobody should be hungry.	だれもおなかをすかせませんように。
+They scold us, and love us.	しかるけど、愛してくれる。
+Strong means gentle, too.	強いとは、やさしいこと。
+There is room for one more.	もうひとり分、場所はあるよ。
+Sleep well, I am here.	おやすみ、ここにいるよ。
+Not every stranger is an enemy.	知らない人がみんな敵とはかぎらない。
+A cuddle helps.	ぎゅっとすれば元気になる。
+Everybody is warm now.	みんなあったかくなった。
+Nobody was forgotten.	だれも忘れられなかった。
+Love grows when you give it.	愛はあげるほど育つ。
+Home again, little ones.	おかえり、小さな子たち。
+Small wings, big thanks.	小さな羽で、大きなありがとう。
+We carry each other.	ささえ合っていこう。
+Every mother knows this joy.	母ならみんな知っている喜び。
+Half for you, half for me.	半分はきみに、半分はぼくに。
+A new friend!	新しい友だち！
+Fall down, get up, wag your tail.	ころんだら、立って、しっぽをふろう。
+Mum is waiting with a hug.	ママが抱っこで待ってるよ。
+Nobody stays behind.	だれも置いていかない。
+Together we can do it.	いっしょならできる。
+Everybody is needed.	みんなが必要。
+Home is where the pack is.	群れのいる所が、わが家。
+Five clean dogs, one towel.	きれいな犬5匹、タオル1枚。
+Wet, warm and loved.	ぬれて、あったかくて、愛されて。
+They laughed all evening.	みんな一晩中笑った。
+Mud today, bath tomorrow.	今日はどろ、明日はおふろ。
+Everybody sits well. Let us go!	みんな座ったね。出発！
+The best place is beside you.	いちばんの席は、きみのとなり。
+We listen to every wish.	どの願いもちゃんと聞くよ。
+Happy New Year, family!	あけましておめでとう、みんな！
+Small ones help, too.	小さくても役に立つ。
+Rest, friend. I will pull.	休んで。ぼくが引くよ。
+One rope, one heart.	ひとつのロープ、ひとつの心。
+Thank you, dogs!	ありがとう、犬たち！
+There is enough for everybody.	みんなの分があるよ。
+Even Winnie shared.	Winnie まで分けてくれた。
+The guest eats first.	お客さんが先。
+Good food, good family.	おいしいごはん、いい家族。
+All together, not afraid.	みんないっしょ、こわくない。
+I will always look for you.	いつでもさがしに行くよ。
+The storm is outside. We are inside.	あらしは外。わたしたちは中。
+A small light is enough.	小さな光で十分。
+Sleep well, everybody.	みんな、おやすみ。
+Every voice is needed.	どの声も必要。
+The moon is listening.	月が聞いている。
+What a beautiful song!	なんてきれいな歌！
+All sausages are safe	ソーセージを全部ゲット
+Never caught	一度もつかまらない
+Shared with a hungry friend	おなかをすかせた友だちに分けた
+The family slept	家族がよく眠れた
+At least 4 hearts left	ハートが4つ以上
+Every lonely friend is home	さびしい友だちがみんな家に
+Everybody is warm	みんなあったかい
+Without a hint	ヒントなし
+Only a few steps back	もどったのは少しだけ
+All chicks are home	ひながみんな巣に
+Before sunset	日がしずむ前に
+No bump with a bee	ハチにぶつからない
+Puppy reached her mum	Puppy がママに会えた
+Never tripped	一度もつまずかない
+Enough biscuits to share	分けられるだけのビスケット
+All five are home	5匹とも家に着いた
+The lost friend came along	まいごの友だちもいっしょ
+All three biscuits found	ビスケット3つ発見
+Three dogs in the garden	3匹が庭へ
+All five in the garden	5匹とも庭へ
+Found the rubber duck	ゴムのアヒルを発見
+We arrived	到着した
+At most one bump	ぶつかったのは1回まで
+Took a lonely friend along	さびしい友だちを乗せた
+We made it	やりとげた
+The rope never slipped	ロープが一度もすべらない
+Nobody was too tired	だれもへとへとにならない
+All five have eaten	5匹とも食べた
+Nothing bad was eaten	悪い物を食べていない
+The guest has eaten, too	お客さんも食べた
+The family is together	家族がそろった
+Joy was never too afraid	Joy はこわがりすぎなかった
+Found the kitten, too	子ねこも見つけた
+Half of the notes	音の半分
+Three quarters	四分の三
+Almost every note	ほとんど全部の音
+Hmm…?	ん……？
+Who is there?	だれかいる？
+Winnie! My sausages!	Winnie！ 私のソーセージ！
+Naughty dogs! Come here!	いたずらっ子たち！ おいで！
+Winnie smells sausages!	Winnie がソーセージをかぎつけた！
+Puppy comes too!	Puppy も来た！
+Jenny comes too!	Jenny も来た！
+Joy comes too!	Joy も来た！
+Even dad Snoopy comes!	パパの Snoopy まで来た！
+Arrow keys, or hold mouse or finger, to walk. Bring the sausages to the basket!	矢印キー、またはマウスか指を押したまま歩く。ソーセージをベッドへ運ぼう！
+"Hmm…?" means STOP, or hide under a table!	「ん……？」と聞こえたら止まるか、テーブルの下にかくれて！
+A hungry friend sits at the door. Bring one sausage!	ドアにおなかをすかせた友だちがいる。ソーセージを1本あげよう！
+Cooking: stay out of the yellow light. That is what they see.	料理中：黄色い光をさけて。そこが見えている所だよ。
+Watching TV: when the adverts come, they look around!	テレビ中：CMになると、まわりを見るよ！
+Squeaky toys make them turn their head.	音の鳴るおもちゃをふむと、ふり向くよ。
+Cleaning: they walk all around. Sneak behind the broom!	そうじ中：どこでも歩き回る。ほうきの後ろをそっと行こう！
+A butterfly!	ちょうちょ！
+Thunder! Daddy, stay with us!	かみなりだ！ パパ、そばにいて！
+WOOF!	ワン！
+Run into the crows to bark them away!	カラスに走っていって、ほえて追いはらおう！
+Somebody lonely? Go close, then lead them slowly to the blanket.	さびしそうな子がいる？ 近づいて、ゆっくり毛布へ連れて行こう。
+Monkeys never run straight.	サルはまっすぐ走らない。
+Puppy likes to run away. Bring her back!	Puppy はすぐ逃げ出す。連れもどして！
+A goose needs two barks.	ガチョウには2回ほえよう。
+When thunder comes, be with your family on the blanket.	かみなりの時は、毛布で家族といっしょに。
+Friends home	帰った友だち
+Warm all the tiles first!	先に全部のマスをあたためて！
+First, cuddle number	まず抱きしめるのは
+Back	もどる
+Hint	ヒント
+This way does not work. Go back a bit!	この道は行き止まり。少しもどろう！
+Step on every cold tile once. The last one is a sad friend: cuddle!	冷たいマスを一度ずつふもう。最後は悲しい友だち。ぎゅっ！
+Drag your finger, or use the arrow keys. Z goes one step back.	指でなぞるか、矢印キーで。Z で1歩もどる。
+Cuddle the friends in order: 1, 2, 3…	1、2、3……の順に抱きしめよう。
+peep!	ピヨ！
+Phew… my tail is tired	ふう……しっぽが疲れた
+Hold Up (or Space, or a finger above Jenny) and her tail spins: she flies!	上キー（スペース、または Jenny の上に指）を押すと、しっぽが回って飛ぶよ！
+Pick up the fallen baby birds and bring them to the nest.	落ちたひなを拾って、巣に運ぼう。
+The tail gets tired. Rest on the ground or on a branch.	しっぽも疲れる。地面か枝で休もう。
+Bees are only busy. Do not bump into them!	ハチはいそがしいだけ。ぶつからないで！
+The wind pushes. Use it!	風が押してくる。利用しよう！
+Jenny is stronger now: she can carry two.	Jenny は強くなった。2羽運べるよ。
+Rain makes the tail wet and tired.	雨だとしっぽがぬれて疲れる。
+For you!	どうぞ！
+I only have a little…	少ししかないの……
+Jump: Space, Up, or tap the right side. Hold for a higher jump.	ジャンプ：スペース、上、または右側をタップ。長く押すと高く。
+Collect biscuits. Somebody hungry waits at the end.	ビスケットを集めよう。最後におなかをすかせた子が待っている。
+Slide: Down, or hold the left side.	スライディング：下、または左側を長押し。
+Tall books: hold the jump!	高い本：長く押してジャンプ！
+Look out, rolling balls!	ころがるボールに注意！
+THE BEAGLE GAME	ビーグル一家
+All five together: 7 games	5匹いっしょ：7つのゲーム
+Our family	わたしたちの家族
+More games	ほかのゲーム
+Quit	終了
+new friend	新しい友だち
+Home	ホーム
+Never mind. Come here!	だいじょうぶ。おいで！
+First a hug, then we try again.	まずぎゅっとして、もう一度。
+Try again	もう一度
+List	一覧
+All five together	5匹いっしょ
+pushes boxes	押す
+calms friends	なだめる
+digs up keys	ほる
+flies over water	飛ぶ
+fits in holes	小さい
+I cannot go there!	そこには行けないよ！
+I am scared…	こわいよ……
+I can help now!	今なら手伝えるよ！
+Joy, comfort the scared friend at the door. Click a dog, then where to go (or arrow keys, Tab).	Joy、ドアでこわがる友だちをなぐさめて。犬をクリックし、行き先をクリック（矢印、Tab も可）。
+Winnie smells a key under the ground. Walk onto the star!	Winnie が地面の下のカギをかぎつけた。星の上へ！
+Snoopy is strong: push the box into the water, then everybody can cross.	Snoopy は力持ち。箱を水に押せば、みんな渡れる。
+Jenny flies over the water to the button A. It opens gate A.	Jenny は水の上を飛んでボタンAへ。門Aが開くよ。
+Only Puppy is small enough for the hole in the log.	丸太の穴を通れるのは Puppy だけ。
+Everybody is needed. Find the way home for all five!	みんなが必要。5匹とも家へ！
+Not that way!	そっちはだめ！
+Got you! Into the bath!	つかまえた！ おふろへ！
+Snoopy is too heavy to lift!	Snoopy は重すぎ！
+Run up into the garden! Keep away from towels and buckets.	上の庭へ走れ！ タオルとバケツに気をつけて。
+People slow down when they see sweet Joy.	かわいい Joy を見ると、みんなゆっくりになる。
+Snoopy is heavy: the first time they cannot lift him.	Snoopy は重い。1回目は持ち上げられない。
+Jenny's fan blows the bubbles away.	Jenny のファンはあわを吹き飛ばす。
+Puppy is the smallest and the fastest.	Puppy はいちばん小さくて速い。
+Find the lost rubber duck, too.	まいごのアヒルも見つけよう。
+And in the evening: five clean dogs!	そして夜には……ぴかぴかの5匹！
+Dragon Bridge	ドラゴン橋
+Tết is coming. "Nobody should be alone," says Joy. So the family starts the car.	もうすぐテト（旧正月）。「だれもひとりにしない」と Joy。家族は車を出しました。
+Marble Mountains	五行山
+At the foot of the mountain somebody waits for a bus that never comes.	山のふもとで、来ないバスを待っている子がいます。
+Trà Quế gardens	チャークエ菜園
+The farmers give fresh herbs for the Tết table. Winnie wants sausages.	農家の人がテトのごちそうに香草をくれました。Winnie はソーセージがいいな。
+Hội An	ホイアン
+Lanterns everywhere! Under the smallest one sits a small friend.	どこもランタン！ いちばん小さな灯りの下に、小さな友だち。
+Cẩm Thanh palms	カムタンのヤシ林
+The round boats are sleeping. Somebody is afraid of the water.	まるい舟はお昼寝中。だれかが水をこわがっています。
+Tam Kỳ	タムキー
+The village painted its walls. One picture looks just like Snoopy.	村のかべは絵でいっぱい。Snoopy そっくりの絵もあるよ。
+Sa Kỳ harbour	サーキー港
+The last ship has left. Somebody missed it.	最後の船が出ました。乗りおくれた子がいます。
+Quy Nhơn	クイニョン
+Puppy sees the sea and wants to drink it all.	Puppy は海を見て、全部飲もうとしました。
+Gành Đá Đĩa	ガンダーディア
+Stones like honeycomb! Jenny looks for the bees.	ハチの巣みたいな石！ Jenny はハチをさがします。
+Tuy Hoà	トゥイホア
+Wide rice fields, and one small lost voice in the middle.	広い田んぼのまん中に、小さなまいごの声。
+Nha Trang	ニャチャン
+A postcard for Grandma: "We bring guests. Many guests."	おばあちゃんへの絵はがき：「お客さんを連れて行くよ。たくさん！」
+Đà Lạt	ダラット
+It is cold here. Joy shares her blanket.	ここは寒い。Joy が毛布を分けてあげます。
+The flower farm	花の農園
+They choose flowers for the house. Winnie eats one.	家にかざる花を選びます。Winnie がひとつ食べました。
+The tea hill	お茶の丘
+Tea for Grandma, and a rest for tired feet.	おばあちゃんにお茶を。疲れた足もひと休み。
+Buôn Ma Thuột	バンメトート
+It smells of coffee. Nobody can sleep, so they sing.	コーヒーの香り。だれも眠れないので、歌います。
+Pleiku lake	プレイク湖
+The lake is as clear as an eye. It sees who is lonely.	湖は目のようにすんで、さびしい子を見つけます。
+Kon Tum	コントゥム
+Children wave at the wooden church. Snoopy waves back.	木の教会で子どもたちが手をふる。Snoopy もふり返す。
+Măng Đen	マンデン
+Fog between the pines. Good that Winnie has a nose.	松林に霧。Winnie の鼻があってよかった。
+The mountain road	山の道
+A long road. They tell each other stories.	長い道。みんなでお話をします。
+Phong Nha	フォンニャ
+In the big cave every bark comes back three times.	大きな洞くつでは、ひと声が三回返ってくる。
+The village market	村の市場
+Sticky rice, leaves and string: now they can make bánh chưng.	もち米、葉っぱ、ひも。これでバインチュンが作れる。
+Huế	フエ
+The old palace is quiet. One guest has nowhere to go.	古い王宮は静か。行くあてのないお客さんがひとり。
+Perfume River	フォン川
+They let a paper boat go, with a wish for everybody.	みんなへの願いをのせて、紙の舟を流します。
+Bạch Mã forest	バクマーの森
+Rain on the leaves. The car is full, but there is always room.	葉っぱに雨。車はいっぱい、でも場所はいつもある。
+Lập An lagoon	ラップアン湖
+The mountains look into the water like a mirror.	山が水の鏡をのぞいています。
+Lăng Cô	ランコー
+One more hill, then the sea of home.	あと丘ひとつで、ふるさとの海。
+Hải Vân Pass	ハイヴァン峠
+Above the clouds! Jenny thinks the car is flying already.	雲の上！ Jenny は車がもう飛んでいると思っています。
+Mỹ Khê beach	ミーケービーチ
+Everybody must wash their paws before Tết.	テトの前に、みんな足を洗いましょう。
+The night market	夜の市場
+A peach tree on the roof, and lucky money in every pocket.	屋根には桃の木、どのポケットにもお年玉。
+Home for Tết	おうちでテト
+Grandma opens the door. She counts the guests and laughs: "Come in, all of you!"	おばあちゃんがドアを開け、お客さんを数えて笑います。「さあ、みんなお入り！」
+Woof!	ワン！
+Calm	なだめる
+Sniff	かぐ
+Fly	飛ぶ
+Zoom	加速
+{a} wants to sit beside {b}	{a} は {b} のとなりがいい
+{a} not beside {b}	{a} は {b} のとなりではない
+{a} wants a window	{a} は窓ぎわがいい
+{a} wants the middle	{a} はまん中がいい
+{a} wants the front row	{a} は前の列がいい
+{a} wants the back row	{a} は後ろの列がいい
+{a} must not sit beside the food	{a} は食べ物のとなりはだめ
+Click to go on	クリックで次へ
+Thank you for taking me along!	乗せてくれてありがとう！
+Happy New Year, everybody!	みんな、あけましておめでとう！
+We are here!	着いたよ！
+Come with us!	いっしょに行こう！
+A short break. Everybody stretches their legs.	ちょっと休けい。みんなで足をのばそう。
+honk!	プップー！
+{a}, help us!	{a}、助けて！
+Up and down: steer. Right: faster, left: slower. Keys 1 to 5 or a click: the dog's power.	上下：ハンドル。右：速く、左：ゆっくり。1〜5キーかクリック：犬の力。
+Somebody alone at the roadside? Drive close to pick them up.	道ばたにひとりの子？ 近づいて乗せてあげよう。
+The road is broken! Jenny's fan lifts the car.	道がこわれてる！ Jenny のファンで車がうくよ。
+Everybody honks before Tết. Joy calms them down.	テト前はみんなクラクション。Joy が落ち着かせます。
+Hay on the road! With Puppy the car races right through.	道にわら！ Puppy となら、つき抜けるよ。
+In the fog, Winnie smells the way.	霧の中では Winnie が道をかぎ分ける。
+Dogs in the front row are ready again sooner.	前の列の犬は回復が早い。
+Wishes	お願い
+Click two seats to swap them. A heart means the wish is fulfilled.	席を2つクリックして入れかえよう。ハートは願いがかなったしるし。
+Beside = left, right, in front or behind.	となり＝左、右、前、後ろ。
+Everybody is happy. Off we go!	みんな満足。出発！
+so tired…	疲れた……
+Weight	重さ
+Strength	力
+Everybody rests	みんな休けい
+Too weak!	弱すぎ！
+Just right!	ぴったり！
+Too strong, the rope slips!	強すぎてロープがすべる！
+Click the dogs who should pull. The strength must be the weight, or up to 2 more.	引く犬をクリック。力は重さと同じか、2つ上まで。
+Pulling makes tired (green bar). Take turns!	引くと疲れる（緑のバー）。交代しよう！
+Thank you, all of you!	みんな、ありがとう！
+guest	お客さん
+Yuck!	うえっ！
+Move left and right. Each dog needs food in its own bowl.	左右に動こう。それぞれの犬のおわんに食べ物を。
+Crossed-out food is bad for dogs: chocolate, onion, chili, grapes!	×の食べ物は犬に毒：チョコ、玉ねぎ、唐がらし、ぶどう！
+When a bowl is full, let the others eat. The guest, too!	おわんがいっぱいなら、ほかの子に。お客さんにも！
+You come with us!	いっしょにおいで！
+Too dark! Quick, to the bed!	暗すぎる！ 早くベッドへ！
+meow…	にゃあ……
+awooo…	アオーン……
+Everybody is here. Back to bed!	みんなそろった。ベッドへ！
+Arrow keys, or hold the mouse or a finger. Find your family by their voices.	矢印キー、またはマウスか指を長押し。声をたよりに家族をさがそう。
+Courage gets smaller in the dark. Candles and the bed bring it back.	暗いと勇気がへる。ろうそくとベッドで元にもどる。
+All together. Not afraid any more.	みんないっしょ。もうこわくない。
+in a row!	連続！
+When a bubble reaches the ring, tap that dog. Keys 1 to 5, mouse or finger.	あわが輪に来たら、その犬をタップ。1〜5キー、マウスか指で。
+Sound on	音あり
+Sound off	音なし
+Paused	ポーズ
+Continue	つづける
+Start again	はじめから
+Level list	ステージ一覧
+Again	もう一度
+The end!	おしまい！
+Next	次へ
+Let's go	スタート
+Twinkle, Twinkle, Little Star	きらきら星
+Mary Had a Little Lamb	メリーさんのひつじ
+Brother Jacques	グーチョキパーでなにつくろう
+London Bridge	ロンドン橋
+Happy Birthday	ハッピーバースデー
+Row, Row, Row Your Boat	こげこげボート
+Old MacDonald Had a Farm	ゆかいな牧場
+By the Light of the Moon	月の光に
+When the Saints Go Marching In	聖者の行進
+Lullaby (Brahms)	ブラームスの子守歌
+Jingle Bells	ジングルベル
+Silent Night	きよしこの夜
+We Wish You a Merry Christmas	おめでとうクリスマス
+Auld Lang Syne	蛍の光
+Ode to Joy	よろこびの歌
+Amazing Grace	アメイジング・グレイス
+Oh! Susanna	おおスザンナ
+La Cucaracha	ラ・クカラーチャ
+Deck the Halls	ひいらぎかざろう
+Joy to the World	もろびとこぞりて
+O Christmas Tree	もみの木
+Wedding March (Here Comes the Bride)	結婚行進曲
+Greensleeves	グリーンスリーブス
+Swan Lake (Tchaikovsky)	白鳥の湖（チャイコフスキー）
+Spring (Vivaldi)	春（ヴィヴァルディ）
+For Elise (Beethoven)	エリーゼのために（ベートーヴェン）
+A Little Night Music (Mozart)	アイネ・クライネ・ナハトムジーク（モーツァルト）
+The Blue Danube (Strauss)	美しく青きドナウ（シュトラウス）
+The Entertainer (Joplin)	ジ・エンターテイナー（ジョプリン）
+Can-can (Offenbach)	カンカン（オッフェンバック）
+Language	言語

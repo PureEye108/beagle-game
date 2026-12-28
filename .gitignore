@@ -1,0 +1,8 @@
+target/
+out/
+site/
+keys/
+*.jks
+__pycache__/
+android/build/
+android/res/mipmap-*/

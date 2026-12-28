@@ -1,0 +1,371 @@
+Sausage Heist	소시지 대작전
+Brave Dad	용감한 아빠
+Warm Blanket	따뜻한 담요
+Jenny Fan	선풍기 제니
+Zoomies!	질주!
+Family Adventure	가족 대모험
+Bath Day	목욕하는 날
+Tết Road Trip	뗏 자동차 여행
+Pull Together	함께 당기기
+Dinner Time	저녁 시간
+Night of the Storm	폭풍우 치는 밤
+Beagle Choir	비글 합창단
+Winnie can smell a sausage three rooms away.	Winnie는 방 세 개 너머의 소시지 냄새도 맡아요.
+Snoopy keeps the family safe while they nap.	Snoopy는 가족이 낮잠 잘 때 지켜 줘요.
+Joy makes the cold floor warm and cuddles everybody.	Joy는 차가운 바닥을 데우고 모두를 안아 줘요.
+Jenny's tail spins like a fan. So she can fly!	Jenny의 꼬리는 선풍기처럼 돌아요. 그래서 날 수 있어요!
+Puppy never walks. Puppy runs!	Puppy는 절대 걷지 않아요. 뛰어요!
+Each one can do something special. Nobody stays behind.	모두 특별한 재주가 있어요. 아무도 두고 가지 않아요.
+Five muddy dogs, two towels. Run to the garden!	진흙투성이 개 다섯, 수건 두 장. 마당으로 뛰어요!
+Find a seat for everybody, then drive! Every dog has a power.	모두의 자리를 찾고 출발! 개마다 능력이 있어요.
+Just enough strength, and let the tired ones rest.	딱 필요한 만큼의 힘, 지친 친구는 쉬게 해요.
+Food falls from the table. Everybody gets a share.	식탁에서 음식이 떨어져요. 모두 나눠 먹어요.
+The lights are out. Joy looks for her family.	불이 꺼졌어요. Joy가 가족을 찾아요.
+Five dogs sing 30 famous songs.	개 다섯이 부르는 명곡 30곡.
+The father	아빠
+Big and strong.	크고 힘이 세요.
+Guards the whole pack.	온 가족을 지켜요.
+Joy's husband.	Joy의 남편.
+The mother	엄마
+Small and very sweet.	작고 아주 다정해요.
+Loves to be cuddled.	안기는 걸 좋아해요.
+Snoopy's wife.	Snoopy의 아내.
+Child of Snoopy and Joy	Snoopy와 Joy의 아이
+Medium size, big belly.	중간 크기, 큰 배.
+Steals food first,	먼저 훔쳐 먹고
+asks later.	나중에 물어봐요.
+Daughter, and Puppy's mum	딸이자 Puppy의 엄마
+Small, called Jenny Fan:	작아요. 별명은 제니 팬:
+her tail spins	꼬리가 돌아요,
+like a fan.	선풍기처럼.
+Jenny's little girl	Jenny의 어린 딸
+The smallest one.	가장 작아요.
+Very naughty,	아주 장난꾸러기,
+runs everywhere.	어디든 뛰어다녀요.
+Sharing makes it taste better.	나누면 더 맛있어요.
+A full belly, a happy heart.	배부르고 마음도 행복해요.
+Nobody should be hungry.	아무도 배고프지 않기를.
+They scold us, and love us.	혼내지만 우리를 사랑해요.
+Strong means gentle, too.	강하다는 건 다정한 것이기도 해요.
+There is room for one more.	한 명 더 앉을 자리는 있어요.
+Sleep well, I am here.	잘 자요, 내가 있어요.
+Not every stranger is an enemy.	낯선 이가 다 적은 아니에요.
+A cuddle helps.	안아 주면 나아져요.
+Everybody is warm now.	이제 모두 따뜻해요.
+Nobody was forgotten.	아무도 잊지 않았어요.
+Love grows when you give it.	사랑은 줄수록 자라요.
+Home again, little ones.	다시 집이에요, 꼬마들.
+Small wings, big thanks.	작은 날개, 큰 고마움.
+We carry each other.	우리는 서로를 받쳐 줘요.
+Every mother knows this joy.	엄마라면 다 아는 기쁨.
+Half for you, half for me.	반은 너, 반은 나.
+A new friend!	새 친구!
+Fall down, get up, wag your tail.	넘어지면 일어나 꼬리를 흔들어요.
+Mum is waiting with a hug.	엄마가 안아 주려고 기다려요.
+Nobody stays behind.	아무도 두고 가지 않아요.
+Together we can do it.	함께라면 할 수 있어요.
+Everybody is needed.	모두가 필요해요.
+Home is where the pack is.	가족이 있는 곳이 집이에요.
+Five clean dogs, one towel.	깨끗한 개 다섯, 수건 한 장.
+Wet, warm and loved.	젖었지만 따뜻하고 사랑받아요.
+They laughed all evening.	저녁 내내 웃었어요.
+Mud today, bath tomorrow.	오늘은 진흙, 내일은 목욕.
+Everybody sits well. Let us go!	모두 잘 앉았어요. 출발!
+The best place is beside you.	가장 좋은 자리는 네 옆이야.
+We listen to every wish.	모든 소원에 귀 기울여요.
+Happy New Year, family!	새해 복 많이 받아요, 가족들!
+Small ones help, too.	작은 친구도 도와요.
+Rest, friend. I will pull.	쉬어, 친구야. 내가 당길게.
+One rope, one heart.	하나의 줄, 하나의 마음.
+Thank you, dogs!	고마워, 멍멍이들!
+There is enough for everybody.	모두 먹을 만큼 있어요.
+Even Winnie shared.	Winnie도 나눠 먹었어요.
+The guest eats first.	손님이 먼저예요.
+Good food, good family.	좋은 음식, 좋은 가족.
+All together, not afraid.	함께라서 무섭지 않아요.
+I will always look for you.	언제나 너를 찾아갈게.
+The storm is outside. We are inside.	폭풍은 밖에, 우리는 안에.
+A small light is enough.	작은 빛이면 충분해요.
+Sleep well, everybody.	모두 잘 자요.
+Every voice is needed.	모든 목소리가 필요해요.
+The moon is listening.	달이 듣고 있어요.
+What a beautiful song!	정말 아름다운 노래!
+All sausages are safe	소시지를 모두 챙겼어요
+Never caught	한 번도 안 잡혔어요
+Shared with a hungry friend	배고픈 친구와 나눴어요
+The family slept	가족이 푹 잤어요
+At least 4 hearts left	하트가 4개 이상
+Every lonely friend is home	외로운 친구가 모두 집에
+Everybody is warm	모두 따뜻해요
+Without a hint	힌트 없이
+Only a few steps back	조금만 되돌아갔어요
+All chicks are home	아기 새가 모두 둥지에
+Before sunset	해 지기 전에
+No bump with a bee	벌과 안 부딪혔어요
+Puppy reached her mum	Puppy가 엄마에게 왔어요
+Never tripped	한 번도 안 넘어졌어요
+Enough biscuits to share	나눠 줄 비스킷이 충분해요
+All five are home	다섯 모두 집에
+The lost friend came along	길 잃은 친구도 함께
+All three biscuits found	비스킷 세 개를 다 찾았어요
+Three dogs in the garden	세 마리가 마당에
+All five in the garden	다섯 모두 마당에
+Found the rubber duck	고무 오리를 찾았어요
+We arrived	도착했어요
+At most one bump	부딪힌 건 한 번 이하
+Took a lonely friend along	외로운 친구를 태웠어요
+We made it	해냈어요
+The rope never slipped	줄이 한 번도 안 미끄러졌어요
+Nobody was too tired	아무도 지치지 않았어요
+All five have eaten	다섯 모두 먹었어요
+Nothing bad was eaten	나쁜 걸 먹지 않았어요
+The guest has eaten, too	손님도 먹었어요
+The family is together	가족이 모두 모였어요
+Joy was never too afraid	Joy가 너무 무서워하지 않았어요
+Found the kitten, too	아기 고양이도 찾았어요
+Half of the notes	음의 절반
+Three quarters	4분의 3
+Almost every note	거의 모든 음
+Hmm…?	흠…?
+Who is there?	거기 누구야?
+Winnie! My sausages!	Winnie! 내 소시지!
+Naughty dogs! Come here!	말썽꾸러기들! 이리 와!
+Winnie smells sausages!	Winnie가 소시지 냄새를 맡았어요!
+Puppy comes too!	Puppy도 왔어요!
+Jenny comes too!	Jenny도 왔어요!
+Joy comes too!	Joy도 왔어요!
+Even dad Snoopy comes!	아빠 Snoopy까지 왔어요!
+Arrow keys, or hold mouse or finger, to walk. Bring the sausages to the basket!	방향키, 또는 마우스나 손가락을 누른 채 걸어요. 소시지를 바구니로!
+"Hmm…?" means STOP, or hide under a table!	"흠…?" 소리가 나면 멈추거나 식탁 밑에 숨어요!
+A hungry friend sits at the door. Bring one sausage!	문 앞에 배고픈 친구가 있어요. 소시지 하나를 갖다줘요!
+Cooking: stay out of the yellow light. That is what they see.	요리 중: 노란 불빛을 피해요. 거기가 보이는 곳이에요.
+Watching TV: when the adverts come, they look around!	TV 보는 중: 광고가 나오면 주위를 둘러봐요!
+Squeaky toys make them turn their head.	삑삑이 장난감을 밟으면 돌아봐요.
+Cleaning: they walk all around. Sneak behind the broom!	청소 중: 온 집을 돌아다녀요. 빗자루 뒤로 살금살금!
+A butterfly!	나비다!
+Thunder! Daddy, stay with us!	천둥이에요! 아빠, 같이 있어 줘요!
+WOOF!	멍!
+Run into the crows to bark them away!	까마귀에게 달려가 짖어서 쫓아요!
+Somebody lonely? Go close, then lead them slowly to the blanket.	외로운 친구가 있나요? 다가가서 천천히 담요로 데려와요.
+Monkeys never run straight.	원숭이는 똑바로 뛰지 않아요.
+Puppy likes to run away. Bring her back!	Puppy는 자꾸 달아나요. 데려와요!
+A goose needs two barks.	거위는 두 번 짖어야 해요.
+When thunder comes, be with your family on the blanket.	천둥이 치면 담요 위 가족 곁에 있어요.
+Friends home	집에 온 친구
+Warm all the tiles first!	먼저 모든 칸을 데워요!
+First, cuddle number	먼저 안아 줄 번호는
+Back	뒤로
+Hint	힌트
+This way does not work. Go back a bit!	이 길은 안 돼요. 조금 되돌아가요!
+Step on every cold tile once. The last one is a sad friend: cuddle!	차가운 칸을 한 번씩 밟아요. 마지막은 슬픈 친구: 꼭 안아요!
+Drag your finger, or use the arrow keys. Z goes one step back.	손가락으로 끌거나 방향키를 써요. Z는 한 걸음 뒤로.
+Cuddle the friends in order: 1, 2, 3…	친구들을 1, 2, 3… 순서로 안아 줘요.
+peep!	삐약!
+Phew… my tail is tired	휴… 꼬리가 지쳤어
+Hold Up (or Space, or a finger above Jenny) and her tail spins: she flies!	위 키(스페이스, 또는 Jenny 위에 손가락)를 누르면 꼬리가 돌아 날아요!
+Pick up the fallen baby birds and bring them to the nest.	떨어진 아기 새를 주워 둥지로 데려다줘요.
+The tail gets tired. Rest on the ground or on a branch.	꼬리도 지쳐요. 땅이나 가지에서 쉬어요.
+Bees are only busy. Do not bump into them!	벌은 바쁠 뿐이에요. 부딪히지 마요!
+The wind pushes. Use it!	바람이 밀어요. 이용해 봐요!
+Jenny is stronger now: she can carry two.	Jenny가 더 세졌어요. 두 마리를 옮겨요.
+Rain makes the tail wet and tired.	비가 오면 꼬리가 젖고 지쳐요.
+For you!	너 먹어!
+I only have a little…	조금밖에 없어…
+Jump: Space, Up, or tap the right side. Hold for a higher jump.	점프: 스페이스, 위, 또는 오른쪽 터치. 오래 누르면 더 높이.
+Collect biscuits. Somebody hungry waits at the end.	비스킷을 모아요. 끝에 배고픈 친구가 기다려요.
+Slide: Down, or hold the left side.	미끄러지기: 아래, 또는 왼쪽을 길게.
+Tall books: hold the jump!	높은 책 더미: 길게 눌러 점프!
+Look out, rolling balls!	굴러오는 공 조심!
+THE BEAGLE GAME	비글 가족
+All five together: 7 games	다섯이 함께: 게임 7개
+Our family	우리 가족
+More games	다른 게임
+Quit	끝내기
+new friend	새 친구
+Home	홈
+Never mind. Come here!	괜찮아. 이리 와!
+First a hug, then we try again.	먼저 안아 주고, 다시 해 봐요.
+Try again	다시 하기
+List	목록
+All five together	다섯이 함께
+pushes boxes	밀기
+calms friends	달래기
+digs up keys	파기
+flies over water	날기
+fits in holes	작아요
+I cannot go there!	거긴 못 가!
+I am scared…	무서워…
+I can help now!	이제 내가 도울 수 있어!
+Joy, comfort the scared friend at the door. Click a dog, then where to go (or arrow keys, Tab).	Joy, 문 앞의 겁먹은 친구를 달래 줘요. 개를 클릭하고 갈 곳을 클릭해요(방향키, Tab도 돼요).
+Winnie smells a key under the ground. Walk onto the star!	Winnie가 땅속 열쇠 냄새를 맡았어요. 별 위로 가요!
+Snoopy is strong: push the box into the water, then everybody can cross.	Snoopy는 힘이 세요. 상자를 물에 밀면 모두 건널 수 있어요.
+Jenny flies over the water to the button A. It opens gate A.	Jenny가 물 위를 날아 단추 A로 가요. 문 A가 열려요.
+Only Puppy is small enough for the hole in the log.	통나무 구멍은 Puppy만 지나갈 수 있어요.
+Everybody is needed. Find the way home for all five!	모두가 필요해요. 다섯 모두 집으로!
+Not that way!	그쪽은 안 돼!
+Got you! Into the bath!	잡았다! 욕조로!
+Snoopy is too heavy to lift!	Snoopy는 너무 무거워!
+Run up into the garden! Keep away from towels and buckets.	위쪽 마당으로 뛰어요! 수건과 양동이를 피해요.
+People slow down when they see sweet Joy.	사랑스러운 Joy를 보면 사람들이 느려져요.
+Snoopy is heavy: the first time they cannot lift him.	Snoopy는 무거워서 처음엔 들 수 없어요.
+Jenny's fan blows the bubbles away.	Jenny의 꼬리 바람이 비눗방울을 날려요.
+Puppy is the smallest and the fastest.	Puppy는 가장 작고 가장 빨라요.
+Find the lost rubber duck, too.	잃어버린 고무 오리도 찾아요.
+And in the evening: five clean dogs!	그리고 저녁엔: 깨끗한 개 다섯!
+Dragon Bridge	용다리
+Tết is coming. "Nobody should be alone," says Joy. So the family starts the car.	뗏(설)이 다가와요. "아무도 혼자면 안 돼." Joy의 말에 가족은 차에 올라요.
+Marble Mountains	오행산
+At the foot of the mountain somebody waits for a bus that never comes.	산기슭에서 오지 않는 버스를 기다리는 친구가 있어요.
+Trà Quế gardens	짜꾸에 채소 마을
+The farmers give fresh herbs for the Tết table. Winnie wants sausages.	농부들이 뗏 상에 올릴 허브를 줬어요. Winnie는 소시지가 좋대요.
+Hội An	호이안
+Lanterns everywhere! Under the smallest one sits a small friend.	온통 등불! 가장 작은 등불 아래 작은 친구가 앉아 있어요.
+Cẩm Thanh palms	깜탄 야자 숲
+The round boats are sleeping. Somebody is afraid of the water.	바구니 배가 자고 있어요. 누군가 물을 무서워해요.
+Tam Kỳ	땀끼
+The village painted its walls. One picture looks just like Snoopy.	마을 벽이 온통 그림이에요. Snoopy를 꼭 닮은 그림도 있어요.
+Sa Kỳ harbour	사끼 항구
+The last ship has left. Somebody missed it.	마지막 배가 떠났어요. 놓친 친구가 있어요.
+Quy Nhơn	꾸이년
+Puppy sees the sea and wants to drink it all.	Puppy는 바다를 보고 다 마시려고 해요.
+Gành Đá Đĩa	간다디아
+Stones like honeycomb! Jenny looks for the bees.	벌집 같은 바위! Jenny는 벌을 찾아요.
+Tuy Hoà	뚜이호아
+Wide rice fields, and one small lost voice in the middle.	넓은 논 한가운데 길 잃은 작은 목소리.
+Nha Trang	냐짱
+A postcard for Grandma: "We bring guests. Many guests."	할머니께 엽서: "손님을 데려가요. 아주 많이요."
+Đà Lạt	달랏
+It is cold here. Joy shares her blanket.	여긴 추워요. Joy가 담요를 나눠 덮어요.
+The flower farm	꽃 농장
+They choose flowers for the house. Winnie eats one.	집에 둘 꽃을 골라요. Winnie가 하나 먹었어요.
+The tea hill	차 언덕
+Tea for Grandma, and a rest for tired feet.	할머니께 드릴 차, 그리고 지친 발의 휴식.
+Buôn Ma Thuột	부온마투옷
+It smells of coffee. Nobody can sleep, so they sing.	커피 향이 나요. 아무도 잠이 안 와서 노래해요.
+Pleiku lake	쁠래이꾸 호수
+The lake is as clear as an eye. It sees who is lonely.	호수는 눈처럼 맑아서 외로운 친구를 알아봐요.
+Kon Tum	꼰뚬
+Children wave at the wooden church. Snoopy waves back.	나무 교회 앞 아이들이 손을 흔들어요. Snoopy도 흔들어요.
+Măng Đen	망덴
+Fog between the pines. Good that Winnie has a nose.	소나무 숲에 안개. Winnie의 코가 있어 다행이에요.
+The mountain road	산길
+A long road. They tell each other stories.	먼 길. 서로 이야기를 들려줘요.
+Phong Nha	퐁냐
+In the big cave every bark comes back three times.	큰 동굴에서는 한 번 짖으면 세 번 돌아와요.
+The village market	시골 시장
+Sticky rice, leaves and string: now they can make bánh chưng.	찹쌀, 잎, 끈: 이제 바인쯩을 만들 수 있어요.
+Huế	후에
+The old palace is quiet. One guest has nowhere to go.	옛 궁궐은 조용해요. 갈 곳 없는 손님이 하나 있어요.
+Perfume River	흐엉강
+They let a paper boat go, with a wish for everybody.	모두를 위한 소원을 담아 종이배를 띄워요.
+Bạch Mã forest	박마 숲
+Rain on the leaves. The car is full, but there is always room.	잎에 비가 내려요. 차는 꽉 찼지만 자리는 늘 있어요.
+Lập An lagoon	럽안 석호
+The mountains look into the water like a mirror.	산이 거울 보듯 물을 들여다봐요.
+Lăng Cô	랑꼬
+One more hill, then the sea of home.	언덕 하나만 넘으면 고향 바다예요.
+Hải Vân Pass	하이번 고개
+Above the clouds! Jenny thinks the car is flying already.	구름 위예요! Jenny는 차가 벌써 난다고 생각해요.
+Mỹ Khê beach	미케 해변
+Everybody must wash their paws before Tết.	뗏 전에는 모두 발을 씻어야 해요.
+The night market	야시장
+A peach tree on the roof, and lucky money in every pocket.	지붕에는 복숭아나무, 주머니마다 세뱃돈.
+Home for Tết	집에서 맞는 뗏
+Grandma opens the door. She counts the guests and laughs: "Come in, all of you!"	할머니가 문을 열고 손님을 세더니 웃어요. "어서 들어와, 모두!"
+Woof!	멍!
+Calm	달래기
+Sniff	냄새
+Fly	날기
+Zoom	질주
+{a} wants to sit beside {b}	{a}: {b} 옆에 앉고 싶어요
+{a} not beside {b}	{a}: {b} 옆은 안 돼요
+{a} wants a window	{a}: 창가가 좋아요
+{a} wants the middle	{a}: 가운데가 좋아요
+{a} wants the front row	{a}: 앞줄이 좋아요
+{a} wants the back row	{a}: 뒷줄이 좋아요
+{a} must not sit beside the food	{a}: 음식 옆은 안 돼요
+Click to go on	클릭하면 계속
+Thank you for taking me along!	데려가 줘서 고마워!
+Happy New Year, everybody!	모두 새해 복 많이 받아요!
+We are here!	도착했어요!
+Come with us!	우리랑 같이 가자!
+A short break. Everybody stretches their legs.	잠깐 쉬어요. 모두 다리를 쭉 펴요.
+honk!	빵빵!
+{a}, help us!	{a}, 도와줘!
+Up and down: steer. Right: faster, left: slower. Keys 1 to 5 or a click: the dog's power.	위아래: 운전. 오른쪽: 빠르게, 왼쪽: 느리게. 1~5 키나 클릭: 개의 능력.
+Somebody alone at the roadside? Drive close to pick them up.	길가에 혼자 있는 친구? 가까이 가서 태워 줘요.
+The road is broken! Jenny's fan lifts the car.	길이 끊겼어요! Jenny의 꼬리가 차를 들어 올려요.
+Everybody honks before Tết. Joy calms them down.	뗏 전엔 모두 빵빵거려요. Joy가 달래 줘요.
+Hay on the road! With Puppy the car races right through.	길에 짚더미! Puppy와 함께 뚫고 달려요.
+In the fog, Winnie smells the way.	안개 속에서는 Winnie가 길을 냄새로 찾아요.
+Dogs in the front row are ready again sooner.	앞줄 개들은 더 빨리 회복해요.
+Wishes	소원
+Click two seats to swap them. A heart means the wish is fulfilled.	두 자리를 클릭해 바꿔요. 하트는 소원이 이뤄졌다는 뜻.
+Beside = left, right, in front or behind.	옆 = 왼쪽, 오른쪽, 앞, 뒤.
+Everybody is happy. Off we go!	모두 만족해요. 출발!
+so tired…	너무 지쳤어…
+Weight	무게
+Strength	힘
+Everybody rests	모두 쉬는 중
+Too weak!	힘이 모자라요!
+Just right!	딱 좋아요!
+Too strong, the rope slips!	너무 세요, 줄이 미끄러져요!
+Click the dogs who should pull. The strength must be the weight, or up to 2 more.	당길 개를 클릭해요. 힘은 무게와 같거나 2까지 더 커도 돼요.
+Pulling makes tired (green bar). Take turns!	당기면 지쳐요(초록 막대). 번갈아 해요!
+Thank you, all of you!	모두 고마워요!
+guest	손님
+Yuck!	웩!
+Move left and right. Each dog needs food in its own bowl.	좌우로 움직여요. 개마다 자기 그릇에 음식이 필요해요.
+Crossed-out food is bad for dogs: chocolate, onion, chili, grapes!	X표 음식은 개에게 나빠요: 초콜릿, 양파, 고추, 포도!
+When a bowl is full, let the others eat. The guest, too!	그릇이 차면 다른 친구에게 양보해요. 손님에게도!
+You come with us!	우리랑 같이 가자!
+Too dark! Quick, to the bed!	너무 어두워! 얼른 침대로!
+meow…	야옹…
+awooo…	아우우…
+Everybody is here. Back to bed!	모두 모였어요. 침대로!
+Arrow keys, or hold the mouse or a finger. Find your family by their voices.	방향키, 또는 마우스나 손가락을 눌러요. 목소리로 가족을 찾아요.
+Courage gets smaller in the dark. Candles and the bed bring it back.	어두우면 용기가 줄어요. 촛불과 침대가 되돌려 줘요.
+All together. Not afraid any more.	모두 함께. 이제 무섭지 않아요.
+in a row!	연속!
+When a bubble reaches the ring, tap that dog. Keys 1 to 5, mouse or finger.	방울이 고리에 닿으면 그 개를 눌러요. 1~5 키, 마우스나 손가락.
+Sound on	소리 켬
+Sound off	소리 끔
+Paused	일시 정지
+Continue	계속
+Start again	처음부터
+Level list	단계 목록
+Again	다시
+The end!	끝!
+Next	다음
+Let's go	출발
+Twinkle, Twinkle, Little Star	반짝반짝 작은 별
+Mary Had a Little Lamb	메리의 작은 양
+Brother Jacques	우리 서로 학교 길에
+London Bridge	런던 다리
+Happy Birthday	생일 축하합니다
+Row, Row, Row Your Boat	리 리 리 자로 끝나는 말은
+Old MacDonald Had a Farm	그래 그래서
+By the Light of the Moon	달빛 아래서
+When the Saints Go Marching In	성자의 행진
+Lullaby (Brahms)	브람스 자장가
+Jingle Bells	징글벨
+Silent Night	고요한 밤 거룩한 밤
+We Wish You a Merry Christmas	위 위시 유 어 메리 크리스마스
+Auld Lang Syne	올드 랭 사인
+Ode to Joy	환희의 송가
+Amazing Grace	어메이징 그레이스
+Oh! Susanna	오 수재너
+La Cucaracha	라 쿠카라차
+Deck the Halls	덱 더 홀스
+Joy to the World	기쁘다 구주 오셨네
+O Christmas Tree	소나무야
+Wedding March (Here Comes the Bride)	결혼 행진곡
+Greensleeves	그린슬리브스
+Swan Lake (Tchaikovsky)	백조의 호수 (차이콥스키)
+Spring (Vivaldi)	봄 (비발디)
+For Elise (Beethoven)	엘리제를 위하여 (베토벤)
+A Little Night Music (Mozart)	아이네 클라이네 나흐트무지크 (모차르트)
+The Blue Danube (Strauss)	아름답고 푸른 도나우강 (슈트라우스)
+The Entertainer (Joplin)	엔터테이너 (조플린)
+Can-can (Offenbach)	캉캉 (오펜바흐)
+Language	언어
