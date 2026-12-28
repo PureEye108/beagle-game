@@ -30,12 +30,17 @@ pub fn pack(at: Vec2, sc: f32, t: f32) {
     }
 }
 pub fn page(k: &mut K) -> Option<i32> {
-    garden(1, 230., k.t);
-    k.otext(k.tr("All five together", "Cả năm cùng chơi"), W / 2., 56., 58., rgb(0xffd23f));
+    let t = k.t;
+    wallpaper(k, 640., |_| garden(1, 230., t));
+    let up = k.up;
+    let row = ((k.h - 190.) / 4.).min(290.);
+    k.otext(k.tr("All five together", "Cả năm cùng chơi"), k.w / 2., 56., 58., rgb(0xffd23f));
     let mut out = None;
     for i in 0..7 {
         let g = i + ALONE;
-        let (x, y) = if i < 4 { (178. + i as f32 * 308., 220.) } else { (332. + (i - 4) as f32 * 308., 478.) };
+        let (x, y) = if up {
+            (k.w / 2. + if i == 6 { 0. } else { ((i % 2) as f32 - 0.5) * 344. }, 104. + row * ((i / 2) as f32 + 0.5))
+        } else if i < 4 { (178. + i as f32 * 308., 220.) } else { (332. + (i - 4) as f32 * 308., 478.) };
         let hot = (k.m.x - x).abs() < 142. && (k.m.y - y).abs() < 118. && !k.busy();
         let gr = if hot { 4. } else { 0. };
         let c = rgb(COLS[g]);
@@ -105,7 +110,7 @@ pub fn page(k: &mut K) -> Option<i32> {
         }
     }
     let l = k.tr("Home", "Về nhà");
-    if k.button(98., H - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape) {
+    if k.button(98., k.h - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape) {
         out = Some(0);
     }
     if k.corner() {
@@ -130,9 +135,40 @@ pub fn start(g: usize, n: usize) -> Box<dyn Play> {
         _ => Box::new(Choir { s: choir::Sim::new(n), pose: [0.; 5], miss: [0.; 5], beat: -1 }),
     }
 }
+/// Height of a dog's card on upright phones.
+const TALL: f32 = 152.;
+/// Text under the name of a dog on its card.
+fn small(k: &K, t: &str, x: f32, y: f32, size: f32, w: f32) {
+    if k.up {
+        k.ctext(t, x + 30., y, k.fit(t, 20., 118.), rgb(0x6b5563));
+    } else {
+        k.text(t, x - 8., y, size.min(size * w / k.tw(t, size)), rgb(0x6b5563));
+    }
+}
 /// The five portraits at the bottom; returns the pressed one.
 fn portraits(k: &mut K, y: f32, on: impl Fn(usize) -> bool, sub: impl Fn(&K, usize, f32, f32)) -> Option<usize> {
     let mut out = None;
+    if k.up {
+        // five tall cards side by side
+        for i in 0..5 {
+            let x = k.w / 2. + (i as f32 - 2.) * 141.;
+            let hot = (k.m.x - x).abs() < 68. && (k.m.y - y).abs() < TALL / 2. && !k.busy();
+            let c = if on(i) { rgb(0xffd23f) } else { CREAM };
+            let up = if on(i) { 5. } else { 0. };
+            obox(x - 66., y - TALL / 2. + 6., 132., TALL - 6., 20., dark(c, 0.35));
+            obox(x - 66., y - TALL / 2. - up, 132., TALL - 6., 20., if hot && k.held { mix(c, WHITE, 0.3) } else { c });
+            let mut l = look(k.t);
+            l.happy = on(i);
+            l.fan = if i == JENNY && on(i) { 0.7 } else { 0. };
+            dog(vec2(x - 6., y - 2. - up), [1.02, 1.2, 1.14, 1.2, 1.4][i], 1., i, &l);
+            k.ctext(NAMES[i], x, y + 16. - up, 25., INK);
+            sub(k, i, x - 30., y + 33. - up);
+            if k.tapped(x, y, 138., TALL + 10.) || is_key_pressed(KEYS5[i]) {
+                out = Some(i);
+            }
+        }
+        return out;
+    }
     for i in 0..5 {
         let x = W / 2. + (i as f32 - 2.) * 168.;
         let hot = (k.m.x - x).abs() < 78. && (k.m.y - y).abs() < 36. && !k.busy();
@@ -359,6 +395,15 @@ impl Adv {
         vec2(W / 2. + (p.0 as f32 - (self.s.w - 1) as f32 / 2.) * c, 356. + (p.1 as f32 - (self.s.h - 1) as f32 / 2.) * c)
     }
 }
+/// Zoom of the small map of the whole place on upright phones.
+const MAP: f32 = 720. / 1280.;
+impl Adv {
+    /// Height of the board with its edge, and the top left corner of the map in the world.
+    fn map(&self, _k: &K) -> (f32, Vec2) {
+        let h = self.s.h as f32 * self.c() + 28.;
+        (h, vec2(0., 356. - h / 2.))
+    }
+}
 impl Play for Adv {
     fn done(&self) -> Option<i32> {
         self.s.over.then(|| self.stars3().iter().filter(|q| **q).count() as i32)
@@ -377,20 +422,22 @@ impl Play for Adv {
         let mut dir = if d.x.abs() > 0.1 { (d.x.signum() as i32, 0) } else if d.y.abs() > 0.1 { (0, d.y.signum() as i32) } else { (0, 0) };
         if dir != (0, 0) {
             self.path.clear();
-        } else if k.click && k.m.y < 634. && (k.m.y > 74. || (k.m.x > 180. && k.m.x < W - 90.)) {
+        } else if k.click && if k.up { k.inw || (k.m.y > HEAD && k.window().is_some_and(|w| k.m.y < w.0)) } else { k.m.y < 634. && (k.m.y > 74. || (k.m.x > 180. && k.m.x < W - 90.)) } {
             let c = self.c();
+            // upright: also a tap on the small map above the window
+            let m = if k.up && !k.inw { self.map(k).1 + vec2(k.m.x, k.m.y - HEAD) / MAP } else { k.wm };
             let o = self.at((0, 0)) - vec2(c, c) / 2.;
-            let q = ((k.m - o) / c).floor();
+            let q = ((m - o) / c).floor();
             let mut q = (q.x as i32, q.y as i32);
             // animals and boxes are taller than their tile
             let tall = self.s.animals.iter().filter(|a| !a.1).map(|a| a.0).chain(self.s.crates.iter().copied());
-            if let Some(t) = tall.min_by(|a, b| self.at(*a).distance(k.m).total_cmp(&self.at(*b).distance(k.m))) {
-                if (self.at(t) - vec2(0., c * 0.2)).distance(k.m) < c * 0.62 {
+            if let Some(t) = tall.min_by(|a, b| self.at(*a).distance(m).total_cmp(&self.at(*b).distance(m))) {
+                if (self.at(t) - vec2(0., c * 0.2)).distance(m) < c * 0.62 {
                     q = t;
                 }
             }
             // a dog in this place? then it is her turn
-            if let Some(i) = (0..5).find(|i| *i != self.s.act && self.px[*i].distance(k.m + vec2(0., 14.)) < c * 0.45) {
+            if let Some(i) = (0..5).find(|i| *i != self.s.act && self.px[*i].distance(m + vec2(0., 14.)) < c * 0.45) {
                 self.s.pick(i);
                 self.path.clear();
                 k.play("click");
@@ -459,6 +506,73 @@ impl Play for Adv {
         self.pos0 = false;
     }
     fn draw(&mut self, k: &mut K) {
+        if k.up {
+            // the whole place small on top, below it a window that follows the dog
+            desk(k);
+            let (h, o) = self.map(k);
+            let part = Rect::new(0., o.y, W, h);
+            k.view(HEAD, h * MAP, MAP, part.center(), part);
+            self.world(k);
+            k.frame();
+            let y = HEAD + h * MAP + 8.;
+            let room = k.h - y - 90. - TALL - 84.;
+            let z = (room / h).clamp(0.9, 1.7);
+            let at = k.follow(self.px[self.s.act]);
+            k.view(y, (h * z).min(room), z, at, part);
+        }
+        self.world(k);
+        if self.say.0 > 0. {
+            let q = self.px[self.say.1];
+            k.bubble(&self.say.2, q.x, q.y - 74. * self.c() / 62., 24., CREAM);
+        }
+        k.frame();
+        let act = self.s.act;
+        let y = if k.up { k.h - 84. - TALL / 2. } else { 676. };
+        let r = portraits(k, y, |i| i == act, |k, i, x, y| small(k, k.tr(SKILL[i].0, SKILL[i].1), x, y + 10., 17., 82.));
+        if let Some(i) = r {
+            self.s.pick(i);
+            self.path.clear();
+            k.play("click");
+        }
+        let l = k.tr("Hint", "Gợi ý");
+        let (hx, hy) = if k.up { (k.w / 2., k.h - 40.) } else { (W - 86., 678.) };
+        if k.button(hx, hy, if k.up { 240. } else { 118. }, 50., l, rgb(0xfff0a8)) {
+            if let Some((id, _)) = adv::Bot::plan(&self.s) {
+                self.s.pick(id);
+                self.path.clear();
+                self.say = (3., id, k.tr("I can help now!", "Giờ tớ giúp được đây!").into());
+            }
+        }
+        let s = &self.s;
+        obox(14., 12., 176., 46., 18., CREAM);
+        for i in 0..3 {
+            if s.food[i].1 {
+                biscuit(vec2(38. + i as f32 * 34., 35.), 0.85);
+            } else {
+                ell(38. + i as f32 * 34., 35., 9., 6., 0., al(INK, 0.2));
+            }
+        }
+        if s.lost.1 { chick(vec2(156., 47.), 0.9, true, 0.) } else { heart(156., 35., 9., rgb(0x9ad4ff)) }
+        let t = match s.n {
+            0 => k.tr("Joy, comfort the scared friend at the door. Click a dog, then where to go (or arrow keys, Tab).", "Joy ơi, dỗ bạn đang sợ ở cửa. Bấm vào cún rồi bấm chỗ muốn đi (hoặc phím mũi tên, Tab)."),
+            1 => k.tr("Winnie smells a key under the ground. Walk onto the star!", "Winnie ngửi thấy chìa khoá dưới đất. Đi tới chỗ có ngôi sao!"),
+            2 => k.tr("Snoopy is strong: push the box into the water, then everybody can cross.", "Snoopy rất khoẻ: đẩy thùng xuống nước để cả nhà đi qua."),
+            3 => k.tr("Jenny flies over the water to the button A. It opens gate A.", "Jenny bay qua nước tới nút A. Nút này mở cổng A."),
+            4 => k.tr("Only Puppy is small enough for the hole in the log.", "Chỉ Puppy đủ bé để chui qua lỗ khúc gỗ."),
+            5 => k.tr("Everybody is needed. Find the way home for all five!", "Ai cũng cần có mặt. Tìm đường về nhà cho cả năm!"),
+            _ => "",
+        };
+        if !t.is_empty() && self.done().is_none() {
+            if k.up {
+                tip(k, t);
+            } else {
+                k.strip(t, W / 2. + 40., 34., 21., 920., false);
+            }
+        }
+    }
+}
+impl Adv {
+    fn world(&self, k: &mut K) {
         let s = &self.s;
         let c = self.c();
         let sc = c / 62.;
@@ -633,51 +747,6 @@ impl Play for Adv {
         k.draw_parts();
         let p = self.px[s.act];
         toon(p - vec2(0., (62. * SIZE[s.act] + 12.) * sc + (k.t * 5.).sin() * 3.), 0.7, 1., 0., |p| p.poly(&[(-12., -10.), (12., -10.), (0., 8.)], rgb(0xffd23f)));
-        if self.say.0 > 0. {
-            let q = self.px[self.say.1];
-            k.bubble(&self.say.2, q.x, q.y - 74. * sc, 24., CREAM);
-        }
-        let act = s.act;
-        let r = portraits(k, 676., |i| i == act, |k, i, x, y| {
-            let t = k.tr(SKILL[i].0, SKILL[i].1);
-            let z = (17f32).min(17. * 82. / k.tw(t, 17.));
-            k.text(t, x - 8., y + 10., z, rgb(0x6b5563));
-        });
-        if let Some(i) = r {
-            self.s.pick(i);
-            self.path.clear();
-            k.play("click");
-        }
-        let l = k.tr("Hint", "Gợi ý");
-        if k.button(W - 86., 678., 118., 50., l, rgb(0xfff0a8)) {
-            if let Some((id, _)) = adv::Bot::plan(&self.s) {
-                self.s.pick(id);
-                self.path.clear();
-                self.say = (3., id, k.tr("I can help now!", "Giờ tớ giúp được đây!").into());
-            }
-        }
-        let s = &self.s;
-        obox(14., 12., 176., 46., 18., CREAM);
-        for i in 0..3 {
-            if s.food[i].1 {
-                biscuit(vec2(38. + i as f32 * 34., 35.), 0.85);
-            } else {
-                ell(38. + i as f32 * 34., 35., 9., 6., 0., al(INK, 0.2));
-            }
-        }
-        if s.lost.1 { chick(vec2(156., 47.), 0.9, true, 0.) } else { heart(156., 35., 9., rgb(0x9ad4ff)) }
-        let t = match s.n {
-            0 => k.tr("Joy, comfort the scared friend at the door. Click a dog, then where to go (or arrow keys, Tab).", "Joy ơi, dỗ bạn đang sợ ở cửa. Bấm vào cún rồi bấm chỗ muốn đi (hoặc phím mũi tên, Tab)."),
-            1 => k.tr("Winnie smells a key under the ground. Walk onto the star!", "Winnie ngửi thấy chìa khoá dưới đất. Đi tới chỗ có ngôi sao!"),
-            2 => k.tr("Snoopy is strong: push the box into the water, then everybody can cross.", "Snoopy rất khoẻ: đẩy thùng xuống nước để cả nhà đi qua."),
-            3 => k.tr("Jenny flies over the water to the button A. It opens gate A.", "Jenny bay qua nước tới nút A. Nút này mở cổng A."),
-            4 => k.tr("Only Puppy is small enough for the hole in the log.", "Chỉ Puppy đủ bé để chui qua lỗ khúc gỗ."),
-            5 => k.tr("Everybody is needed. Find the way home for all five!", "Ai cũng cần có mặt. Tìm đường về nhà cho cả năm!"),
-            _ => "",
-        };
-        if !t.is_empty() && self.done().is_none() {
-            k.strip(t, W / 2. + 40., 34., 21., 920., false);
-        }
     }
 }
 impl Adv {
@@ -792,6 +861,7 @@ impl Play for Bath {
     fn draw(&mut self, k: &mut K) {
         let smooth = self.s.smooth(&self.old, if self.s.over { 1. } else { (self.acc / DT).clamp(0., 1.) });
         let s = &smooth;
+        look_at(k, s.p, ALL, 390., (0.9, 1.2));
         // garden behind the open door
         garden(1, 96., k.t);
         for i in 0..5 {
@@ -908,7 +978,15 @@ impl Play for Bath {
         }
         k.draw_parts();
         if self.say.0 > 0. {
-            k.bubble(&self.say.1, 640., 610., 28., CREAM);
+            let x = if k.up { s.p.x } else { 640. };
+            k.bubble(&self.say.1, x, 610., 28., CREAM);
+        }
+        k.frame();
+        if let (Some(d), false) = (s.duck, s.over) {
+            sign(k, d, 0xfff3b0, |q| toy(q + vec2(0., 7.), 0., 0));
+        }
+        if !s.over {
+            pad(k);
         }
         obox(14., 12., 196., 46., 18., CREAM);
         for (j, i) in bath::ORDER.iter().enumerate() {
@@ -937,19 +1015,21 @@ impl Play for Bath {
         if self.end > 0. {
             // everybody gets a bath in the end
             let g = ease_back((self.end * 1.6).min(1.));
-            draw_rectangle(0., 0., W, H, al(rgb(0xffe9c2), (self.end * 2.).min(0.85)));
-            toon(vec2(640., 560.), 1.9 * g, 1., 0., |p| {
+            let (cx, oy, z) = if k.up { (k.w / 2., k.oy(), 0.8) } else { (640., 0., 1.) };
+            let g = g * z;
+            draw_rectangle(0., 0., k.w, k.h, al(rgb(0xffe9c2), (self.end * 2.).min(0.85)));
+            toon(vec2(cx, oy + 560.), 1.9 * g, 1., 0., |p| {
                 p.poly(&[(-230., -40.), (230., -40.), (250., 24.), (-250., 24.)], WHITE);
                 p.d_line(&[(-240., 6.), (240., 6.)], 4., rgb(0x6cb4dc));
             });
-            pack(vec2(640., 530.), 2.3 * g, k.t);
+            pack(vec2(cx, oy + 554. - 24. * z), 2.3 * g, k.t);
             for i in 0..9 {
                 let q = (k.t * 0.3 + h01(i)).fract();
                 let r = 8. + h01(i + 3) * 12.;
-                ell(120. + h01(i + 20) * 1040., 620. - q * 520., r + 2., r + 2., 0., al(rgb(0x5aa9d6), 0.7 * (1. - q)));
-                ell(120. + h01(i + 20) * 1040., 620. - q * 520., r, r, 0., al(WHITE, 0.9 * (1. - q)));
+                ell(cx * 0.19 + h01(i + 20) * cx * 1.62, oy + 620. - q * 520., r + 2., r + 2., 0., al(rgb(0x5aa9d6), 0.7 * (1. - q)));
+                ell(cx * 0.19 + h01(i + 20) * cx * 1.62, oy + 620. - q * 520., r, r, 0., al(WHITE, 0.9 * (1. - q)));
             }
-            k.otext(k.tr("And in the evening: five clean dogs!", "Và tối đến: năm chú cún thơm tho!"), 640., 150., 46., rgb(0xffd23f));
+            k.otext(k.tr("And in the evening: five clean dogs!", "Và tối đến: năm chú cún thơm tho!"), cx, oy + 150., 46., rgb(0xffd23f));
         }
     }
 }
@@ -1224,7 +1304,7 @@ impl Play for Trip {
         match self.part {
             Part::Story => {
                 self.end += k.dt;
-                if self.end > 0.5 && (k.click && (k.m.y > 80. || k.m.x < W - 90.) || go(k)) {
+                if self.end > 0.5 && (k.click && (k.m.y > 80. || k.m.x < k.w - 90.) || go(k)) {
                     k.click = false;
                     self.part = Part::Seats;
                     self.end = 0.;
@@ -1254,7 +1334,7 @@ impl Play for Trip {
                     }
                 }
                 if k.click {
-                    if let Some(i) = (0..6).find(|i| (Trip::seat(*i) - k.m).abs().max_element() < 68.) {
+                    if let Some(i) = (0..6).find(|i| (Trip::seat(*i) - k.wm).abs().max_element() < 68.) {
                         k.click = false;
                         if self.s.fixed[i] {
                             k.play("bump");
@@ -1284,6 +1364,8 @@ impl Play for Trip {
         match self.part {
             Part::Story => {
                 let ((a, b), (c, d)) = STOPS[self.s.n];
+                let (z, h) = (k.h / H, k.h);
+                k.view(0., h, z, vec2(640., 360.), ALL);
                 Trip::land(self.s.n, k.t * 60., k.t);
                 draw_rectangle(0., 470., W, 250., rgb(0x8d8a94));
                 draw_rectangle(0., 470., W, 6., INK);
@@ -1291,20 +1373,23 @@ impl Play for Trip {
                     let x = (i as f32 * 180. - k.t * 190.).rem_euclid(1620.) - 160.;
                     rrect(x, 640., 90., 10., 4., rgb(0xfff3c0));
                 }
-                car(vec2(640., 624.), 1.35, k.t, &[SNOOPY, JENNY, WINNIE, JOY, PUPPY]);
+                car(vec2(640., 624.), if k.up { 1.35f32.min(700. / z / 290.) } else { 1.35 }, k.t, &[SNOOPY, JENNY, WINNIE, JOY, PUPPY]);
+                k.ui();
                 let g = ease_back((self.end * 3.).clamp(0.05, 1.));
-                let (w, h) = (960. * g, 270. * g);
-                obox(W / 2. - w / 2., 200. - h / 2. + 8., w, h, 34., rgb(0xc9a98a));
-                obox(W / 2. - w / 2., 200. - h / 2., w, h, 34., CREAM);
+                let l = wrap(k, k.tr(c, d), 29., if k.up { 580. } else { 840. });
+                let (cx, cy) = if k.up { (k.w / 2., k.h * 0.3) } else { (W / 2., 200.) };
+                let tall = if k.up { 210. + l.len() as f32 * 38. } else { 270. };
+                let (w, h) = (if k.up { 660. } else { 960. } * g, tall * g);
+                obox(cx - w / 2., cy - h / 2. + 8., w, h, 34., rgb(0xc9a98a));
+                obox(cx - w / 2., cy - h / 2., w, h, 34., CREAM);
                 if g > 0.9 {
                     let t = format!("{}. {}", self.s.n + 1, k.tr(a, b));
-                    k.ctext(&t, W / 2., 118., (46f32).min(46. * 860. / k.tw(&t, 46.)), rgb(0xc2556b));
-                    let l = wrap(k, k.tr(c, d), 29., 840.);
+                    k.ctext(&t, cx, cy - tall / 2. + 53., k.fit(&t, 46., if k.up { 600. } else { 860. }), rgb(0xc2556b));
                     for (i, t) in l.iter().enumerate() {
-                        k.ctext(t, W / 2., 196. + (i as f32 - (l.len() as f32 - 1.) / 2.) * 38., 29., INK);
+                        k.ctext(t, cx, cy - 4. + (i as f32 - (l.len() as f32 - 1.) / 2.) * 38., 29., INK);
                     }
                     let t = k.tr("Click to go on", "Bấm để tiếp tục");
-                    k.ctext(t, W / 2., 304., 22., al(INK, 0.4 + 0.3 * (k.t * 4.).sin()));
+                    k.ctext(t, cx, cy + tall / 2. - 31., 22., al(INK, 0.4 + 0.3 * (k.t * 4.).sin()));
                 }
             }
             Part::Seats => self.draw_seats(k),
@@ -1313,6 +1398,11 @@ impl Play for Trip {
                 let e = self.end;
                 let stop = STOPS[self.s.n].0;
                 let v = (1. - e / 1.6).max(0.);
+                if k.up {
+                    desk(k);
+                    let y = (k.h - 432.) / 2. - 40.;
+                    k.view(y, 432., 0.72, vec2(785., 350.), Rect::new(0., 40., W, 600.));
+                }
                 Trip::land(self.s.n, self.d.x + 420. * (1. - v * v), k.t);
                 draw_rectangle(0., 330., W, 290., rgb(0x8d8a94));
                 draw_rectangle(0., 330., W, 6., INK);
@@ -1330,23 +1420,35 @@ impl Play for Trip {
                         friend(vec2(cx + 250., 588.), 2. * g, -1., (self.s.n % 5) as u8, 0., true, k.t);
                         k.bubble(k.tr("Thank you for taking me along!", "Cảm ơn đã đón tớ đi cùng!"), cx + 250., 470., 27., CREAM);
                     }
+                    k.frame();
                     for i in 0..self.d.gifts.min(12) {
-                        let q = vec2(90. + (i % 6) as f32 * 42., 640. + (i / 6) as f32 * 42.);
-                        gift(q, (i % 3) as u8, g);
+                        let q = if let Some((_, b)) = k.window() { vec2(k.w / 2. + ((i % 6) as f32 - 2.5) * 84., b + 70. + (i / 6) as f32 * 84.) } else { vec2(90. + (i % 6) as f32 * 42., 640. + (i / 6) as f32 * 42.) };
+                        gift(q, (i % 3) as u8, if k.up { g * 1.7 } else { g });
                     }
                     let t = if self.s.n == 29 { k.tr("Happy New Year, everybody!", "Chúc mừng năm mới, mọi người!") } else { k.tr("We are here!", "Tới nơi rồi!") };
-                    k.otext(t, W / 2., 90., 54., rgb(0xffd23f));
+                    let y = k.window().map_or(90., |w| w.0 - 70.);
+                    k.otext(t, k.w / 2., y, 54., rgb(0xffd23f));
                 }
+                k.frame();
             }
         }
-        k.draw_parts();
+        if !k.up || self.part == Part::Seats {
+            k.draw_parts();
+        }
     }
 }
 /// Breaks a text into lines that fit (also for languages without spaces).
 impl Trip {
     fn drive(&mut self, k: &mut K) {
         let mut d = keys();
-        if d == Vec2::ZERO && k.held && k.m.y > 120. && k.m.y < 632. {
+        if k.stick != Vec2::ZERO {
+            d = vec2(if k.stick.x > 0.5 { 1. } else if k.stick.x < -0.5 { -1. } else { 0. }, (k.stick.y * 1.8).clamp(-1., 1.));
+            if k.stick.y.abs() < 0.25 {
+                d.y = 0.;
+            }
+        } else if k.up && k.held && k.inw {
+            d.y = ((k.wm.y - 18. - self.d.y) / 14.).clamp(-1., 1.);
+        } else if d == Vec2::ZERO && !k.up && k.held && k.m.y > 120. && k.m.y < 632. {
             // the car drives to the height of the finger; far right = faster, far left = slower
             d.y = ((k.m.y - 18. - self.d.y) / 14.).clamp(-1., 1.);
             d.x = if k.m.x > 1080. { 1. } else if k.m.x < 150. { -1. } else { 0. };
@@ -1425,6 +1527,7 @@ impl Trip {
         let s = &smooth;
         let sx = 300. - s.x;
         let (top, low) = (drive::TOP - 42., drive::LOW + 38.);
+        look_at(k, vec2(590., 300.), Rect::new(0., 20., W, 640.), 330. + TALL, (0.8, 0.85));
         Trip::land(s.n, s.x, k.t);
         draw_rectangle(0., top, W, low - top, rgb(0x8d8a94));
         draw_rectangle(0., top, W, 5., INK);
@@ -1624,20 +1727,27 @@ impl Trip {
         if self.say.0 > 0. {
             k.bubble(&self.say.1, 330., car_y - 104., 27., CREAM);
         }
+        k.frame();
         // who can help?
         let need = s.ahead().filter(|b| b.0 < 760.).map(|b| b.1.who()).or((f > 0.3 && s.on[WINNIE] <= 0.).then_some(WINNIE));
         if let Some(id) = need {
             if s.wait > 0.5 || s.n < 5 || id == WINNIE {
                 let t = k.tr("{a}, help us!", "{a} ơi, giúp với!").replace("{a}", NAMES[id]);
                 let r = 1. + (k.t * 6.).sin() * 0.05;
-                k.otext(&t, W / 2. + 60., 268., 36. * r, rgb(0xffd23f));
+                let y = k.window().map_or(268., |w| w.0 + 40.);
+                k.otext(&t, if k.up { k.w / 2. } else { W / 2. + 60. }, y, 36. * r, rgb(0xffd23f));
             }
         }
         let (on, cd, full) = (s.on, s.cd, s.full);
         let blink = (k.t * 3.).fract() < 0.5;
-        let r = portraits(k, 676., |i| on[i] > 0. || (need == Some(i) && cd[i] <= 0. && blink), |k, i, x, y| {
+        let y = k.window().map_or(676., |w| w.1 + 100. + TALL / 2.);
+        if k.up {
+            let h = k.h;
+            k.pad(y + TALL / 2. + 8., h - 10.);
+        }
+        let r = portraits(k, y, |i| on[i] > 0. || (need == Some(i) && cd[i] <= 0. && blink), |k, i, x, y| {
             let t = k.tr(POWERS[i].0, POWERS[i].1);
-            k.text(t, x - 8., y + 6., (18f32).min(18. * 80. / k.tw(t, 18.)), rgb(0x6b5563));
+            small(k, t, x, y + 6., 18., 80.);
             obox(x - 6., y + 18., 72., 8., 4., rgb(0x5a4a5c));
             rrect(x - 5., y + 19., 70. * (1. - cd[i] / full[i]), 6., 3., if cd[i] <= 0. { rgb(0x7fe0a0) } else { rgb(0xffb35c) });
         });
@@ -1663,12 +1773,23 @@ impl Trip {
             _ => "",
         };
         if !t.is_empty() {
-            k.strip(t, W / 2. + 60., 39., 23., 900., false);
+            if k.up {
+                tip(k, t);
+            } else {
+                k.strip(t, W / 2. + 60., 39., 23., 900., false);
+            }
         }
     }
     fn draw_seats(&mut self, k: &mut K) {
         let s = &self.s;
         let stop = STOPS[s.n].0;
+        let short = k.h < 1240.;
+        if k.up {
+            desk(k);
+            let z = if short { 0.8 } else { 0.95 };
+            k.view(HEAD - 30., 600. * z, z, vec2(360., 384.), Rect::new(-200., 84., W + 200., 600.));
+            draw_rectangle(-300., 0., 400., H, rgb(0x86c96f));
+        }
         garden(1, 120., k.t);
         draw_rectangle(40., 90., 640., H, rgb(0x9a97a3));
         for i in 0..5 {
@@ -1695,7 +1816,7 @@ impl Trip {
         let all: Vec<bool> = s.rules.iter().map(|r| trip::ok(*r, &s.seat)).collect();
         for i in 0..6 {
             let q = Trip::seat(i);
-            let hot = (q - k.m).abs().max_element() < 68. && !s.fixed[i];
+            let hot = (q - k.wm).abs().max_element() < 68. && !s.fixed[i];
             let sel = self.sel == Some(i) || self.hint.map(|h| h.0 == i || h.1 == i).unwrap_or(false);
             obox(q.x - 66., q.y - 58., 132., 122., 24., if sel { rgb(0xffd23f) } else if hot { rgb(0xe3a987) } else { rgb(0xc98d6c) });
             rrect(q.x - 54., q.y - 28., 108., 80., 18., al(WHITE, 0.22));
@@ -1732,28 +1853,32 @@ impl Trip {
                 draw_line(q.x - 46., q.y - 44., q.x + 40., q.y + 40., 5., rgb(0x6b8fc9));
             }
         }
+        k.frame();
         // wishes
         let n = s.rules.len() as f32;
-        obox(730., 96., 520., 96. + n * 58., 26., CREAM);
-        k.ctext(k.tr("Wishes", "Mong muốn"), 990., 130., 36., INK);
+        // upright: below the car
+        let row = k.window().map_or(58., |w| ((k.h - w.1 - 200.) / n).min(62.));
+        let (px, py, pw) = k.window().map_or((730., 96., 520.), |w| (20., w.1 + 22., 680.));
+        obox(px, py, pw, if k.up { 74. } else { 96. } + n * row, 26., CREAM);
+        k.ctext(k.tr("Wishes", "Mong muốn"), px + pw / 2., py + if k.up { 32. } else { 34. }, 36., INK);
         for (i, r) in s.rules.iter().enumerate() {
-            let y = 190. + i as f32 * 58.;
+            let y = py + if k.up { 58. + row / 2. } else { 94. } + i as f32 * row;
             let t = Trip::text(k, *r);
-            let z = (25f32).min(25. * 404. / k.tw(&t, 25.));
+            let z = if k.up { k.fit(&t, 28., 560.) } else { (25f32).min(25. * 404. / k.tw(&t, 25.)) };
             if all[i] {
-                rrect(746., y - 24., 488., 48., 14., rgb(0xd9f2cf));
-                heart(776., y, 13., rgb(0xff5d6c));
+                rrect(px + 16., y - row * 0.41, pw - 32., row * 0.82, 14., rgb(0xd9f2cf));
+                heart(px + 46., y, 13., rgb(0xff5d6c));
             } else {
-                ell(776., y, 13., 13., 0., INK);
-                ell(776., y, 10.5, 10.5, 0., CREAM);
+                ell(px + 46., y, 13., 13., 0., INK);
+                ell(px + 46., y, 10.5, 10.5, 0., CREAM);
             }
-            k.text(&t, 806., y + 1., z, INK);
+            k.text(&t, px + 76., y + 1., z, INK);
         }
         let t = format!("{}. {}", s.n + 1, k.tr(stop.0, stop.1));
-        k.otext(&t, 360., 50., (36f32).min(36. * 560. / k.tw(&t, 36.)), rgb(0xffd23f));
+        k.otext(&t, if k.up { k.w / 2. - 30. } else { 360. }, if k.up { 44. } else { 50. }, (36f32).min(36. * 560. / k.tw(&t, 36.)), rgb(0xffd23f));
         if self.end == 0. {
             let l = k.tr("Hint", "Gợi ý");
-            if k.button(W - 98., H - 44., 150., 48., l, rgb(0xfff0a8)) {
+            if k.button(k.w - 98., k.h - 44., 150., 48., l, rgb(0xfff0a8)) {
                 self.hint = self.s.hint();
             }
             let t = match self.s.n {
@@ -1761,10 +1886,15 @@ impl Trip {
                 1 => k.tr("Beside = left, right, in front or behind.", "Cạnh nhau = bên trái, bên phải, phía trước hoặc phía sau."),
                 _ => "",
             };
-            tip(k, t);
+            if k.up {
+                k.strip(t, k.w / 2., k.h - 100., 24., 0., true);
+            } else {
+                tip(k, t);
+            }
         } else {
             let t = k.tr("Everybody is happy. Off we go!", "Ai cũng vui. Lên đường thôi!");
-            k.otext(t, 978., 640., k.fit(t, 38., 540.), rgb(0xffd23f));
+            let (x, y) = if k.up { (k.w / 2., k.h - 50.) } else { (978., 640.) };
+            k.otext(t, x, y, k.fit(t, 38., 540.), rgb(0xffd23f));
         }
     }
 }
@@ -1828,6 +1958,7 @@ impl Play for Pull {
         let part = 460.;
         // how far the load has come, in picture units
         let cam = (s.pos + s.v * self.acc) * len * part;
+        look_at(k, vec2(612., 400.), Rect::new(0., 40., W, 560.), 500., (0.7, 0.72));
         let time = [1, 0, 2][s.n / 3 % 3];
         let (a, b) = sky(time);
         vgrad(0., 0., W, 470., a, b);
@@ -1894,25 +2025,33 @@ impl Play for Pull {
             }
         }
         k.draw_parts();
+        if k.up && self.end > 0. {
+            k.bubble(k.tr("Thank you, all of you!", "Cảm ơn tất cả các bạn!"), 300., 370., 32., CREAM);
+        }
+        k.frame();
         // balance: weight against strength, in words too
-        obox(360., 20., 560., 116., 24., CREAM);
-        k.text(&format!("{} {w}", k.tr("Weight", "Sức nặng")), 384., 48., 27., INK);
-        k.text(&format!("{} {f}", k.tr("Strength", "Sức kéo")), 384., 80., 27., INK);
+        // upright: spread over the free space
+        let free = k.window().map_or(0., |w| (k.h - w.1 - 370. - TALL).max(0.) / 3.);
+        let (bx, by) = k.window().map_or((0., 0.), |w| (k.w / 2. - 640., w.1 + 90. + free));
+        obox(bx + 360., by + 20., 560., 116., 24., CREAM);
+        k.text(&format!("{} {w}", k.tr("Weight", "Sức nặng")), bx + 384., by + 48., 27., INK);
+        k.text(&format!("{} {f}", k.tr("Strength", "Sức kéo")), bx + 384., by + 80., 27., INK);
         let u = 25.;
         for (i, v) in [(0, w), (1, f)] {
             for j in 0..13 {
-                let x = 560. + j as f32 * u;
-                let yy = 40. + i as f32 * 32.;
+                let x = bx + 560. + j as f32 * u;
+                let yy = by + 40. + i as f32 * 32.;
                 rrect(x, yy, u - 4., 18., 5., if j < v { if i == 0 { rgb(0x9a7a5c) } else { rgb(0x5aa9d6) } } else { al(INK, 0.1) });
             }
         }
         let t = [k.tr("Everybody rests", "Cả đàn nghỉ"), k.tr("Too weak!", "Yếu quá!"), k.tr("Just right!", "Vừa sức!"), k.tr("Too strong, the rope slips!", "Mạnh quá, dây sắp tuột!")][fit];
-        k.ctext(t, 640., 116., 27., [rgb(0x6b5563), rgb(0xb0603a), rgb(0x2f8f4f), rgb(0xc03a3a)][fit]);
+        k.ctext(t, bx + 640., by + 116., 27., [rgb(0x6b5563), rgb(0xb0603a), rgb(0x2f8f4f), rgb(0xc03a3a)][fit]);
         hearts(s.hearts, 3, 38., 36.);
         obox(14., 60., 190., 22., 10., CREAM);
         rrect(17., 63., 184. * s.pos.min(1.), 16., 7., rgb(0xffd166));
         let (on, st, out) = (s.on, s.st, s.out);
-        let r = portraits(k, 654., |i| on[i], |k, i, x, y| {
+        let y = if k.up { by + 180. + free + TALL / 2. } else { 654. };
+        let r = portraits(k, y, |i| on[i], |k, i, x, y| {
             for j in 0..pull::POWER[i] {
                 ell(x + j as f32 * 13., y + 6., 5., 5., 0., rgb(0x5aa9d6));
             }
@@ -1929,9 +2068,13 @@ impl Play for Pull {
             _ => "",
         };
         if !t.is_empty() && !self.s.over {
-            k.strip(t, W / 2., 169., 24., 1190., false);
+            if k.up {
+                tip(k, t);
+            } else {
+                k.strip(t, W / 2., 169., 24., 1190., false);
+            }
         }
-        if self.end > 0. {
+        if self.end > 0. && !k.up {
             k.bubble(k.tr("Thank you, all of you!", "Cảm ơn tất cả các bạn!"), 300., 370., 32., CREAM);
         }
     }
@@ -1954,8 +2097,10 @@ impl Play for Dinner {
     }
     fn update(&mut self, k: &mut K) {
         let mut d = keys().x;
-        if d == 0. && k.held && (k.m.y > 80. || k.m.x < W - 90.) {
-            d = ((k.m.x - self.s.x) / 26.).clamp(-1., 1.);
+        if k.stick != Vec2::ZERO {
+            d = (k.stick.x * 1.7).clamp(-1., 1.);
+        } else if d == 0. && k.held && k.inw {
+            d = ((k.wm.x - self.s.x) / 26.).clamp(-1., 1.);
         }
         for i in 0..6 {
             self.mood[i] -= k.dt;
@@ -1997,6 +2142,7 @@ impl Play for Dinner {
     fn draw(&mut self, k: &mut K) {
         let smooth = self.s.smooth(&self.old, (self.acc / DT).clamp(0., 1.));
         let s = &smooth;
+        look_at(k, vec2(s.x, 360.), ALL, 330., (0.76, 0.84));
         room(1, 2, &[640., 400., 880., 255., 1025.], &[], k.t);
         // the long table, seen from below
         draw_rectangle(0., 0., W, 150., rgb(0xf3d08e));
@@ -2058,6 +2204,16 @@ impl Play for Dinner {
             }
         }
         k.draw_parts();
+        k.frame();
+        for q in &s.items {
+            let y = s.y(q);
+            if y > dinner::Y0 && y < dinner::Y && q.kind < 5 {
+                sign(k, vec2(q.x, y), 0xfff7e3, |a| food(a, q.kind, 0.7));
+            }
+        }
+        if !s.over {
+            pad(k);
+        }
         hearts(s.hearts, 3, 38., 36.);
         let t = match s.n {
             0 if s.time < 11. => k.tr("Move left and right. Each dog needs food in its own bowl.", "Di chuyển trái phải. Mỗi chú cún cần đồ ăn trong bát của mình."),
@@ -2066,7 +2222,11 @@ impl Play for Dinner {
             _ => "",
         };
         if !t.is_empty() && !s.over {
-            k.strip(t, W / 2., 184., 25., 1190., false);
+            if k.up {
+                tip(k, t);
+            } else {
+                k.strip(t, W / 2., 184., 25., 1190., false);
+            }
         }
     }
 }
@@ -2118,9 +2278,17 @@ impl Play for Storm {
             let mut dir = if d.x.abs() > 0.1 { (d.x.signum() as i32, 0) } else if d.y.abs() > 0.1 { (0, d.y.signum() as i32) } else { (0, 0) };
             if dir != (0, 0) {
                 self.path.clear();
-            } else if k.held && (k.m.y > 70. || k.m.x < W - 90.) {
+            } else if k.stick.length() > 0.3 {
+                self.path.clear();
+                // the stronger direction; if there is a wall, the other one
+                let (x, y) = ((k.stick.x.signum() as i32, 0), (0, k.stick.y.signum() as i32));
+                let (a, b) = if k.stick.x.abs() > k.stick.y.abs() { (x, y) } else { (y, x) };
+                let p = self.s.me();
+                let side = k.stick.x.abs().min(k.stick.y.abs()) > 0.3;
+                dir = if !self.s.free((p.0 + a.0, p.1 + a.1)) && side { b } else { a };
+            } else if k.held && k.inw {
                 let o = self.at((0, 0)) - vec2(c, c) / 2.;
-                let q = ((k.m - o) / c).floor();
+                let q = ((k.wm - o) / c).floor();
                 let q = (q.x as i32, q.y as i32);
                 if self.s.free(q) && q != self.s.me() {
                     // walk there the short way
@@ -2195,7 +2363,12 @@ impl Play for Storm {
         let s = &self.s;
         let c = self.c();
         let sc = c / 72.;
-        clear_background(rgb(0x3a3550));
+        if k.up {
+            let h = self.s.h as f32 * c + 40.;
+            look_at(k, self.px[0], Rect::new(0., 378. - h / 2., W, h), 390., (0.9, 1.3));
+        } else {
+            clear_background(rgb(0x3a3550));
+        }
         draw_rectangle(0., 0., W, H, rgb(0x5a5170));
         let o = self.at((0, 0)) - vec2(c, c) / 2.;
         for y in 0..s.h {
@@ -2302,13 +2475,18 @@ impl Play for Storm {
                 let q = self.at(p);
                 if (k.t * 0.22 + j as f32 * 0.21).fract() < 0.2 && q.distance(me) > r * 0.9 {
                     let kit = p == s.kitten.0;
-                    k.otext(if kit { k.tr("meow…", "meo…") } else { k.tr("awooo…", "auuu…") }, q.x.clamp(60., 1220.), q.y - c * 0.3, 23., rgb(0xcfd6ff));
+                    k.otext(if kit { k.tr("meow…", "meo…") } else { k.tr("awooo…", "auuu…") }, q.x.clamp(k.seen().x + 60., k.seen().right() - 60.), (q.y - c * 0.3).clamp(k.seen().y + 30., k.seen().bottom() - 20.), 23., rgb(0xcfd6ff));
                 }
             }
         }
         k.draw_parts();
         if self.say.0 > 0. {
             k.bubble(&self.say.1, me.x, me.y - c * 0.62, 27., CREAM);
+        }
+        k.frame();
+        if !s.over {
+            sign(k, self.at(s.bed), 0xa5d2f5, |q| heart(q.x, q.y, 10., rgb(0xff8fa3)));
+            pad(k);
         }
         obox(14., 12., 236., 46., 18., CREAM);
         for i in 0..5 {
@@ -2332,7 +2510,7 @@ impl Play for Storm {
         if !s.over {
             tip(k, t);
         } else {
-            k.otext(k.tr("All together. Not afraid any more.", "Có nhau rồi. Không sợ nữa."), 640., 60., 42., rgb(0xffd23f));
+            k.otext(k.tr("All together. Not afraid any more.", "Có nhau rồi. Không sợ nữa."), if k.up { k.w / 2. } else { 640. }, k.window().map_or(60., |w| w.1 + 60.), 42., rgb(0xffd23f));
         }
     }
 }
@@ -2346,14 +2524,20 @@ struct Choir {
 }
 impl Choir {
     fn x(i: usize) -> f32 {
-        W / 2. + (i as f32 - 2.) * 196.
+        let (w, _, up) = dim();
+        w / 2. + (i as f32 - 2.) * if up { 139. } else { 196. }
+    }
+    /// Height of the rings.
+    fn line() -> f32 {
+        let (_, h, up) = dim();
+        if up { h - 420. } else { 440. }
     }
     fn sing(&mut self, k: &mut K, i: usize) {
         let (p, good) = self.s.sing(i);
         k.play_v(howl_name(p), 0.85);
         self.pose[i] = 0.42;
         if good {
-            k.burst(vec2(Choir::x(i), 440.), 7, rgb(0xff6b8b), 170., 3);
+            k.burst(vec2(Choir::x(i), Choir::line()), 7, rgb(0xff6b8b), 170., 3);
         } else {
             self.miss[i] = 0.35;
         }
@@ -2391,59 +2575,65 @@ impl Play for Choir {
                 self.sing(k, i);
             }
         }
-        if k.click && k.m.y > 90. {
-            let i = ((k.m.x - Choir::x(0)) / 196.).round();
-            if (0. ..5.).contains(&i) {
-                self.sing(k, i as usize);
+        for i in 0..5 {
+            // several fingers may tap at the same time
+            let h = k.h;
+            if k.tapped(Choir::x(i), h / 2. + 60., Choir::x(1) - Choir::x(0), h - 80.) {
+                self.sing(k, i);
             }
         }
     }
     fn draw(&mut self, k: &mut K) {
         let s = &self.s;
-        vgrad(0., 0., W, H, rgb(0x1d2558), rgb(0x7a63b8));
+        let up = k.up;
+        let ly = Choir::line();
+        // how much lower the roof and the dogs are than on the wide page
+        let dy = ly - 440.;
+        vgrad(0., 0., k.w, k.h, rgb(0x1d2558), rgb(0x7a63b8));
         for i in 0..70 {
             let a = 0.35 + 0.65 * ((k.t * 1.6 + i as f32 * 2.1).sin() * 0.5 + 0.5);
-            ell(h01(i) * W, h01(i + 90) * 470., 2., 2., 0., al(WHITE, a));
+            ell(h01(i) * k.w, h01(i + 90) * (ly + 30.), 2., 2., 0., al(WHITE, a));
         }
-        glow(1060., 150., 230., 230., al(rgb(0xfff1b8), 0.4));
-        ell(1060., 150., 78., 78., 0., rgb(0xfff1b8));
-        for (x, y, r) in [(1036., 130., 13.), (1086., 172., 18.), (1074., 112., 9.)] {
+        let (mx, my) = if up { (k.w - 1160., 80.) } else { (0., 0.) };
+        glow(mx + 1060., my + 150., 230., 230., al(rgb(0xfff1b8), 0.4));
+        ell(mx + 1060., my + 150., 78., 78., 0., rgb(0xfff1b8));
+        for (x, y, r) in [(mx + 1036., my + 130., 13.), (mx + 1086., my + 172., 18.), (mx + 1074., my + 112., 9.)] {
             ell(x, y, r, r, 0., rgb(0xecd98f));
         }
         // the moon listens
         let e = (k.t * 0.3).fract() < 0.05;
-        for x in [1042., 1076.] {
-            if e { draw_line(x - 6., 150., x + 6., 150., 3., INK) } else { ell(x, 150., 4.4, 5.6, 0., INK) }
+        for x in [mx + 1042., mx + 1076.] {
+            if e { draw_line(x - 6., my + 150., x + 6., my + 150., 3., INK) } else { ell(x, my + 150., 4.4, 5.6, 0., INK) }
         }
-        let m: Vec<Vec2> = (0..9).map(|i| { let a = 0.5 + i as f32 / 8. * 2.14; vec2(1059. + a.cos() * 20., 160. + a.sin() * 14.) }).collect();
+        let m: Vec<Vec2> = (0..9).map(|i| { let a = 0.5 + i as f32 / 8. * 2.14; vec2(mx + 1059. + a.cos() * 20., my + 160. + a.sin() * 14.) }).collect();
         stroke(&m, 1.6, INK);
         // the roof they sit on
-        fill(&[vec2(60., 610.), vec2(1220., 610.), vec2(1330., 760.), vec2(-50., 760.)], INK);
-        fill(&[vec2(64., 615.), vec2(1216., 615.), vec2(1326., 760.), vec2(-46., 760.)], rgb(0xb8563f));
-        for r in 0..3 {
+        let e = if up { -60. } else { 60. };
+        fill(&[vec2(e, dy + 610.), vec2(k.w - e, dy + 610.), vec2(k.w - e + 110., k.h + 40.), vec2(e - 110., k.h + 40.)], INK);
+        fill(&[vec2(e + 4., dy + 615.), vec2(k.w - e - 4., dy + 615.), vec2(k.w - e + 106., k.h + 40.), vec2(e - 106., k.h + 40.)], rgb(0xb8563f));
+        for r in 0..if up { 7 } else { 3 } {
             for i in 0..26 {
-                let y = 634. + r as f32 * 38.;
+                let y = dy + 634. + r as f32 * 38.;
                 let q = -20. + i as f32 * 52. + (r % 2) as f32 * 26.;
                 ell(q, y, 27., 13., 0., al(rgb(0x7f3528), 0.5));
                 ell(q, y - 4., 25., 11., 0., rgb(0xc96a50));
             }
         }
-        const LINE: f32 = 440.;
         let pal = [0x8fb8ff, 0xff9f8a, 0xffa6cf, 0x8fe3d2, 0xffdf7a];
         for i in 0..5 {
             let x = Choir::x(i);
-            vgrad(x - 52., 90., 104., LINE - 90., al(WHITE, 0.02), al(WHITE, 0.13));
+            vgrad(x - 52., 90., 104., ly - 90., al(WHITE, 0.02), al(WHITE, 0.13));
             let on = self.pose[i] > 0.;
             let r = 37. + if on { 5. } else { 0. };
-            ell(x, LINE, r + 4., r + 4., 0., INK);
-            ell(x, LINE, r, r, 0., if self.miss[i] > 0. { rgb(0x9b93a8) } else if on { WHITE } else { al(rgb(pal[i]), 0.55) });
-            ell(x, LINE, r - 7., r - 7., 0., rgb(0x3d3a78));
-            k.ctext(&(i + 1).to_string(), x, LINE, 26., al(WHITE, 0.75));
+            ell(x, ly, r + 4., r + 4., 0., INK);
+            ell(x, ly, r, r, 0., if self.miss[i] > 0. { rgb(0x9b93a8) } else if on { WHITE } else { al(rgb(pal[i]), 0.55) });
+            ell(x, ly, r - 7., r - 7., 0., rgb(0x3d3a78));
+            k.ctext(&(i + 1).to_string(), x, ly, 26., al(WHITE, 0.75));
         }
-        let fall = 185. + s.n as f32 * 2.5;
+        let fall = (185. + s.n as f32 * 2.5) * if up { ly / 520. } else { 1. };
         for (t, l, st) in &s.notes {
-            let y = LINE - (t - s.time) * fall;
-            if *st == 1 || !(40. ..LINE + 70.).contains(&y) {
+            let y = ly - (t - s.time) * fall;
+            if *st == 1 || !(40. ..ly + 70.).contains(&y) {
                 continue;
             }
             let x = Choir::x(*l);
@@ -2463,26 +2653,32 @@ impl Play for Choir {
             l.happy = on;
             l.fan = if *id == JENNY && on { 0.8 } else { 0. };
             let sw = (s.time / s.beat * 3.14159).sin() * 0.03;
-            dog_tilt(vec2(x - 8., 622.), 1.5, 1., *id, &l, if on { -0.3 } else { sw }, true);
+            dog_tilt(vec2(x - if up { 2. } else { 8. }, dy + 622.), if up { 1.32 } else { 1.5 }, 1., *id, &l, if on { -0.3 } else { sw }, true);
             if on {
-                k.otext(["Auuu", "Auu", "Auuu", "Auu", "Auuu"][i], x + 34., 506. - (0.42 - self.pose[i]) * 50., 25., CREAM);
+                k.otext(["Auuu", "Auu", "Auuu", "Auu", "Auuu"][i], x + 34., dy + 506. - (0.42 - self.pose[i]) * 50., 25., CREAM);
             }
         }
         k.draw_parts();
         let t = k.tr(s.name.0, s.name.1);
         let z = k.fit(t, 36., 700.);
-        k.otext(t, (k.tw(t, z) / 2. + 206.).max(420.), 40., z, rgb(0xffd23f));
+        if up {
+            let z = k.fit(t, 36., k.w - 40.);
+            k.otext(t, k.w / 2., 88., z, rgb(0xffd23f));
+        } else {
+            k.otext(t, (k.tw(t, z) / 2. + 206.).max(420.), 40., z, rgb(0xffd23f));
+        }
         obox(14., 14., 168., 44., 18., CREAM);
         heart(40., 36., 12., rgb(0xff5d6c));
         k.text(&format!("{} / {}", s.good, s.notes.len()), 62., 36., 27., INK);
         if s.row >= 5 {
-            k.otext(&format!("{} {}", s.row, k.tr("in a row!", "nốt liền!")), 106., 86., 27., rgb(0x9be08a));
+            k.otext(&format!("{} {}", s.row, k.tr("in a row!", "nốt liền!")), if up { 330. } else { 106. }, if up { 38. } else { 86. }, 27., rgb(0x9be08a));
         }
-        obox(14., 700., 1252., 12., 5., rgb(0x3d3a78));
-        rrect(16., 702., 1248. * (s.time / s.end).min(1.), 8., 4., rgb(0xffd23f));
+        let (w, h) = (k.w, k.h);
+        obox(14., h - 20., w - 28., 12., 5., rgb(0x3d3a78));
+        rrect(16., h - 18., (w - 32.) * (s.time / s.end).min(1.), 8., 4., rgb(0xffd23f));
         if s.n == 0 && s.time < 6. {
             let t = k.tr("When a bubble reaches the ring, tap that dog. Keys 1 to 5, mouse or finger.", "Khi bong bóng chạm vòng tròn, bấm vào chú cún đó. Phím 1 đến 5, chuột hoặc ngón tay.");
-            k.strip(t, W / 2., 676., 25., 1190., true);
+            k.strip(t, w / 2., h - 44., 25., 1190., true);
         }
     }
 }

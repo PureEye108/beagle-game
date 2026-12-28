@@ -86,6 +86,34 @@ pub const WEB: bool = cfg!(target_arch = "wasm32");
 
 pub const W: f32 = 1280.;
 pub const H: f32 = 720.;
+thread_local! {
+    static DIM: std::cell::Cell<(f32, f32, bool)> = const { std::cell::Cell::new((W, H, false)) };
+}
+/// Size of the page the buttons and texts are on, and whether it stands upright (a phone held upright).
+/// Wide: always 1280 x 720. Upright: 720 wide and as tall as the phone.
+pub fn dim() -> (f32, f32, bool) {
+    DIM.with(|d| d.get())
+}
+pub fn up() -> bool {
+    dim().2
+}
+/// Upright only: a window on the page through which one sees a part of the game world.
+#[derive(Clone, Copy)]
+pub struct View {
+    pub y: f32,
+    pub h: f32,
+    /// page units for one unit of the world
+    pub z: f32,
+    pub c: Vec2,
+}
+impl View {
+    fn page(&self, p: Vec2) -> Vec2 {
+        (p - self.c) * self.z + vec2(dim().0 / 2., self.y + self.h / 2.)
+    }
+    fn world(&self, p: Vec2) -> Vec2 {
+        (p - vec2(dim().0 / 2., self.y + self.h / 2.)) / self.z + self.c
+    }
+}
 pub const INK: Color = Color::new(0.20, 0.13, 0.19, 1.);
 pub const CREAM: Color = Color::new(1.0, 0.97, 0.89, 1.);
 /// Outline thickness.
@@ -312,6 +340,31 @@ pub struct K {
     font: Font,
     pub s: f32,
     pub m: Vec2,
+    /// size of the page: 1280 x 720, or 720 x (tall) on an upright phone
+    pub w: f32,
+    pub h: f32,
+    pub up: bool,
+    /// this game has an upright layout
+    pub tall: bool,
+    /// the pointer in the game world, and whether it is on the world (not on a button below it)
+    pub wm: Vec2,
+    pub inw: bool,
+    /// everything that touches the screen now, and what has just touched it (true = the main finger)
+    pub pts: Vec<Vec2>,
+    taps: Vec<(Vec2, bool)>,
+    finger: Option<u64>,
+    v: Option<View>,
+    vis: std::cell::Cell<Rect>,
+    cs: std::cell::Cell<f32>,
+    off: Vec2,
+    /// drawing goes into the window now
+    iv: std::cell::Cell<bool>,
+    /// the flying pieces belong to the page, not to the world
+    pub page_parts: bool,
+    cam: Option<Vec2>,
+    padc: Option<(Vec2, f32)>,
+    /// thumb pad on upright phones, length 0 to 1
+    pub stick: Vec2,
     pub click: bool,
     pub held: bool,
     pub t: f32,
@@ -337,7 +390,9 @@ pub struct K {
 
 pub fn conf(title: &str, icon: Option<miniquad::conf::Icon>) -> Conf {
     let big = if std::env::var("CARTOON_BIG").is_ok() { 2 } else { 1 };
-    Conf { window_title: title.into(), window_width: 1280 * big, window_height: 720 * big, high_dpi: true, sample_count: 4, icon, ..Default::default() }
+    // CARTOON_SIZE=390x844 tries the shape of a phone
+    let (w, h) = std::env::var("CARTOON_SIZE").ok().and_then(|v| v.split_once('x').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?)))).unwrap_or((1280 * big, 720 * big));
+    Conf { window_title: title.into(), window_width: w, window_height: h, high_dpi: true, sample_count: 4, icon, ..Default::default() }
 }
 
 impl K {
@@ -389,7 +444,7 @@ impl K {
         unsafe {
             web::cart_ready()
         };
-        K { font, s: 1., m: Vec2::ZERO, click: false, held: false, t: 0., dt: 0., snd, music: mus, tunes: vec![], tune: 0, sound_on, vi, tongues: None, save, file, test, frame: 0, parts: vec![], trans: None, shake: 0., ui_t: 0., full: false, quit: false }
+        K { font, s: 1., m: Vec2::ZERO, w: W, h: H, up: false, tall: false, wm: Vec2::ZERO, inw: true, pts: vec![], taps: vec![], finger: None, v: None, vis: std::cell::Cell::new(Rect::new(0., 0., W, H)), cs: std::cell::Cell::new(1.), off: Vec2::ZERO, iv: std::cell::Cell::new(false), page_parts: false, cam: None, padc: None, stick: Vec2::ZERO, click: false, held: false, t: 0., dt: 0., snd, music: mus, tunes: vec![], tune: 0, sound_on, vi, tongues: None, save, file, test, frame: 0, parts: vec![], trans: None, shake: 0., ui_t: 0., full: false, quit: false }
     }
     pub async fn add_sound(&mut self, name: &'static str, b: Vec<f32>) {
         if self.test.is_none() {
@@ -467,11 +522,11 @@ impl K {
         let (list, now) = (t.list, t.lang);
         let mut done = is_key_pressed(KeyCode::Escape);
         for (i, l) in list.iter().enumerate() {
-            let x = W / 2. + ((i % 2) as f32 - 0.5) * 380.;
-            let y = 196. + (i / 2) as f32 * 88.;
+            let x = self.w / 2. + ((i % 2) as f32 - 0.5) * if self.up { 344. } else { 380. };
+            let y = if self.up { self.h * 0.5 - 200. + (i / 2) as f32 * 100. } else { 196. + (i / 2) as f32 * 88. };
             let f = self.tongues.as_ref().unwrap().fonts[i].clone();
             let own = std::mem::replace(&mut self.font, f);
-            let hit = self.button(x, y, 340., 68., l.name, if i == now { rgb(0xffd23f) } else { CREAM });
+            let hit = self.button(x, y, if self.up { 320. } else { 340. }, 68., l.name, if i == now { rgb(0xffd23f) } else { CREAM });
             self.font = own;
             if hit {
                 self.speak(i);
@@ -532,15 +587,72 @@ impl K {
         self.ui_t += self.dt;
         self.shake = (self.shake - self.dt * 2.5).max(0.);
         let (sw, sh) = (screen_width(), screen_height());
-        self.s = (sw / W).min(sh / H).max(0.05);
+        self.up = self.tall && sh > sw * 1.1;
+        (self.w, self.h) = if self.up { (720., (720. * sh / sw).clamp(1160., 1640.)) } else { (W, H) };
+        DIM.with(|d| d.set((self.w, self.h, self.up)));
+        self.s = (sw / self.w).min(sh / self.h).max(0.05);
         let q = self.shake * self.shake * 14.;
-        let sh_off = vec2((self.t * 71.).sin(), (self.t * 57.).cos()) * q;
-        set_camera(&Camera2D { target: vec2(W / 2., H / 2.) + sh_off, zoom: vec2(2. * self.s / sw, 2. * self.s / sh), ..Default::default() });
+        self.off = vec2((self.t * 71.).sin(), (self.t * 57.).cos()) * q;
+        // what the view was in the last picture, for the pointer
+        let old = self.v.take().filter(|_| self.up);
+        self.ui();
+        let (s, w, h) = (self.s, self.w, self.h);
+        let page = |x: f32, y: f32| vec2((x - sw / 2.) / s + w / 2., (y - sh / 2.) / s + h / 2.);
         let (mx, my) = mouse_position();
-        self.m = vec2((mx - sw / 2.) / self.s + W / 2., (my - sh / 2.) / self.s + H / 2.);
+        self.m = page(mx, my);
         let busy = self.trans.is_some();
         self.click = is_mouse_button_pressed(MouseButton::Left) && !busy;
         self.held = is_mouse_button_down(MouseButton::Left) && !busy;
+        self.taps.clear();
+        self.pts.clear();
+        // fingers: the first one plays, others may press buttons at the same time
+        let dpi = screen_dpi_scale();
+        let all: Vec<Touch> = touches();
+        let live = |t: &&Touch| !matches!(t.phase, TouchPhase::Ended | TouchPhase::Cancelled);
+        let tp = |t: &Touch| page(t.position.x / dpi, t.position.y / dpi);
+        if self.up && all.iter().any(|t| live(&t)) {
+            if !all.iter().filter(live).any(|t| Some(t.id) == self.finger) {
+                self.finger = all.iter().filter(live).min_by_key(|t| (t.phase != TouchPhase::Started, t.id)).map(|t| t.id);
+            }
+            self.click = false;
+            for t in all.iter().filter(live) {
+                let main = Some(t.id) == self.finger;
+                if main {
+                    self.m = tp(t);
+                    self.held = !busy;
+                }
+                if !busy {
+                    self.pts.push(tp(t));
+                    if t.phase == TouchPhase::Started {
+                        self.taps.push((tp(t), main));
+                        self.click |= main;
+                    }
+                }
+            }
+        } else {
+            self.finger = None;
+            if self.click {
+                self.taps.push((self.m, true));
+            }
+            if self.held {
+                self.pts.push(self.m);
+            }
+        }
+        self.wm = old.map(|v| v.world(self.m)).unwrap_or(self.m);
+        self.inw = match old {
+            Some(v) => self.m.y > v.y && self.m.y < v.y + v.h,
+            None => self.m.y > 80. || self.m.x < self.w - 90.,
+        };
+        // the thumb pad
+        self.stick = Vec2::ZERO;
+        if let Some((c, r)) = self.padc.take().filter(|_| self.up) {
+            if let Some(p) = self.pts.iter().filter(|p| p.y > c.y - r * 1.25 && p.distance(c) < r * 2.4).min_by(|a, b| a.distance(c).total_cmp(&b.distance(c))) {
+                let d = *p - c;
+                if d.length() > r * 0.14 {
+                    self.stick = d.clamp_length_max(r) / r;
+                }
+            }
+        }
         if !WEB && is_key_pressed(KeyCode::F11) {
             self.full = !self.full;
             set_fullscreen(self.full);
@@ -562,6 +674,9 @@ impl K {
         }
     }
     pub fn draw_parts(&self) {
+        if self.page_parts && self.iv.get() {
+            return;
+        }
         for p in &self.parts {
             let f = (p.life / p.max).min(1.);
             let r = p.r * f.sqrt();
@@ -590,16 +705,19 @@ impl K {
     pub async fn end(&mut self) -> Option<i32> {
         let mut out = None;
         let mut clear = false;
+        self.ui();
+        let (pw, ph) = (self.w, self.h);
+        let mid = vec2(pw, ph) / 2.;
         if let Some((t, sc, sw)) = &mut self.trans {
             *t += self.dt / 0.38;
             let r = if *sw { *t } else { 1. - *t }.clamp(0., 1.);
-            let r = r * r * 780.;
+            let r = r * r * (mid.length() + 46.);
             let n = 64;
             for i in 0..n {
                 let a = i as f32 / n as f32 * 6.2832;
                 let b = (i + 1) as f32 / n as f32 * 6.2832;
                 let (u, v) = (vec2(a.cos(), a.sin()), vec2(b.cos(), b.sin()));
-                let c = vec2(W / 2., H / 2.);
+                let c = mid;
                 draw_triangle(c + u * r, c + u * 2600., c + v * 2600., INK);
                 draw_triangle(c + u * r, c + v * 2600., c + v * r, INK);
             }
@@ -612,14 +730,16 @@ impl K {
                     *sw = true;
                     self.ui_t = 0.;
                     self.parts.clear();
+                    self.cam = None;
+                    self.page_parts = false;
                 }
             }
         }
         if clear {
             self.trans = None;
         }
-        // bars outside the 16:9 picture
-        for (x, y, w, h) in [(-3000., -3000., 3000., 7000.), (W, -3000., 3000., 7000.), (-3000., -3000., 7000., 3000.), (-3000., H, 7000., 3000.)] {
+        // bars outside the picture
+        for (x, y, w, h) in [(-3000., -3000., 3000., 8000.), (pw, -3000., 3000., 8000.), (-3000., -3000., 8000., 3000.), (-3000., ph, 8000., 3000.)] {
             draw_rectangle(x, y, w, h, INK);
         }
         self.frame += 1;
@@ -639,17 +759,29 @@ impl K {
                 self.quit = true;
             }
         }
+        // The graphics library forgets letters when their store grows while it is still in use (text became black boxes).
+        // So the last thing in every picture is never a letter.
+        draw_rectangle(0., 0., 1., 1., al(INK, 0.004));
         next_frame().await;
         out
     }
 
     // ---------- text ----------
+    /// Size of the letters in the letter store. Big ones only in steps, so that a sharp phone screen does not fill the store.
+    fn px(&self, size: f32) -> u16 {
+        let f = (size * self.cs.get()).max(4.) as u16;
+        match f {
+            0..=31 => f,
+            32..=63 => f.div_ceil(4) * 4,
+            _ => (f.div_ceil(8) * 8).min(160),
+        }
+    }
     pub fn tw(&self, s: &str, size: f32) -> f32 {
-        let f = (size * self.s).max(4.) as u16;
+        let f = self.px(size);
         measure_text(s, Some(&self.font), f, size / f as f32).width
     }
     pub fn text(&self, s: &str, x: f32, y: f32, size: f32, c: Color) {
-        let f = (size * self.s).max(4.) as u16;
+        let f = self.px(size);
         draw_text_ex(s, x, y + size * 0.32, TextParams { font: Some(&self.font), font_size: f, font_scale: size / f as f32, color: c, ..Default::default() });
     }
     /// The size at which the text is not wider than w.
@@ -658,12 +790,15 @@ impl K {
         if n > w { size * w / n } else { size }
     }
     /// Centred text; y is the middle of the line.
+    fn line(&self) -> f32 {
+        if self.iv.get() { W - 60. } else { self.w - if self.up { 36. } else { 60. } }
+    }
     pub fn ctext(&self, s: &str, x: f32, y: f32, size: f32, c: Color) {
-        let size = self.fit(s, size, W - 60.);
+        let size = self.fit(s, size, self.line());
         self.text(s, x - self.tw(s, size) / 2., y, size, c);
     }
     pub fn otext(&self, s: &str, x: f32, y: f32, size: f32, c: Color) {
-        let size = self.fit(s, size, W - 60.);
+        let size = self.fit(s, size, self.line());
         let x = x - self.tw(s, size) / 2.;
         let o = (size * 0.075).max(2.5);
         for i in 0..12 {
@@ -676,7 +811,7 @@ impl K {
     /// Bouncy title, each letter its own height.
     pub fn title(&self, s: &str, x: f32, y: f32, size: f32, cols: &[Color]) {
         let one: f32 = s.chars().map(|c| if c == ' ' { size * 0.26 } else { self.tw(&c.to_string(), size) + size * 0.05 }).sum();
-        let size = size * (1130. / one).min(1.);
+        let size = size * ((self.w - if self.up { 44. } else { 150. }) / one).min(1.);
         let wd = |ch: char| if ch == ' ' { size * 0.26 } else { self.tw(&ch.to_string(), size) + size * 0.05 };
         let mut cx = x - s.chars().map(wd).sum::<f32>() / 2.;
         for (i, ch) in s.chars().enumerate() {
@@ -703,12 +838,22 @@ impl K {
             sz *= (w - 24.) / need;
         }
         self.ctext(label, x, y + dy + 1., sz, INK);
-        let hit = hot && self.click;
+        let hit = !self.busy() && self.tapped(x, y, w, h);
         if hit {
             self.play("click");
-            self.click = false;
         }
         hit
+    }
+    /// Has a finger (also a second one) or the mouse just pressed this place? Takes the press away.
+    pub fn tapped(&mut self, x: f32, y: f32, w: f32, h: f32) -> bool {
+        let click = self.click;
+        let i = self.taps.iter().position(|(p, main)| (p.x - x).abs() < w / 2. && (p.y - y).abs() < h / 2. && (!main || click));
+        if let Some(i) = i {
+            if self.taps.remove(i).1 {
+                self.click = false;
+            }
+        }
+        i.is_some()
     }
     /// Language + sound buttons, bottom right corner.
     /// True = the player wants the page with the languages.
@@ -718,7 +863,7 @@ impl K {
             Some(t) => t.list[t.lang].name,
             None => if self.vi { "Tiếng Việt" } else { "English" },
         };
-        let hit = self.button(W - 262., H - 44., 150., 48., l, rgb(0xbfe3ff));
+        let hit = self.button(self.w - 262., self.h - 44., 150., 48., l, rgb(0xbfe3ff));
         if hit && self.tongues.is_some() {
             ask = true;
         } else if hit {
@@ -731,7 +876,7 @@ impl K {
         }
         let on = self.sound_on;
         let lab = if on { self.tr("Sound on", "Có tiếng") } else { self.tr("Sound off", "Tắt tiếng") };
-        if self.button(W - 98., H - 44., 150., 48., lab, if on { rgb(0xc9f2c0) } else { rgb(0xd5ccd8) }) {
+        if self.button(self.w - 98., self.h - 44., 150., 48., lab, if on { rgb(0xc9f2c0) } else { rgb(0xd5ccd8) }) {
             self.toggle_sound();
         }
         ask
@@ -786,27 +931,32 @@ impl K {
         out
     }
     pub fn panel(&self, w: f32, h: f32) {
-        draw_rectangle(0., 0., W, H, Color::new(0.1, 0.06, 0.12, 0.5));
+        let (pw, ph) = (self.w, self.h);
+        draw_rectangle(0., 0., pw, ph, Color::new(0.1, 0.06, 0.12, 0.5));
         let g = ease_back((self.ui_t * 3.).clamp(0.05, 1.));
         let (w, h) = (w * g, h * g);
-        obox(W / 2. - w / 2., H / 2. - h / 2. + 9., w, h, 36., rgb(0xc9a98a));
-        obox(W / 2. - w / 2., H / 2. - h / 2., w, h, 36., CREAM);
+        obox(pw / 2. - w / 2., ph / 2. - h / 2. + 9., w, h, 36., rgb(0xc9a98a));
+        obox(pw / 2. - w / 2., ph / 2. - h / 2., w, h, 36., CREAM);
+    }
+    /// How much lower things in the middle of the page are than on the wide page.
+    pub fn oy(&self) -> f32 {
+        self.h / 2. - H / 2.
     }
     /// Pause panel: 1 continue, 2 restart, 3 level list
     pub fn pause_panel(&mut self) -> i32 {
         self.panel(460., 430.);
-        self.ctext(self.tr("Paused", "Tạm dừng"), W / 2., 205., 54., INK);
+        self.ctext(self.tr("Paused", "Tạm dừng"), self.w / 2., 205. + self.oy(), 54., INK);
         let mut r = 0;
         let l = self.tr("Continue", "Chơi tiếp");
-        if self.button(W / 2., 300., 300., 66., l, rgb(0x9be08a)) {
+        if self.button(self.w / 2., 300. + self.oy(), 300., 66., l, rgb(0x9be08a)) {
             r = 1
         }
         let l = self.tr("Start again", "Chơi lại màn này");
-        if self.button(W / 2., 388., 300., 66., l, rgb(0xffd166)) {
+        if self.button(self.w / 2., 388. + self.oy(), 300., 66., l, rgb(0xffd166)) {
             r = 2
         }
         let l = self.tr("Level list", "Danh sách màn");
-        if self.button(W / 2., 476., 300., 66., l, rgb(0x9ad4ff)) {
+        if self.button(self.w / 2., 476. + self.oy(), 300., 66., l, rgb(0x9ad4ff)) {
             r = 3
         }
         r
@@ -818,42 +968,130 @@ impl K {
         if self.tw(head, sz) > 560. {
             sz *= 560. / self.tw(head, sz);
         }
-        self.ctext(head, W / 2., 182., sz, INK);
+        self.ctext(head, self.w / 2., 182. + self.oy(), sz, INK);
         for i in 0..3 {
             let on = i < stars;
             let q = (self.ui_t * 2.4 - 0.5 - i as f32 * 0.45).clamp(0., 1.);
-            let x = W / 2. + (i as f32 - 1.) * 120.;
-            let y = 285. - if i == 1 { 16. } else { 0. };
+            let x = self.w / 2. + (i as f32 - 1.) * 120.;
+            let y = 285. + self.oy() - if i == 1 { 16. } else { 0. };
             star(x, y, 46., 0., false);
             if on && q > 0. {
                 star(x, y, 46. * ease_back(q), (1. - q) * 2., true);
             }
         }
         for (i, l) in lines.iter().enumerate() {
-            self.ctext(l, W / 2., 372. + i as f32 * 34., 27., rgb(0x6b5563));
+            self.ctext(l, self.w / 2., 372. + self.oy() + i as f32 * 34., 27., rgb(0x6b5563));
         }
         let mut r = 0;
         let l = self.tr("List", "Danh sách");
-        if self.button(W / 2. - 190., 512., 160., 64., l, rgb(0x9ad4ff)) {
+        if self.button(self.w / 2. - 190., 512. + self.oy(), 160., 64., l, rgb(0x9ad4ff)) {
             r = 3
         }
         let l = self.tr("Again", "Chơi lại");
-        if self.button(W / 2., 512., 160., 64., l, rgb(0xffd166)) {
+        if self.button(self.w / 2., 512. + self.oy(), 160., 64., l, rgb(0xffd166)) {
             r = 2
         }
         let l = if last { self.tr("The end!", "Kết thúc!") } else { self.tr("Next", "Tiếp") };
-        if self.button(W / 2. + 190., 512., 160., 64., l, rgb(0x9be08a)) || is_key_pressed(KeyCode::Enter) {
+        if self.button(self.w / 2. + 190., 512. + self.oy(), 160., 64., l, rgb(0x9be08a)) || is_key_pressed(KeyCode::Enter) {
             r = 1
         }
         r
     }
     /// Zoomed view for the game world: `z` times bigger, with (cx, cy) in the middle of the screen.
     pub fn zoom(&self, z: f32, cx: f32, cy: f32) {
-        set_camera(&Camera2D { target: vec2(cx, cy), zoom: vec2(2. * self.s * z / screen_width(), 2. * self.s * z / screen_height()), ..Default::default() });
+        self.cs.set(self.s * z);
+        set_camera(&Camera2D { target: vec2(cx, cy) + self.off, zoom: vec2(2. * self.s * z / screen_width(), 2. * self.s * z / screen_height()), ..Default::default() });
     }
     /// Back to the normal view for buttons and text.
     pub fn ui(&self) {
-        self.zoom(1., W / 2., H / 2.);
+        self.iv.set(false);
+        self.vis.set(Rect::new(0., 0., self.w, self.h));
+        self.zoom(1., self.w / 2., self.h / 2.);
+    }
+    /// Upright only: from now on the pictures of the game world go into a window (y and height on the page),
+    /// `z` times as big, with `c` in the middle but never looking out of `world`. Wide: nothing changes.
+    pub fn view(&mut self, y: f32, h: f32, z: f32, c: Vec2, world: Rect) {
+        if !self.up {
+            return;
+        }
+        let (vw, vh) = (self.w / z, h / z);
+        let mid = |c: f32, a: f32, l: f32, v: f32| if v >= l { a + l / 2. } else { c.clamp(a + v / 2., a + l - v / 2.) };
+        let c = vec2(mid(c.x, world.x, world.w, vw), mid(c.y, world.y, world.h, vh));
+        self.v = Some(View { y, h, z, c });
+        self.iv.set(true);
+        self.vis.set(Rect::new(c.x - vw / 2., c.y - vh / 2., vw, vh));
+        self.cs.set(self.s * z);
+        let d = screen_dpi_scale();
+        let (sw, sh) = (screen_width(), screen_height());
+        let (pw, ph) = (self.w * self.s, h * self.s);
+        let bottom = sh / 2. + (self.h / 2. - y - h) * self.s;
+        let vp = (((sw - pw) / 2. * d) as i32, (bottom * d) as i32, (pw * d) as i32, (ph * d) as i32);
+        set_camera(&Camera2D { target: c + self.off, zoom: vec2(2. * self.s * z / pw, 2. * self.s * z / ph), viewport: Some(vp), ..Default::default() });
+    }
+    /// Upright only: top and bottom of the window on the page.
+    pub fn window(&self) -> Option<(f32, f32)> {
+        self.v.map(|v| (v.y, v.y + v.h))
+    }
+    /// Back to the page, with a line above and below the window.
+    pub fn frame(&self) {
+        self.ui();
+        if let Some(v) = self.v {
+            draw_rectangle(0., v.y - 5., self.w, 5., INK);
+            draw_rectangle(0., v.y + v.h, self.w, 5., INK);
+        }
+    }
+    /// The camera glides after `t`.
+    pub fn follow(&mut self, t: Vec2) -> Vec2 {
+        let c = match self.cam {
+            Some(c) if c.distance(t) < 900. => c + (t - c) * (1. - (-6. * self.dt).exp()),
+            _ => t,
+        };
+        self.cam = Some(c);
+        c
+    }
+    /// The world the player can see now.
+    pub fn seen(&self) -> Rect {
+        self.vis.get()
+    }
+    /// Upright only, after `ui()`: a sign at the edge of the window for something outside it. Returns where the sign is.
+    pub fn edge(&self, p: Vec2, c: Color) -> Option<Vec2> {
+        let v = self.v?;
+        let q = v.page(p);
+        let (a, b) = (vec2(42., v.y + 44.), vec2(self.w - 42., v.y + v.h - 42.));
+        if q.x > -8. && q.x < self.w + 8. && q.y > v.y && q.y < v.y + v.h {
+            return None;
+        }
+        let e = q.clamp(a, b);
+        let d = (q - e).normalize_or_zero();
+        let n = vec2(-d.y, d.x);
+        let r = 21.;
+        stroke(&[e + d * (r + 11.), e + n * r * 0.8, e - n * r * 0.8, e + d * (r + 11.)], 3., INK);
+        ell(e.x, e.y, r + 3., r + 3., 0., INK);
+        fill(&[e + d * (r + 11.), e + n * r * 0.8, e - n * r * 0.8], c);
+        ell(e.x, e.y, r, r, 0., c);
+        Some(e)
+    }
+    /// Upright only: the thumb pad, in the middle of the space from y to the bottom of the page.
+    pub fn pad(&mut self, y: f32, bottom: f32) {
+        if !self.up {
+            return;
+        }
+        let r = ((bottom - y) * 0.42).min(150.);
+        let c = vec2(self.w / 2., (y + bottom) / 2.);
+        self.padc = Some((c, r));
+        ell(c.x, c.y, r + 4., r + 4., 0., al(CREAM, 0.35));
+        ell(c.x, c.y, r, r, 0., al(INK, 0.55));
+        for i in 0..4 {
+            let a = i as f32 * 1.5708;
+            let (d, n) = (vec2(a.cos(), a.sin()), vec2(-a.sin(), a.cos()));
+            let on = self.stick.dot(d) > 0.4;
+            fill(&[c + d * r * 0.9, c + d * r * 0.68 + n * r * 0.16, c + d * r * 0.68 - n * r * 0.16], if on { rgb(0xffd23f) } else { al(CREAM, 0.7) });
+        }
+        let k = c + self.stick * r * 0.55;
+        ell(k.x, k.y + 5., r * 0.4 + 4., r * 0.4 + 4., 0., INK);
+        ell(k.x, k.y, r * 0.4 + 4., r * 0.4 + 4., 0., INK);
+        ell(k.x, k.y, r * 0.4, r * 0.4, 0., CREAM);
+        ell(k.x - r * 0.1, k.y - r * 0.13, r * 0.16, r * 0.09, -0.4, WHITE);
     }
     /// Splits a text into lines that fit `maxw`.
     pub fn wrap(&self, s: &str, size: f32, maxw: f32) -> Vec<String> {
@@ -902,6 +1140,7 @@ impl K {
         if s.is_empty() {
             return;
         }
+        let max = if self.up { self.w - 70. } else { max };
         let mut v = wrap(self, s, size, max);
         if v.len() > 1 {
             // lines of about the same length
@@ -927,22 +1166,24 @@ impl K {
     pub fn tip(&self, s: &str) {
         if !s.is_empty() {
             let w = self.tw(s, 25.) + 44.;
-            rrect(W / 2. - w / 2., H - 47., w, 40., 18., al(INK, 0.82));
-            self.ctext(s, W / 2., H - 27., 25., CREAM);
+            rrect(self.w / 2. - w / 2., self.h - 47., w, 40., 18., al(INK, 0.82));
+            self.ctext(s, self.w / 2., self.h - 27., 25., CREAM);
         }
     }
     pub fn pause_button(&mut self) -> bool {
-        let r = self.button(W - 44., 40., 54., 50., "", CREAM);
-        rrect(W - 55., 28., 8., 24., 3., INK);
-        rrect(W - 41., 28., 8., 24., 3., INK);
+        let r = self.button(self.w - 44., 40., 54., 50., "", CREAM);
+        rrect(self.w - 55., 28., 8., 24., 3., INK);
+        rrect(self.w - 41., 28., 8., 24., 3., INK);
         r || is_key_pressed(KeyCode::Escape) || is_key_pressed(KeyCode::P)
     }
     /// Speech bubble with its tail pointing down at (x, y).
     pub fn bubble(&self, s: &str, x: f32, y: f32, size: f32, c: Color) {
         let w = self.tw(s, size) + 32.;
         let h = size * 1.35;
-        let by = (y - h - 16.).max(8.);
-        let bx = (x - w / 2.).clamp(if by < 100. { 178. } else { 12. }, W - w - if by < 80. { 84. } else { 12. });
+        let r = self.vis.get();
+        let by = (y - h - 16.).max(r.y + 8.);
+        let (l, e) = if self.up { (10., 10.) } else { (if by < 100. { 178. } else { 12. }, if by < 80. { 84. } else { 12. }) };
+        let bx = (x - w / 2.).min(r.right() - w - e).max(r.x + l);
         let tail = [vec2(x - 10., by + h - 2.), vec2(x + 10., by + h - 2.), vec2(x, y)];
         stroke(&[tail[0], tail[2], tail[1]], OW, INK);
         obox(bx, by, w, h, h / 2.2, c);
@@ -991,9 +1232,13 @@ pub fn wrap(k: &K, t: &str, size: f32, w: f32) -> Vec<String> {
 }
 /// Confetti for wins.
 pub fn confetti(k: &mut K) {
+    if k.up {
+        k.parts.clear();
+        k.page_parts = true;
+    }
     for i in 0..70 {
         let l = rand::gen_range(1.4, 2.6);
         let c = [rgb(0xff6b6b), rgb(0xffd23f), rgb(0x6bcb77), rgb(0x4d96ff), rgb(0xff9ff3)][i % 5];
-        k.parts.push(Part { p: vec2(rand::gen_range(0., W), rand::gen_range(-160., -10.)), v: vec2(rand::gen_range(-60., 60.), rand::gen_range(120., 320.)), life: l, max: l, r: rand::gen_range(6., 11.), c, g: 60., kind: 2 });
+        k.parts.push(Part { p: vec2(rand::gen_range(0., k.w), rand::gen_range(-160., -10.)), v: vec2(rand::gen_range(-60., 60.), rand::gen_range(120., 320.)), life: l, max: l, r: rand::gen_range(6., 11.), c, g: 60., kind: 2 });
     }
 }

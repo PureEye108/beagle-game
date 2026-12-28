@@ -70,7 +70,11 @@
     var touch = window.matchMedia('(pointer: coarse)').matches;
     if (touch && !Page.app && document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen({ navigationUI: 'hide' })
-        .then(function () { return screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); })
+        .then(function () {
+          // The Beagle Game may be held as you like
+          if (/\b(flower|beagle)\b/.test(document.body.className)) return;
+          return screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape');
+        })
         .catch(function () {});
     }
     load(document.body.dataset.wasm);

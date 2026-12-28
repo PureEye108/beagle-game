@@ -363,3 +363,5 @@ A Little Night Music (Mozart)	Малка нощна музика (Моцарт)
 The Blue Danube (Strauss)	На хубавия син Дунав (Щраус)
 Can-can (Offenbach)	Канкан (Офенбах)
 Language	Език
+Slide	Плъзгай
+Jump	Скачай

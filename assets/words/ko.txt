@@ -369,3 +369,5 @@ The Blue Danube (Strauss)	아름답고 푸른 도나우강 (슈트라우스)
 The Entertainer (Joplin)	엔터테이너 (조플린)
 Can-can (Offenbach)	캉캉 (오펜바흐)
 Language	언어
+Slide	슬라이드
+Jump	점프

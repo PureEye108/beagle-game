@@ -369,3 +369,5 @@ The Blue Danube (Strauss)	蓝色多瑙河（施特劳斯）
 The Entertainer (Joplin)	演艺人（乔普林）
 Can-can (Offenbach)	康康舞（奥芬巴赫）
 Language	语言
+Slide	滑
+Jump	跳

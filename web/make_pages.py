@@ -2,9 +2,9 @@
 """Writes the web pages of the games. Usage: make_pages.py OUT_FOLDER
 Texts in EN, VN, ES and 中文 are here. The Beagle Game speaks ten languages, the other games English and Vietnamese.
 GAMES=beagle-game python3 make_pages.py OUT makes a folder with this one game only (index.html = the game)."""
-import html, json, os, pathlib, shutil, sys
+import html, json, os, pathlib, re, shutil, sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(sys.argv[1])
 E = html.escape
@@ -27,10 +27,10 @@ for _l in COMMON:
 BEAGLE = "https://github.com/PureEye108/beagle-game"  # downloads of The Beagle Game are on GitHub
 GAMES = {
     "beagle-game": dict(cls="beagle", wasm="BeagleGame", c="#ffd9a8", t={
-        "en": dict(name="The Beagle Game", lead="Snoopy, Joy, Winnie, Jenny and Puppy. Five beagles, twelve games, one family.", h1="Choose a dog. Each one has its own game. In seven more, all five play together.", h2="Walk with the arrow keys, or hold the mouse or your finger where the dog should go.", h3="Be kind on the way: share, cuddle, help. New friends move in with you.", short="Steal sausages with Winnie, guard with Snoopy, cuddle with Joy, fly with Jenny and run with Puppy. 360 levels."),
-        "vn": dict(name="Gia Đình Beagle", lead="Snoopy, Joy, Winnie, Jenny và Puppy. Năm chú beagle, mười hai trò chơi, một gia đình.", h1="Chọn một chú cún. Mỗi chú có trò chơi riêng. Thêm bảy trò cả năm cùng chơi.", h2="Đi bằng phím mũi tên, hoặc giữ chuột hay ngón tay ở chỗ muốn cún chạy tới.", h3="Hãy tử tế trên đường đi: chia sẻ, ôm ấp, giúp đỡ. Bạn mới sẽ dọn về ở cùng.", short="Trộm xúc xích với Winnie, canh gác với Snoopy, ôm ấp với Joy, bay với Jenny và chạy với Puppy. 360 màn."),
-        "es": dict(name="The Beagle Game", lead="Snoopy, Joy, Winnie, Jenny y Puppy. Cinco beagles, doce juegos, una familia.", h1="Elige un perro. Cada uno tiene su juego. En otros siete juegan los cinco juntos.", h2="Camina con las flechas, o mantén pulsado el ratón o el dedo donde quieras ir.", h3="Sé amable por el camino: comparte, abraza, ayuda. Los nuevos amigos se mudan contigo.", short="Roba salchichas con Winnie, vigila con Snoopy, abraza con Joy, vuela con Jenny y corre con Puppy. 360 niveles."),
-        "zh": dict(name="The Beagle Game", lead="Snoopy、Joy、Winnie、Jenny 和 Puppy。五只比格犬，十二个游戏，一个家。", h1="选一只狗狗。每只都有自己的游戏，另有七个五只一起玩的游戏。", h2="用方向键走动，或按住鼠标、手指，指向想去的地方。", h3="一路上要友善：分享、拥抱、帮助。新朋友会搬来一起住。", short="和 Winnie 偷香肠，和 Snoopy 守护家人，和 Joy 拥抱，和 Jenny 飞翔，和 Puppy 奔跑。共 360 关。"),
+        "en": dict(name="The Beagle Game", lead="Snoopy, Joy, Winnie, Jenny and Puppy. Five beagles, twelve games, one family.", h1="Choose a dog. Each one has its own game. In seven more, all five play together.", h2="On a computer: arrow keys or mouse. On a phone: hold it upright and use the round pad, or turn it sideways.", h3="Be kind on the way: share, cuddle, help. New friends move in with you.", short="Steal sausages with Winnie, guard with Snoopy, cuddle with Joy, fly with Jenny and run with Puppy. 360 levels."),
+        "vn": dict(name="Gia Đình Beagle", lead="Snoopy, Joy, Winnie, Jenny và Puppy. Năm chú beagle, mười hai trò chơi, một gia đình.", h1="Chọn một chú cún. Mỗi chú có trò chơi riêng. Thêm bảy trò cả năm cùng chơi.", h2="Trên máy tính: phím mũi tên hoặc chuột. Trên điện thoại: cứ cầm dọc và dùng nút tròn, hoặc xoay ngang.", h3="Hãy tử tế trên đường đi: chia sẻ, ôm ấp, giúp đỡ. Bạn mới sẽ dọn về ở cùng.", short="Trộm xúc xích với Winnie, canh gác với Snoopy, ôm ấp với Joy, bay với Jenny và chạy với Puppy. 360 màn."),
+        "es": dict(name="The Beagle Game", lead="Snoopy, Joy, Winnie, Jenny y Puppy. Cinco beagles, doce juegos, una familia.", h1="Elige un perro. Cada uno tiene su juego. En otros siete juegan los cinco juntos.", h2="En el ordenador: flechas o ratón. En el teléfono: sujétalo en vertical y usa el mando redondo, o gíralo.", h3="Sé amable por el camino: comparte, abraza, ayuda. Los nuevos amigos se mudan contigo.", short="Roba salchichas con Winnie, vigila con Snoopy, abraza con Joy, vuela con Jenny y corre con Puppy. 360 niveles."),
+        "zh": dict(name="The Beagle Game", lead="Snoopy、Joy、Winnie、Jenny 和 Puppy。五只比格犬，十二个游戏，一个家。", h1="选一只狗狗。每只都有自己的游戏，另有七个五只一起玩的游戏。", h2="电脑：方向键或鼠标。手机：竖着拿，用圆形按钮；也可以横过来玩。", h3="一路上要友善：分享、拥抱、帮助。新朋友会搬来一起住。", short="和 Winnie 偷香肠，和 Snoopy 守护家人，和 Joy 拥抱，和 Jenny 飞翔，和 Puppy 奔跑。共 360 关。"),
     }),
 }
 HOME = {
@@ -71,8 +71,8 @@ ONE = len(GAMES) == 1
 
 
 def head(title, desc, pic, path, cls, game=""):
-    own = cls == "beagle"  # has its own icon and name on the home screen
-    icon, man, short = ("beagle", "beagle.json", "Beagle Game") if own else ("icon", "manifest.json", "Cartoon Games")
+    # some games have their own icon and name on the home screen
+    icon, man, short = {"beagle": ("beagle", "beagle.json", "Beagle Game"), "flower": ("flower", "flower.json", "Seven Flowers")}.get(cls, ("icon", "manifest.json", "Cartoon Games"))
     url = f"https://pureeye.art/games/{path}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -124,7 +124,7 @@ for path, g in GAMES.items():
 <div>
 <h1 data-t="name">{E(en['name'])}</h1>
 <p class="lead" data-t="lead">{E(en['lead'])}</p>
-<div class="go"><button type="button" class="btn big" id="play" data-t="play">Play</button><a class="btn soft web" href="{dl}" data-t="dl">Download</a><a class="btn soft web" id="keep" href="#offline" data-t="okeep" hidden>{E(en['okeep'])}</a></div>
+<div class="go"><button type="button" class="btn big" id="play" data-t="play">Play</button>{'' if g['cls'] == 'flower' else f'<a class="btn soft web" href="{dl}" data-t="dl">Download</a>'}<a class="btn soft web" id="keep" href="#offline" data-t="okeep" hidden>{E(en['okeep'])}</a></div>
 <ul class="how">{li}</ul>
 </div>
 <section class="offline web" id="offline"><h2 data-t="oh">{E(en['oh'])}</h2>
@@ -186,5 +186,5 @@ shutil.copy(HERE / "games.css", OUT)
 shutil.copy(HERE / "page.js", OUT)
 (OUT / "sw.js").write_text((HERE / "sw.js").read_text().replace("VERSION", VERSION).replace("PAGES", ", ".join(f"'{p}', 'wasm/{g['wasm']}.wasm?v={VERSION}', 'img/{g['cls']}.webp'" for p, g in GAMES.items())))
 (OUT / "manifest.json").write_text(json.dumps({"name": "Cartoon Games · Pure Eye", "short_name": "Cartoon Games", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#332130", "theme_color": "#332130", "icons": [{"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=1))
-(OUT / "beagle.json").write_text(json.dumps({"id": "/games/beagle-game", "name": "The Beagle Game", "short_name": "Beagle Game", "start_url": "./beagle-game", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#332130", "theme_color": "#332130", "icons": [{"src": "img/beagle-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/beagle-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "img/beagle-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=1))
+(OUT / "beagle.json").write_text(json.dumps({"id": "/games/beagle-game", "name": "The Beagle Game", "short_name": "Beagle Game", "start_url": "./beagle-game", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#332130", "theme_color": "#332130", "icons": [{"src": "img/beagle-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/beagle-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "img/beagle-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=1))
 print("pages written to", OUT)

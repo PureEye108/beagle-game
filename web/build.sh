@@ -11,6 +11,7 @@ for g in BeagleGame; do cp "target/wasm32-unknown-unknown/release/$g.wasm" "$OUT
 GL=$(ls ~/.cargo/registry/src/*/miniquad-0.4.11/js/gl.js | head -1)
 SND=$(ls ~/.cargo/registry/src/*/quad-snd-0.2.8/js/audio.js | head -1)
 # (a missing extra of the graphics card is only noted: a message box would stop the game for nothing, it draws in 2D)
-cat "$GL" "$SND" web/bridge.js | sed 's/alert("Cant initialize/console.warn("Cant initialize/' > "$OUT/play.js"
+cat "$GL" "$SND" web/bridge.js | sed 's/alert("Cant initialize/console.warn("Cant initialize/; s/gl = canvas.getContext("webgl2");/& if (gl === null) return init_webgl(1);/' > "$OUT/play.js"
 cp web/img/* "$OUT/img/"
+# The Valley of Seven Flowers has its own project (Seven Flowers\source): put its SevenFlowers.wasm into $OUT/wasm/
 GAMES=beagle-game python3 web/make_pages.py "$OUT"

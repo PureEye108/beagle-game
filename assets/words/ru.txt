@@ -367,3 +367,5 @@ The Blue Danube (Strauss)	На прекрасном голубом Дунае (�
 The Entertainer (Joplin)	Артист эстрады (Джоплин)
 Can-can (Offenbach)	Канкан (Оффенбах)
 Language	Язык
+Slide	Скользи
+Jump	Прыгай

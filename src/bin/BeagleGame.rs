@@ -83,7 +83,62 @@ fn total(k: &K, g: usize) -> i32 {
     (0..LEVELS).map(|n| k.num(&key(g, n))).sum()
 }
 fn tip(k: &K, s: &str) {
-    k.strip(s, W / 2., H - 27., 25., 1190., true);
+    if !k.up {
+        return k.strip(s, W / 2., H - 27., 25., 1190., true);
+    }
+    match k.window() {
+        Some((_, b)) => k.strip(s, k.w / 2., b + 32., 24., 0., false),
+        None => k.strip(s, k.w / 2., k.h - 100., 24., 0., true),
+    }
+}
+/// Upright phones: the page around the window with the game world.
+fn desk(k: &K) {
+    if !k.up {
+        return;
+    }
+    vgrad(0., 0., k.w, k.h, rgb(0x4b3f63), rgb(0x6d5a86));
+    for i in 0..26 {
+        let q = vec2(h01(i * 3 + 1) * k.w, (i as f32 + h01(i * 5)) * k.h / 26.);
+        let c = al(WHITE, 0.05);
+        ell(q.x, q.y, 13., 11., 0., c);
+        for (x, y) in [(-15., -11.), (-5., -19.), (6., -19.), (16., -11.)] {
+            ell(q.x + x, q.y + y, 5., 6.5, 0., c);
+        }
+    }
+}
+/// The place above the window for hearts and numbers.
+const HEAD: f32 = 124.;
+/// Upright phones: a window on the world that follows `at`. `r` is the part of the world that exists,
+/// `below` the space needed under the window, `z` the smallest and biggest zoom.
+fn look_at(k: &mut K, at: Vec2, r: Rect, below: f32, z: (f32, f32)) {
+    if k.up {
+        desk(k);
+        let room = k.h - HEAD - below;
+        let z = (room / r.h).clamp(z.0, z.1);
+        let c = k.follow(at);
+        k.view(HEAD, (r.h * z).min(room), z, c, r);
+    }
+}
+const ALL: Rect = Rect { x: 0., y: 0., w: W, h: H };
+/// A picture that fills the whole page, also an upright one.
+fn wallpaper(k: &mut K, x: f32, f: impl Fn(&K)) {
+    let h = k.h;
+    k.view(0., h, h / H, vec2(x, H / 2.), ALL);
+    f(k);
+    k.ui();
+}
+/// Upright phones: the thumb pad below the window (and below the hint).
+fn pad(k: &mut K) {
+    if let Some((_, b)) = k.window() {
+        let h = k.h;
+        k.pad(b + 92., h - 14.);
+    }
+}
+/// A sign with a face at the edge of the window.
+fn sign(k: &K, p: Vec2, c: u32, f: impl Fn(Vec2)) {
+    if let Some(q) = k.edge(p, rgb(c)) {
+        f(q);
+    }
 }
 fn hearts(n: i32, of: i32, x: f32, y: f32) {
     for i in 0..of {
@@ -102,8 +157,11 @@ fn keys() -> Vec2 {
 /// Arrow keys, or towards the held mouse or finger.
 fn steer(k: &K, from: Vec2, stop: f32) -> Vec2 {
     let d = keys();
-    if d == Vec2::ZERO && k.held && (k.m.y > 80. || k.m.x < W - 90.) {
-        let q = k.m - from;
+    if k.stick != Vec2::ZERO {
+        return k.stick.normalize();
+    }
+    if d == Vec2::ZERO && k.held && k.inw {
+        let q = k.wm - from;
         if q.length() > stop {
             return q.normalize();
         }
@@ -227,6 +285,7 @@ impl Play for Sneak {
         if !cook.is_empty() || lv.room == 1 {
             keep.extend(&cook);
         }
+        look_at(k, s.dogs[0].p, ALL, 390., (0.9, 1.2));
         room(lv.room, lv.time, &keep, &cook, k.t);
         for (i, p) in lv.people.iter().enumerate() {
             if p.act == sneak::Act::Tv {
@@ -412,6 +471,29 @@ impl Play for Sneak {
                 k.bubble(msg, d.p.x, d.p.y - 66., 27., CREAM);
             }
         }
+        k.frame();
+        if self.done().is_none() {
+            for i in 0..s.ppl.len() {
+                let c = if s.seen > 0. && s.seen_by == i { 0xff8a5c } else { 0xffe07a };
+                sign(k, s.ppl[i].p - vec2(0., 40.), c, |q| {
+                    ell(q.x, q.y, 13., 14., 0., rgb(0xf2c199));
+                    ell(q.x, q.y - 8., 13., 7., 0., rgb(0x4a3543));
+                    for x in [-5., 5.] {
+                        ell(q.x + x, q.y + 2., 2.4, 3., 0., INK);
+                    }
+                });
+            }
+            for i in (0..s.left.len()).filter(|i| s.left[*i]) {
+                sign(k, lv.sausages[i], 0xfff7e3, |q| sausage(q, -0.3, 0.75));
+            }
+            if s.carry > 0 {
+                sign(k, lv.basket, 0x9be08a, |q| heart(q.x, q.y, 10., rgb(0xff5d6c)));
+                if !s.fed {
+                    sign(k, lv.guest, 0x9ad4ff, |q| heart(q.x, q.y, 10., WHITE));
+                }
+            }
+        }
+        pad(k);
         let t = match s.n {
             0 if s.time < 8. => k.tr("Arrow keys, or hold mouse or finger, to walk. Bring the sausages to the basket!", "Phím mũi tên, hoặc giữ chuột hay ngón tay để đi. Mang xúc xích về ổ!"),
             0 => k.tr("\"Hmm…?\" means STOP, or hide under a table!", "Nghe \"Hửm…?\" thì ĐỨNG YÊN, hoặc trốn dưới gầm bàn!"),
@@ -500,6 +582,7 @@ impl Play for Guard {
         let smooth = self.s.smooth(&self.old, (self.acc / DT).clamp(0., 1.));
         let s = &smooth;
         let time = [1, 0, 2][s.n / 4 % 3];
+        look_at(k, s.p, ALL, 390., (0.9, 1.2));
         garden(time, 150., k.t);
         for (i, x) in [60., 260., 1010., 1210.].iter().enumerate() {
             tree(*x, 178. + (i % 2) as f32 * 10., 0.95, i as i32);
@@ -634,6 +717,25 @@ impl Play for Guard {
             }
             k.otext(k.tr("WOOF!", "GÂU!"), s.p.x, s.p.y - 96., 40., rgb(0xffd23f));
         }
+        k.frame();
+        if self.done().is_none() {
+            for q in &s.vis {
+                use guard::*;
+                if q.hp == -9 || q.st == St::Flee || q.st == St::Home {
+                    continue;
+                }
+                match q.kind {
+                    Kind::Friend(_) => sign(k, q.p, 0x9ad4ff, |a| heart(a.x, a.y, 10., WHITE)),
+                    Kind::Puppy => sign(k, q.p, 0xffe08a, |a| heart(a.x, a.y, 10., rgb(0xff5d6c))),
+                    _ => sign(k, q.p, 0xff8a5c, |a| k.ctext("!", a.x, a.y, 34., INK)),
+                }
+            }
+            sign(k, guard::MID, 0xfff3e0, |a| {
+                ell(a.x, a.y, 15., 11., 0., rgb(0xf26d6d));
+                ell(a.x, a.y, 10., 7., 0., rgb(0xfff3e0));
+            });
+        }
+        pad(k);
         let t = match s.n {
             0 if s.time < 9. => k.tr("Run into the crows to bark them away!", "Chạy tới lũ quạ để sủa đuổi chúng!"),
             0 => k.tr("Somebody lonely? Go close, then lead them slowly to the blanket.", "Có bạn lẻ loi? Lại gần rồi dẫn bạn từ từ về tấm chăn."),
@@ -669,10 +771,19 @@ struct Quilt {
 }
 impl Quilt {
     fn cell(&self) -> f32 {
+        let (w, h, up) = dim();
+        if up {
+            // the board stands on its short side
+            return ((w - 60.) / self.s.h as f32).min((h - 310.) / self.s.w as f32).min(170.);
+        }
         (1080. / self.s.w as f32).min(528. / self.s.h as f32).min(142.)
     }
     fn at(&self, p: (i32, i32)) -> Vec2 {
         let c = self.cell();
+        let (w, h, up) = dim();
+        if up {
+            return vec2(w / 2. + (p.1 as f32 - (self.s.h - 1) as f32 / 2.) * c, 110. + (h - 310.) / 2. + (p.0 as f32 - (self.s.w - 1) as f32 / 2.) * c);
+        }
         vec2(W / 2. + (p.0 as f32 - (self.s.w - 1) as f32 / 2.) * c, 382. + (p.1 as f32 - (self.s.h - 1) as f32 / 2.) * c)
     }
     fn go(&mut self, k: &mut K, to: (i32, i32)) {
@@ -718,7 +829,7 @@ impl Play for Quilt {
             let me = *self.s.path.last().unwrap();
             for (ks, d) in [([KeyCode::Left, KeyCode::A], (-1, 0)), ([KeyCode::Right, KeyCode::D], (1, 0)), ([KeyCode::Up, KeyCode::W], (0, -1)), ([KeyCode::Down, KeyCode::S], (0, 1))] {
                 if ks.iter().any(|q| is_key_pressed(*q)) {
-                    self.go(k, (me.0 + d.0, me.1 + d.1));
+                    self.go(k, if k.up { (me.0 + d.1, me.1 + d.0) } else { (me.0 + d.0, me.1 + d.1) });
                 }
             }
             if is_key_pressed(KeyCode::Z) || is_key_pressed(KeyCode::Backspace) {
@@ -729,7 +840,7 @@ impl Play for Quilt {
                 let c = self.cell();
                 let o = self.at((0, 0)) - vec2(c, c) / 2.;
                 let q = ((k.m - o) / c).floor();
-                let q = (q.x as i32, q.y as i32);
+                let q = if k.up { (q.y as i32, q.x as i32) } else { (q.x as i32, q.y as i32) };
                 if q != self.last {
                     self.last = q;
                     let me = *self.s.path.last().unwrap();
@@ -765,14 +876,15 @@ impl Play for Quilt {
     fn draw(&mut self, k: &mut K) {
         // a cold evening room
         let warm = self.s.path.len() as f32 / self.s.cells as f32;
-        vgrad(0., 0., W, H, mix(rgb(0x6d8fc4), rgb(0xf3b27a), warm), mix(rgb(0x9db8dc), rgb(0xffe0b0), warm));
+        vgrad(0., 0., k.w, k.h, mix(rgb(0x6d8fc4), rgb(0xf3b27a), warm), mix(rgb(0x9db8dc), rgb(0xffe0b0), warm));
         for i in 0..60 {
             let f = (h01(i) + k.t * 0.03 * (1. + h01(i + 9))).fract();
-            ell(h01(i + 70) * W + (k.t + i as f32).sin() * 12., f * H, 3.5, 3.5, 0., al(WHITE, 0.55 * (1. - warm)));
+            ell(h01(i + 70) * k.w + (k.t + i as f32).sin() * 12., f * k.h, 3.5, 3.5, 0., al(WHITE, 0.55 * (1. - warm)));
         }
         let c = self.cell();
         let a = self.at((0, 0)) - vec2(c, c) / 2.;
-        obox(a.x - 14., a.y - 14., self.s.w as f32 * c + 28., self.s.h as f32 * c + 28., 24., rgb(0xa9805e));
+        let (bw, bh) = if k.up { (self.s.h, self.s.w) } else { (self.s.w, self.s.h) };
+        obox(a.x - 14., a.y - 14., bw as f32 * c + 28., bh as f32 * c + 28., 24., rgb(0xa9805e));
         let pal = [0xff9fb2, 0xffcf7a, 0x9fdcc2, 0xb9b2f0, 0xffb58a, 0x9fd0f5];
         for y in 0..self.s.h {
             for x in 0..self.s.w {
@@ -860,11 +972,11 @@ impl Play for Quilt {
         }
         if !self.s.won() {
             let l = k.tr("Back", "Lùi lại");
-            if k.button(98., H - 44., 150., 48., l, CREAM) {
+            if k.button(98., k.h - 44., 150., 48., l, CREAM) {
                 self.s.back();
             }
             let l = k.tr("Hint", "Gợi ý");
-            if k.button(W - 98., H - 44., 150., 48., l, rgb(0xfff0a8)) {
+            if k.button(k.w - 98., k.h - 44., 150., 48., l, rgb(0xfff0a8)) {
                 let (_, sol, _) = self.s.solve(1, 3_000_000);
                 self.s.hints += 1;
                 match sol.get(self.s.path.len()) {
@@ -907,8 +1019,11 @@ impl Play for Fly {
         if is_key_down(KeyCode::Space) {
             d.y = -1.;
         }
-        if d == Vec2::ZERO && k.held && (k.m.y > 80. || k.m.x < W - 90.) {
-            let q = k.m - (self.s.p - vec2(0., 24.));
+        if k.stick != Vec2::ZERO {
+            d = vec2(k.stick.x * 1.6, if k.stick.y < -0.25 { -1. } else if k.stick.y > 0.6 { 1. } else { 0. });
+            d.x = d.x.clamp(-1., 1.);
+        } else if d == Vec2::ZERO && k.held && k.inw {
+            let q = k.wm - (self.s.p - vec2(0., 24.));
             d.x = (q.x / 60.).clamp(-1., 1.);
             // fly when the finger is above her, hover when it is beside her
             d.y = if q.y < -14. || (q.y < 26. && self.s.v.y > 20.) { -1. } else if q.y > 70. { 1. } else { 0. };
@@ -947,6 +1062,7 @@ impl Play for Fly {
         let lv = s.lv.clone();
         let par = seeds::FLY_PAR[s.n] as f32;
         let f = (s.time / par).min(1.);
+        look_at(k, s.p, ALL, 390., (0.9, 1.2));
         garden(if s.time > par { 3 } else { 1 }, 560., k.t);
         // the sun goes down slowly
         let sun = vec2(150. + f * 980., 110. + (f * 2. - 1.).powi(2) * 330. * if f > 0.5 { 1.2 } else { 0.2 });
@@ -1079,6 +1195,20 @@ impl Play for Fly {
         if s.tired {
             k.bubble(k.tr("Phew… my tail is tired", "Phù… mỏi đuôi quá"), s.p.x, s.p.y - 96., 24., CREAM);
         }
+        k.frame();
+        if self.done().is_none() {
+            for (i, c) in lv.chicks.iter().enumerate() {
+                if s.st[i] == 0 {
+                    sign(k, *c, 0xfff7e3, |q| chick(q + vec2(0., 11.), 0.8, false, k.t));
+                }
+            }
+            if s.load() > 0 {
+                for n in &lv.nests {
+                    sign(k, *n - vec2(0., 10.), 0x9be08a, |q| heart(q.x, q.y, 10., rgb(0xff5d6c)));
+                }
+            }
+        }
+        pad(k);
         let t = match s.n {
             0 if s.time < 9. => k.tr("Hold Up (or Space, or a finger above Jenny) and her tail spins: she flies!", "Giữ phím Lên (hay Space, hay ngón tay phía trên Jenny): đuôi quay tít và bay!"),
             0 => k.tr("Pick up the fallen baby birds and bring them to the nest.", "Đón chim non bị rơi và đưa các bé về tổ."),
@@ -1128,9 +1258,11 @@ impl Play for Run {
             return;
         }
         let any = |v: &[KeyCode]| v.iter().any(|q| is_key_down(*q));
-        let ok = k.held && (k.m.y > 80. || k.m.x < W - 90.);
-        let j = any(&[KeyCode::Space, KeyCode::Up, KeyCode::W]) || (ok && k.m.x > W * 0.4);
-        let d = any(&[KeyCode::Down, KeyCode::S]) || (ok && k.m.x <= W * 0.4);
+        let ok = k.held && (k.m.y > 80. || k.m.x < k.w - 90.);
+        // upright: any finger on the left or the right half
+        let half = |right: bool| if k.up { k.pts.iter().any(|p| p.y > 120. && (p.x > k.w / 2.) == right) } else { ok && (k.m.x > W * 0.4) == right };
+        let j = any(&[KeyCode::Space, KeyCode::Up, KeyCode::W]) || half(true);
+        let d = any(&[KeyCode::Down, KeyCode::S]) || half(false);
         self.acc += k.dt;
         while self.acc >= DT {
             self.acc -= DT;
@@ -1168,6 +1300,7 @@ impl Play for Run {
             let first = (x0 * f / gap).floor() as i32;
             (0..(W / gap) as i32 + 3).map(move |i| (i as f32 * gap - off - gap * 0.5, first + i)).collect::<Vec<_>>()
         };
+        look_at(k, vec2(RX + (self.end * 420.).min(300.) + 290., 400.), Rect::new(0., 90., W, 630.), 330., (0.8, 0.85));
         let (a, b) = sky(time);
         vgrad(0., 0., W, 512., a, b);
         match place {
@@ -1397,6 +1530,24 @@ impl Play for Run {
         if e > 1.6 {
             k.bubble(if s.ate >= s.need { k.tr("For you!", "Cho bạn này!") } else { k.tr("I only have a little…", "Tớ chỉ còn một ít…") }, px, RY - 84., 30., CREAM);
         }
+        k.frame();
+        if let (Some((_, y)), false) = (k.window(), s.over) {
+            // two big buttons for the thumbs
+            let y = y + 92.;
+            let h = (k.h - 16. - y).min(400.);
+            for (x, right) in [(k.w * 0.25, false), (k.w * 0.75, true)] {
+                let on = k.pts.iter().any(|p| p.y > 120. && (p.x > k.w / 2.) == right);
+                let c = if right { rgb(0xffd23f) } else { rgb(0x9ad4ff) };
+                let dy = if on { 8. } else { 0. };
+                obox(x - 164., y + 10., 328., h - 10., 40., dark(c, 0.35));
+                obox(x - 164., y + dy, 328., h - 14., 40., if on { mix(c, WHITE, 0.3) } else { c });
+                let m = vec2(x, y + dy + h * 0.38);
+                let g = if right { -1. } else { 1. };
+                fill(&[m + vec2(-46., -26. * g), m + vec2(46., -26. * g), m + vec2(0., 34. * g)], INK);
+                let t = if right { k.tr("Jump", "Nhảy") } else { k.tr("Slide", "Trượt") };
+                k.ctext(t, x, y + dy + h * 0.72, k.fit(t, 40., 280.), INK);
+            }
+        }
         let t = match s.n {
             0 if s.time < 8. => k.tr("Jump: Space, Up, or tap the right side. Hold for a higher jump.", "Nhảy: Space, phím Lên, hoặc chạm bên phải. Giữ lâu nhảy cao hơn."),
             0 => k.tr("Collect biscuits. Somebody hungry waits at the end.", "Nhặt bánh nhé. Cuối đường có bạn đang đói."),
@@ -1435,6 +1586,15 @@ fn start(g: usize, n: usize) -> Box<dyn Play> {
 
 /// Home: the whole family in the living room. A dog opens its game.
 fn hub(k: &mut K) -> Option<i32> {
+    let up = k.up;
+    // upright: the living room on top, the games below it in two columns
+    let top = if up { k.h - 160. - ((k.h * 0.67 - 160.) / 3.).max(246.) * 3. } else { H };
+    if up {
+        desk(k);
+        let low = 440. - (420. - top).clamp(0., 64.);
+        k.view(0., top, 0.92, vec2(640., low - top / 1.84), Rect::new(0., -400., W, 1200.));
+        draw_rectangle(0., -400., W, 410., rgb(0xf3d9a4));
+    }
     room(0, 1, &[255., 400., 640., 880., 1025.], &[], k.t);
     let sum: i32 = (0..GAMES).map(|g| total(k, g)).sum();
     // the man and the woman on the sofa
@@ -1448,22 +1608,27 @@ fn hub(k: &mut K) -> Option<i32> {
     // friends who moved in
     for (i, need) in MOVE_IN.iter().enumerate() {
         let p = [vec2(230., 372.), vec2(1020., 330.), vec2(360., 316.), vec2(900., 312.), vec2(1090., 376.)][i];
+        let p = if up { [vec2(330., 392.), vec2(975., 330.), vec2(405., 316.), vec2(870., 312.), vec2(930., 396.)][i] } else { p };
         if sum >= *need || k.test.is_some() {
             friend(p, 1., if p.x < 640. { 1. } else { -1. }, i as u8, 0., true, k.t + i as f32);
         }
     }
-    k.title(k.tr("THE BEAGLE GAME", "GIA ĐÌNH BEAGLE"), W / 2., 78., 84., &[rgb(0xffd23f), rgb(0xff8a5c), rgb(0xff9ad5)]);
+    k.frame();
+    let t = k.tr("THE BEAGLE GAME", "GIA ĐÌNH BEAGLE");
+    let z = if up { k.fit(t, 84., k.w - 60.) } else { 84. };
+    k.title(t, k.w / 2., if up && top < 420. { 64. } else if up { 92. } else { 78. }, z, &[rgb(0xffd23f), rgb(0xff8a5c), rgb(0xff9ad5)]);
     let mut out = None;
     for g in 0..5 {
-        let x = 148. + g as f32 * 246.;
-        let y = 542.;
+        let row = (k.h - top - 160.) / 3.;
+        let (x, y) = if up { (k.w / 2. + ((g % 2) as f32 - 0.5) * 350., top + 26. + row * (g / 2) as f32 + row / 2. + 18.) } else { (148. + g as f32 * 246., 542.) };
         let id = WHO[g];
-        let hot = (k.m.x - x).abs() < 112. && k.m.y > 392. && k.m.y < 640. && !k.busy();
+        let hot = if up { (k.m.x - x).abs() < 166. && (k.m.y - y + 18.).abs() < row / 2. - 6. } else { (k.m.x - x).abs() < 112. && k.m.y > 392. && k.m.y < 640. } && !k.busy();
         let pop = ease_back((k.ui_t * 2.2 - g as f32 * 0.1).clamp(0.01, 1.));
         let gr = if hot { 4. } else { 0. };
         let c = rgb(COLS[g]);
-        obox(x - 110. - gr, 402. + 7., 220. + gr * 2., 232., 26., dark(c, 0.35));
-        obox(x - 110. - gr, 402. - gr, 220. + gr * 2., 230. + gr, 26., if hot { mix(c, WHITE, 0.2) } else { c });
+        let (cw, ct, ch) = if up { (332., y - 18. - row / 2. + 8., row - 20.) } else { (220., 402., 230.) };
+        obox(x - cw / 2. - gr, ct + 7., cw + gr * 2., ch + 2., 26., dark(c, 0.35));
+        obox(x - cw / 2. - gr, ct - gr, cw + gr * 2., ch + gr, 26., if hot { mix(c, WHITE, 0.2) } else { c });
         ell(x, y - 14., 84., 17., 0., mix(c, WHITE, 0.5));
         let mut l = Look::new(k.t);
         l.happy = hot;
@@ -1476,48 +1641,95 @@ fn hub(k: &mut K) -> Option<i32> {
         } else if id == JOY {
             heart(x + 76., y - 80. + (k.t * 3.).sin() * 4., 11., rgb(0xff5d6c));
         }
-        k.ctext(NAMES[id], x, 568., 36., INK);
+        k.ctext(NAMES[id], x, y + 26., 36., INK);
         let t = k.tr(GAME[g].0, GAME[g].1);
-        k.ctext(t, x, 598., k.fit(t, 22., 200.), rgb(0x5a4452));
-        star(x - 34., 620., 9., 0., true);
-        k.text(&format!("{} / 90", total(k, g)), x - 18., 621., 20., INK);
+        k.ctext(t, x, y + 56., k.fit(t, if up { 26. } else { 22. }, cw - 20.), rgb(0x5a4452));
+        star(x - 34., y + 78., 9., 0., true);
+        k.text(&format!("{} / 90", total(k, g)), x - 18., y + 79., 20., INK);
         if hot && k.click {
             k.click = false;
             k.play("bark");
             out = Some(10 + g as i32);
         }
     }
+    if up {
+        // the sixth card: all five together
+        let row = (k.h - top - 160.) / 3.;
+        let (x, y) = (k.w / 2. + 175., top + 26. + row * 2.5);
+        let hot = (k.m.x - x).abs() < 166. && (k.m.y - y).abs() < row / 2. - 6. && !k.busy();
+        let c = rgb(0xffd23f);
+        let gr = if hot { 4. } else { 0. };
+        obox(x - 166. - gr, y - row / 2. + 15., 332. + gr * 2., row - 18., 26., dark(c, 0.35));
+        obox(x - 166. - gr, y - row / 2. + 8. - gr, 332. + gr * 2., row - 20. + gr, 26., if hot { mix(c, WHITE, 0.3) } else { c });
+        ell(x, y + 12., 140., 16., 0., mix(c, WHITE, 0.5));
+        together::pack(vec2(x, y + 14.), 0.72, k.t);
+        let t = k.tr("All five together: 7 games", "Cả năm cùng chơi: 7 trò");
+        let l = wrap(k, t, 27., 300.);
+        for (i, t) in l.iter().enumerate() {
+            k.ctext(t.trim_end(), x, y + 62. + (i as f32 - (l.len() as f32 - 1.) / 2.) * 31., k.fit(t, 27., 310.), INK);
+        }
+        if hot && k.click {
+            k.click = false;
+            k.play("bark");
+            out = Some(2);
+        }
+    }
     let l = k.tr("All five together: 7 games", "Cả năm cùng chơi: 7 trò");
-    if k.button(W / 2., 366., 420., 54., l, rgb(0xffd23f)) {
+    if !up && k.button(W / 2., 366., 420., 54., l, rgb(0xffd23f)) {
         out = Some(2);
     }
     let l = k.tr("Our family", "Gia đình mình");
-    if k.button(W / 2. + 50., H - 34., 230., 48., l, rgb(0xff9ad5)) {
+    if if up { k.button(k.w - 186., k.h - 104., 326., 52., l, rgb(0xff9ad5)) } else { k.button(W / 2. + 50., H - 34., 230., 48., l, rgb(0xff9ad5)) } {
         out = Some(1);
     }
     let l = if WEB { k.tr("More games", "Trò khác") } else { k.tr("Quit", "Thoát") };
-    if k.button(98., H - 34., 150., 48., l, CREAM) {
+    if k.button(98., k.h - if up { 44. } else { 34. }, 150., 48., l, CREAM) {
         k.leave();
     }
-    obox(196., H - 58., 250., 48., 18., CREAM);
-    heart(222., H - 34., 12., rgb(0xff5d6c));
+    let (sx, sy, sw) = if up { (23., k.h - 104., 326.) } else { (196., H - 34., 250.) };
+    obox(sx, sy - 24., sw, 48., 18., CREAM);
+    heart(sx + 26., sy, 12., rgb(0xff5d6c));
     let next = MOVE_IN.iter().find(|m| **m > sum);
     let t = match next {
         Some(m) => format!("{sum} / {m}  {}", k.tr("new friend", "bạn mới")),
         None => format!("{sum} / 1080"),
     };
-    k.text(&t, 244., H - 34., k.fit(&t, 23., 190.), INK);
+    k.text(&t, sx + 48., sy, k.fit(&t, 23., sw - 60.), INK);
     if k.corner() {
         out = Some(3);
     }
     out
 }
 fn family(k: &mut K) -> bool {
-    garden(1, 210., k.t);
-    k.otext(k.tr("Our family", "Gia đình mình"), W / 2., 62., 60., rgb(0xffd23f));
+    let t = k.t;
+    wallpaper(k, 640., |_| garden(1, 210., t));
+    k.otext(k.tr("Our family", "Gia đình mình"), k.w / 2., 62., 60., rgb(0xffd23f));
     for (i, id) in [SNOOPY, JOY, WINNIE, JENNY, PUPPY].iter().enumerate() {
         let x = 148. + i as f32 * 246.;
         let ((a, b), lines) = CARD[*id];
+        if k.up {
+            // one card below the other: the dog on the left, words on the right
+            let h = (k.h - 184.) / 5.;
+            let y = 104. + h * i as f32;
+            obox(20., y + 7., k.w - 40., h - 16., 26., rgb(0xc9a98a));
+            obox(20., y, k.w - 40., h - 16., 26., CREAM);
+            let m = y + (h - 16.) / 2.;
+            ell(140., m + 62., 92., 17., 0., rgb(0xe8f3d0));
+            let mut l = Look::new(k.t);
+            l.happy = *id == JOY;
+            l.fan = if *id == JENNY { 0.8 } else { 0. };
+            l.moving = *id == PUPPY;
+            l.walk = if l.moving { k.t * 165. } else { 0. };
+            dog(vec2(138., m + 62.), if *id == SNOOPY { 1.75 } else { 1.95 }, 1., *id, &l);
+            k.ctext(NAMES[*id], 460., m - 62., 46., INK);
+            let t = k.tr(a, b);
+            k.ctext(t, 460., m - 25., k.fit(t, 25., 430.), rgb(0xc2556b));
+            for (j, (a, b)) in lines.iter().enumerate() {
+                let t = k.tr(a, b);
+                k.ctext(t, 460., m + 11. + j as f32 * 30., k.fit(t, 25., 430.), rgb(0x5a4452));
+            }
+            continue;
+        }
         obox(x - 112., 130. + 7., 224., 476., 26., rgb(0xc9a98a));
         obox(x - 112., 130., 224., 476., 26., CREAM);
         ell(x, 330., 86., 18., 0., rgb(0xe8f3d0));
@@ -1538,18 +1750,24 @@ fn family(k: &mut K) -> bool {
         }
     }
     let l = k.tr("Back", "Quay lại");
-    k.button(98., H - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape)
+    k.button(98., k.h - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape)
 }
 fn list(k: &mut K, g: usize) -> Option<i32> {
-    garden([3, 1, 2, 1, 0, 1, 0, 1, 2, 2, 3, 3][g], 520., k.t);
+    let t = k.t;
+    wallpaper(k, 640., |_| garden([3, 1, 2, 1, 0, 1, 0, 1, 2, 2, 3, 3][g], 520., t));
+    let up = k.up;
+    let mid = k.w / 2.;
     let id = WHO[g.min(4)];
     let mut out = None;
-    k.otext(k.tr(GAME[g].0, GAME[g].1), W / 2., 62., 60., rgb(0xffd23f));
-    k.otext(k.tr(ABOUT[g].0, ABOUT[g].1), W / 2., 118., 28., CREAM);
+    k.otext(k.tr(GAME[g].0, GAME[g].1), mid, 62., 60., rgb(0xffd23f));
+    let t = k.tr(ABOUT[g].0, ABOUT[g].1);
+    let l = if up { wrap(k, t, 28., k.w - 60.) } else { vec![t.to_string()] };
+    for (i, t) in l.iter().enumerate() {
+        k.otext(t.trim_end(), mid, 118. + i as f32 * 36., 28., CREAM);
+    }
     for i in 0..LEVELS {
         let (cw, ch) = (100., 96.);
-        let x = W / 2. + ((i % 10) as f32 - 4.5) * 118.;
-        let y = 214. + (i / 10) as f32 * 116.;
+        let (x, y) = if up { (mid + ((i % 5) as f32 - 2.) * 130., 244. + (i / 5) as f32 * ((k.h - 520.) / 5.).min(132.)) } else { (W / 2. + ((i % 10) as f32 - 4.5) * 118., 214. + (i / 10) as f32 * 116.) };
         let st = k.num(&key(g, i));
         let open = i == 0 || k.num(&key(g, i - 1)) > 0;
         let hot = open && (k.m.x - x).abs() < cw / 2. && (k.m.y - y).abs() < ch / 2. && !k.busy();
@@ -1582,12 +1800,12 @@ fn list(k: &mut K, g: usize) -> Option<i32> {
     l.moving = id == PUPPY;
     l.walk = if l.moving { k.t * 165. } else { 0. };
     if g < ALONE {
-        dog(vec2(W / 2. - 10., 668.), 2.3, 1., id, &l);
+        dog(vec2(mid - 10., if up { k.h - 92. } else { 668. }), if up { 1.9 } else { 2.3 }, 1., id, &l);
     } else {
-        together::pack(vec2(W / 2., 664.), 1.45, k.t);
+        together::pack(vec2(mid, if up { k.h - 92. } else { 664. }), 1.45, k.t);
     }
     let l = if g < ALONE { k.tr("Home", "Về nhà") } else { k.tr("Back", "Quay lại") };
-    if k.button(98., H - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape) {
+    if k.button(98., k.h - 44., 150., 48., l, CREAM) || is_key_pressed(KeyCode::Escape) {
         out = Some(if g < ALONE { 0 } else { 2 });
     }
     if k.corner() {
@@ -1635,6 +1853,7 @@ async fn main() {
     k.add_tune(synth::wind_music()).await;
     k.add_tune(synth::run_music()).await;
     k.add_tune(vec![0.; 44100]).await; // silence: the dogs sing by themselves
+    k.tall = true; // phones held upright get their own layout
     k.languages(&TONGUES);
     for (n, h) in together::howls() {
         k.add_sound(n, synth::howl(h)).await;
@@ -1666,10 +1885,11 @@ async fn main() {
                 }
             }
             3 => {
-                garden(1, 700., k.t);
-                k.otext(k.tr("Language", "Ngôn ngữ"), W / 2., 84., 60., rgb(0xffd23f));
+                let t = k.t;
+                wallpaper(&mut k, 640., |_| garden(1, 700., t));
+                k.otext(k.tr("Language", "Ngôn ngữ"), k.w / 2., 84., 60., rgb(0xffd23f));
                 let l = k.tr("Back", "Quay lại");
-                if k.language_page() | k.button(98., H - 44., 150., 48., l, CREAM) {
+                if k.language_page() | k.button(98., k.h - 44., 150., 48., l, CREAM) {
                     k.go(back);
                 }
             }
@@ -1684,6 +1904,8 @@ async fn main() {
                     play.update(&mut k);
                 }
                 play.draw(&mut k);
+                k.ui();
+                let (cx, oy) = (k.w / 2., k.oy());
                 if done.is_none() {
                     done = play.done();
                     if let Some(st) = done {
@@ -1707,25 +1929,25 @@ async fn main() {
                         // the panel shows how many stars; each line says which one
                         let r = k.win_panel(&h, st, &[], last);
                         for (i, on) in play.stars3().iter().enumerate() {
-                            let y = 374. + i as f32 * 34.;
+                            let y = oy + 374. + i as f32 * 34.;
                             let t = k.tr(NEEDS[g][i].0, NEEDS[g][i].1);
                             let w = k.tw(t, 25.);
-                            star(W / 2. - w / 2. - 18., y - 1., 11., 0., *on);
-                            k.text(t, W / 2. - w / 2. + 4., y, 25., if *on { rgb(0x4a3543) } else { rgb(0xa08f9a) });
+                            star(cx - w / 2. - 18., y - 1., 11., 0., *on);
+                            k.text(t, cx - w / 2. + 4., y, 25., if *on { rgb(0x4a3543) } else { rgb(0xa08f9a) });
                         }
                         r
                     } else {
                         k.panel(560., 340.);
-                        k.ctext(k.tr("Never mind. Come here!", "Không sao đâu. Lại đây nào!"), W / 2., 262., 40., INK);
-                        k.ctext(k.tr("First a hug, then we try again.", "Ôm một cái, rồi mình thử lại nhé."), W / 2., 316., 27., rgb(0x6b5563));
-                        heart(W / 2., 366., 16., rgb(0xff5d6c));
+                        k.ctext(k.tr("Never mind. Come here!", "Không sao đâu. Lại đây nào!"), cx, oy + 262., 40., INK);
+                        k.ctext(k.tr("First a hug, then we try again.", "Ôm một cái, rồi mình thử lại nhé."), cx, oy + 316., 27., rgb(0x6b5563));
+                        heart(cx, oy + 366., 16., rgb(0xff5d6c));
                         let l = k.tr("Try again", "Thử lại");
                         let mut r = 0;
-                        if k.button(W / 2. + 110., 450., 190., 66., l, rgb(0x9be08a)) || is_key_pressed(KeyCode::Enter) {
+                        if k.button(cx + 110., oy + 450., 190., 66., l, rgb(0x9be08a)) || is_key_pressed(KeyCode::Enter) {
                             r = 2;
                         }
                         let l = k.tr("List", "Danh sách");
-                        if k.button(W / 2. - 110., 450., 190., 66., l, rgb(0x9ad4ff)) {
+                        if k.button(cx - 110., oy + 450., 190., 66., l, rgb(0x9ad4ff)) {
                             r = 3;
                         }
                         r

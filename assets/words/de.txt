@@ -344,3 +344,5 @@ A Little Night Music (Mozart)	Eine kleine Nachtmusik (Mozart)
 The Blue Danube (Strauss)	An der schönen blauen Donau (Strauss)
 Can-can (Offenbach)	Cancan (Offenbach)
 Language	Sprache
+Slide	Rutschen
+Jump	Springen

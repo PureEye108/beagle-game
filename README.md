@@ -12,6 +12,10 @@ Snoopy, Joy, Winnie, Jenny and Puppy live with a man and a woman. Twelve small c
 
 Each dog has a game of its own: **Winnie** steals sausages, **Snoopy** guards the family, **Joy** warms the floor and cuddles everyone, **Jenny** flies with her tail, **Puppy** runs. In seven more games all five play together: an adventure, bath day, a road trip for the Vietnamese New Year, pulling together, dinner, a stormy night, and a choir that howls 30 famous songs.
 
+On a phone hold it upright or sideways: the game changes its layout by itself.
+
+![On a phone held upright](docs/phone.webp)
+
 Languages: English, Tiếng Việt, Español, Français, Deutsch, Български, Русский, 简体中文, 日本語, 한국어. The game starts in the language of your computer; the blue button changes it. The translations were made with AI and not checked by native speakers. Corrections are welcome: `assets/words/`.
 
 ## Downloads
@@ -26,7 +30,7 @@ Languages: English, Tiếng Việt, Español, Français, Deutsch, Българс
 
 ## Tiếng Việt
 
-**Gia Đình Beagle**: mười hai trò chơi nhỏ về năm chú beagle, 360 màn, miễn phí, không quảng cáo, chơi được khi không có mạng. [Chơi ngay trên web](https://pureeye.art/games/beagle-game) hoặc [tải về máy](https://github.com/PureEye108/beagle-game/releases/latest). Trên iPhone: mở trang web bằng Safari, bấm Chia sẻ, "Thêm vào MH chính", rồi mở một lần khi có mạng.
+**Gia Đình Beagle**: mười hai trò chơi nhỏ về năm chú beagle, 360 màn, miễn phí, không quảng cáo, chơi được khi không có mạng. Trên điện thoại cầm dọc hay ngang đều chơi được. [Chơi ngay trên web](https://pureeye.art/games/beagle-game) hoặc [tải về máy](https://github.com/PureEye108/beagle-game/releases/latest). Trên iPhone: mở trang web bằng Safari, bấm Chia sẻ, "Thêm vào MH chính", rồi mở một lần khi có mạng.
 
 ## Build it yourself
 

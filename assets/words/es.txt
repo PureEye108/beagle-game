@@ -347,3 +347,5 @@ A Little Night Music (Mozart)	Pequeña serenata nocturna (Mozart)
 The Blue Danube (Strauss)	El Danubio azul (Strauss)
 Can-can (Offenbach)	Cancán (Offenbach)
 Language	Idioma
+Slide	Deslizar
+Jump	Saltar

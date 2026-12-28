@@ -345,3 +345,5 @@ A Little Night Music (Mozart)	Petite musique de nuit (Mozart)
 The Blue Danube (Strauss)	Le Beau Danube bleu (Strauss)
 Can-can (Offenbach)	Cancan (Offenbach)
 Language	Langue
+Slide	Glisser
+Jump	Sauter
