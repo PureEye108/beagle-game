@@ -371,3 +371,4 @@ Can-can (Offenbach)	캉캉 (오펜바흐)
 Language	언어
 Slide	슬라이드
 Jump	점프
+Privacy	개인정보

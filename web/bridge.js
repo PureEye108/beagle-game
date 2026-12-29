@@ -53,12 +53,44 @@
     return Promise.resolve(out);
   };
 
+  // iPhone and iPad: the small switch for silent mode also silences the sound of games. A page may say that it
+  // plays music like a music app, then it is heard (since iOS 16.4). Older ones: a quiet, empty audio element does the same.
+  var hush = null;
+  function loud() {
+    try {
+      if (navigator.audioSession) { if (navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; return; }
+    } catch (e) {}
+    if (!(/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) return;
+    if (!hush) {
+      // one second of silence: 8000 samples, 8 bit
+      var n = 8000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), w = function (p, t) { for (var i = 0; i < t.length; i++) b[p + i] = t.charCodeAt(i); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+      hush = document.createElement('audio');
+      hush.setAttribute('playsinline', ''); hush.setAttribute('x-webkit-airplay', 'deny'); hush.disableRemotePlayback = true;
+      hush.loop = true; hush.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+    }
+    if (hush.paused) { var p = hush.play(); if (p) p.catch(function () {}); }
+  }
+
+  // The Valley of Seven Flowers has very soft, low music. The small speaker of a phone cannot play that:
+  // on phones it is made louder and brighter, and a limiter keeps the loud moments round.
+  function phone() {
+    if (!document.body.classList.contains('flower') || !window.matchMedia('(pointer: coarse)').matches) return;
+    var c = audio_context, end = c.destination, g = c.createGain(), h = c.createBiquadFilter(), l = c.createDynamicsCompressor();
+    g.gain.value = 3.2;
+    h.type = 'highshelf'; h.frequency.value = 500; h.gain.value = 6;
+    l.threshold.value = -16; l.knee.value = 12; l.ratio.value = 10; l.attack.value = 0.004; l.release.value = 0.25;
+    g.connect(h); h.connect(l); l.connect(end);
+    Object.defineProperty(c, 'destination', { value: g });
+  }
+
   // sound: phones only allow it after a touch, and it should stop when the page is hidden
-  function wake() { if (typeof audio_context !== 'undefined' && audio_context && audio_context.state !== 'running' && !document.hidden) audio_context.resume(); }
+  function wake() { if (started) loud(); if (typeof audio_context !== 'undefined' && audio_context && audio_context.state !== 'running' && !document.hidden) audio_context.resume(); }
   ['touchend', 'pointerup', 'mousedown', 'keydown'].forEach(function (e) { document.addEventListener(e, wake, true); });
   document.addEventListener('visibilitychange', function () {
     if (typeof audio_context === 'undefined' || !audio_context) return;
-    if (document.hidden) audio_context.suspend(); else audio_context.resume();
+    if (document.hidden) { audio_context.suspend(); if (hush) hush.pause(); } else audio_context.resume();
   });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
@@ -67,6 +99,9 @@
     if (started) return;
     started = true;
     document.body.classList.add('playing');
+    // the sound is opened with the touch on Play itself, not only with the next touch
+    loud();
+    try { audio_init(); phone(); audio_context.resume(); } catch (e) {}
     var touch = window.matchMedia('(pointer: coarse)').matches;
     if (touch && !Page.app && document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen({ navigationUI: 'hide' })

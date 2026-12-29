@@ -371,3 +371,4 @@ Can-can (Offenbach)	康康舞（奥芬巴赫）
 Language	语言
 Slide	滑
 Jump	跳
+Privacy	隐私

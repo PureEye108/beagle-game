@@ -349,3 +349,4 @@ Can-can (Offenbach)	Cancán (Offenbach)
 Language	Idioma
 Slide	Deslizar
 Jump	Saltar
+Privacy	Privacidad

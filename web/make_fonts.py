@@ -21,8 +21,12 @@ for name, langs, own, pats in [
     ('ko', ['ko'], '한국어', ['jua-korean-400-normal.woff2']),
     ('cy', ['ru', 'bg'], 'РусскийБългарски', ['nunito-cyrillic-800-normal.woff2']),
 ]:
-    # every sign that is used, except those Baloo 2 has
+    # every sign that is used (also in the texts of the App Store version), except those Baloo 2 has
     t = set(own + ''.join(l.split('\t')[1] for g in langs for l in (R / f'words/{g}.txt').read_text().splitlines()))
+    ios = R.parent / 'ios/prepare.py'
+    if ios.exists():
+        i = ['zh', 'ja', 'ko', 'cy'].index(name)
+        t |= {c for c in ios.read_text('utf-8') if [0x4e00 <= ord(c) < 0xa000 or 0x3000 <= ord(c) < 0x3040 or ord(c) > 0xff00, 0x3000 <= ord(c) < 0xa000 or ord(c) > 0xff00, 0xac00 <= ord(c) < 0xd7a4, 0x400 <= ord(c) < 0x500][i]}
     need = {c for c in t if ord(c) not in base and c != '\n'}
     keep = [chr(c) for c in base if c < 0x250 or 0x2000 <= c < 0x2100 or 0x1e00 <= c < 0x1f00]
     cut(R / 'Baloo2.ttf', keep, '/tmp/a.ttf')

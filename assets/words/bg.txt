@@ -365,3 +365,4 @@ Can-can (Offenbach)	Канкан (Офенбах)
 Language	Език
 Slide	Плъзгай
 Jump	Скачай
+Privacy	Поверителност

@@ -371,3 +371,4 @@ Can-can (Offenbach)	カンカン（オッフェンバック）
 Language	言語
 Slide	すべる
 Jump	ジャンプ
+Privacy	プライバシー

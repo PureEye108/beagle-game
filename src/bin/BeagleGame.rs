@@ -1682,7 +1682,7 @@ fn hub(k: &mut K) -> Option<i32> {
     if if up { k.button(k.w - 186., k.h - 104., 326., 52., l, rgb(0xff9ad5)) } else { k.button(W / 2. + 50., H - 34., 230., 48., l, rgb(0xff9ad5)) } {
         out = Some(1);
     }
-    let l = if WEB { k.tr("More games", "Trò khác") } else { k.tr("Quit", "Thoát") };
+    let l = if cfg!(feature = "store") { k.tr("Privacy", "Riêng tư") } else if WEB { k.tr("More games", "Trò khác") } else { k.tr("Quit", "Thoát") };
     if k.button(98., k.h - if up { 44. } else { 34. }, 150., 48., l, CREAM) {
         k.leave();
     }

@@ -347,3 +347,4 @@ Can-can (Offenbach)	Cancan (Offenbach)
 Language	Langue
 Slide	Glisser
 Jump	Sauter
+Privacy	Vie privée

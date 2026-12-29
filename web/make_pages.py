@@ -24,8 +24,10 @@ OFFLINE = {
 }
 for _l in COMMON:
     COMMON[_l].update(OFFLINE[_l])
+FLOWER3D = "https://github.com/PureEye108/seven-flowers-3d"
 BEAGLE = "https://github.com/PureEye108/beagle-game"  # downloads of The Beagle Game are on GitHub
 GAMES = {
+    # its own project (Z:\\software\\Cartoon Games\\Seven Flowers 3D): web/make.py there writes seven-flowers-3d.html and .bin; here is only its card
     "beagle-game": dict(cls="beagle", wasm="BeagleGame", c="#ffd9a8", t={
         "en": dict(name="The Beagle Game", lead="Snoopy, Joy, Winnie, Jenny and Puppy. Five beagles, twelve games, one family.", h1="Choose a dog. Each one has its own game. In seven more, all five play together.", h2="On a computer: arrow keys or mouse. On a phone: hold it upright and use the round pad, or turn it sideways.", h3="Be kind on the way: share, cuddle, help. New friends move in with you.", short="Steal sausages with Winnie, guard with Snoopy, cuddle with Joy, fly with Jenny and run with Puppy. 360 levels."),
         "vn": dict(name="Gia Đình Beagle", lead="Snoopy, Joy, Winnie, Jenny và Puppy. Năm chú beagle, mười hai trò chơi, một gia đình.", h1="Chọn một chú cún. Mỗi chú có trò chơi riêng. Thêm bảy trò cả năm cùng chơi.", h2="Trên máy tính: phím mũi tên hoặc chuột. Trên điện thoại: cứ cầm dọc và dùng nút tròn, hoặc xoay ngang.", h3="Hãy tử tế trên đường đi: chia sẻ, ôm ấp, giúp đỡ. Bạn mới sẽ dọn về ở cùng.", short="Trộm xúc xích với Winnie, canh gác với Snoopy, ôm ấp với Joy, bay với Jenny và chạy với Puppy. 360 màn."),
@@ -59,7 +61,7 @@ HOME = {
 # Only these games are on the pages.
 LIVE = os.environ.get("GAMES", "beagle-game").split(",")
 GAMES = {k: v for k, v in GAMES.items() if k in LIVE}
-NUM = {"en": {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}, "vn": {1: "một", 2: "hai", 3: "ba", 4: "bốn", 5: "năm"}, "es": {1: "un", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco"}, "zh": {1: "一", 2: "两", 3: "三", 4: "四", 5: "五"}}
+NUM = {"en": {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}, "vn": {1: "một", 2: "hai", 3: "ba", 4: "bốn", 5: "năm", 6: "sáu"}, "es": {1: "un", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis"}, "zh": {1: "一", 2: "两", 3: "三", 4: "四", 5: "五", 6: "六"}}
 for _l, _h in HOME.items():
     _n = NUM[_l][len(GAMES)]
     for _k in ("sub", "getp"):
@@ -107,6 +109,8 @@ def words(d):
 
 OUT.mkdir(parents=True, exist_ok=True)
 for path, g in GAMES.items():
+    if g.get("own"):
+        continue
     t = g["t"]
     d = {l: {**COMMON[l], **t[l], "title": t[l]["name"] + " · Pure Eye"} for l in COMMON}
     for l in d:
@@ -157,7 +161,9 @@ def size(f):
 def row(k, *links):
     b = ""
     for n, f in links:
-        if f.startswith("Beagle"):
+        if f.startswith("Seven"):
+            b += f'<a class="btn soft" href="{FLOWER3D}/releases/latest{'' if 'Mac' in f else '/download/' + f}"><span data-t="n_flower3d">The Valley of Seven Flowers 3D</span>{n}</a>'
+        elif f.startswith("Beagle"):
             b += f'<a class="btn soft beagle-dl" href="{BEAGLE}/releases/latest/download/{f}"><span data-t="n_beagle">The Beagle Game</span>{n}</a>'
         else:
             b += f'<a class="btn soft" href="download/{f}" download><span data-t="pack">Three games</span>{n}{size(f)}</a>'
@@ -174,9 +180,9 @@ s += f"""<main>
 {cards}</div>
 <section class="get web" id="download"><h2 data-t="get">{E(en['get'])}</h2><p data-t="getp">{E(en['getp'])}</p>
 <div class="rows">
-{row('ios')}{row('andr', ('', 'Beagle-Game-Android.apk'), ('', 'Cartoon-Games-Android.apk'))}{row('win', ('', 'Beagle-Game-Windows.zip'), ('', 'Cartoon-Games-Windows.zip'))}{row('mac', ('', 'Beagle-Game-Mac.zip'))}{row('lin', (' · x64', 'Beagle-Game-Linux-x64.tar.gz'), (' · ARM64', 'Beagle-Game-Linux-arm64.tar.gz'), (' · x64', 'Cartoon-Games-Linux-x64.tar.gz'), (' · ARM64', 'Cartoon-Games-Linux-arm64.tar.gz'))}</div></section>
+{row('ios')}{row('andr', ('', 'Beagle-Game-Android.apk'), ('', 'Cartoon-Games-Android.apk'))}{row('win', ('', 'Seven-Flowers-3D-Windows.zip'), ('', 'Beagle-Game-Windows.zip'), ('', 'Cartoon-Games-Windows.zip'))}{row('mac', ('', 'Seven-Flowers-3D-Mac.zip'), ('', 'Beagle-Game-Mac.zip'))}{row('lin', (' · x64', 'Seven-Flowers-3D-Linux-x64.tar.gz'), (' · ARM64', 'Seven-Flowers-3D-Linux-arm64.tar.gz'), (' · x64', 'Beagle-Game-Linux-x64.tar.gz'), (' · ARM64', 'Beagle-Game-Linux-arm64.tar.gz'), (' · x64', 'Cartoon-Games-Linux-x64.tar.gz'), (' · ARM64', 'Cartoon-Games-Linux-arm64.tar.gz'))}</div></section>
 </main>
-<footer><span data-t="foot">{E(en['foot'])}</span><span class="web"> · GitHub: <a href="{BEAGLE}">The Beagle Game</a>, <a href="{SOURCE}">Little Wind + Snail Mail</a></span></footer>
+<footer><span data-t="foot">{E(en['foot'])}</span><span class="web"> · GitHub: <a href="{FLOWER3D}">The Valley of Seven Flowers 3D</a>, <a href="{BEAGLE}">The Beagle Game</a>, <a href="{SOURCE}">Little Wind + Snail Mail</a></span></footer>
 """
 s += words(d) + f'<script src="page.js?v={VERSION}"></script>\n</body>\n</html>\n'
 if not ONE:
@@ -184,7 +190,7 @@ if not ONE:
 
 shutil.copy(HERE / "games.css", OUT)
 shutil.copy(HERE / "page.js", OUT)
-(OUT / "sw.js").write_text((HERE / "sw.js").read_text().replace("VERSION", VERSION).replace("PAGES", ", ".join(f"'{p}', 'wasm/{g['wasm']}.wasm?v={VERSION}', 'img/{g['cls']}.webp'" for p, g in GAMES.items())))
+(OUT / "sw.js").write_text((HERE / "sw.js").read_text().replace("VERSION", VERSION).replace("PAGES", ", ".join(f"'{p}', 'wasm/{g['wasm']}.wasm?v={VERSION}', 'img/{g['cls']}.webp'" for p, g in GAMES.items() if not g.get("own"))))
 (OUT / "manifest.json").write_text(json.dumps({"name": "Cartoon Games · Pure Eye", "short_name": "Cartoon Games", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#332130", "theme_color": "#332130", "icons": [{"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=1))
 (OUT / "beagle.json").write_text(json.dumps({"id": "/games/beagle-game", "name": "The Beagle Game", "short_name": "Beagle Game", "start_url": "./beagle-game", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#332130", "theme_color": "#332130", "icons": [{"src": "img/beagle-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/beagle-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "img/beagle-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=1))
 print("pages written to", OUT)

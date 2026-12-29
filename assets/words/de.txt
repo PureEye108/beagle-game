@@ -346,3 +346,4 @@ Can-can (Offenbach)	Cancan (Offenbach)
 Language	Sprache
 Slide	Rutschen
 Jump	Springen
+Privacy	Datenschutz
