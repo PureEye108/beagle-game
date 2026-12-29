@@ -16,7 +16,7 @@ final class PlayTest: XCTestCase {
             XCUIDevice.shared.orientation = .portrait; sleep(3)
             app.terminate(); app.launch(); sleep(12)
             at(0.636, 0.936).tap(); sleep(4)                // languages
-            at(0.74, 0.29).tap(); sleep(4)
+            at(0.74, 0.388).tap(); sleep(4)                // Tiếng Việt
         } else {
             at(0.3, 0.42).tap(); sleep(4)
             XCUIDevice.shared.orientation = .landscapeLeft; sleep(5)
