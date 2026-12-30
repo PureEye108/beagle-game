@@ -1,0 +1,4 @@
+module BeagleEngine {
+    header "beagle_engine.h"
+    export *
+}

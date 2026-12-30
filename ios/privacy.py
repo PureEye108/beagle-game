@@ -19,3 +19,16 @@ def body(contact_en, contact_vi):
 <h2>Apple</h2><p>Khi bạn tải game, Apple xử lý dữ liệu của bạn theo chính sách riêng của Apple. Apple có thể cho chúng tôi xem các con số chung, ví dụ số lượt tải, và báo cáo lỗi của những người đã đồng ý chia sẻ với nhà phát triển. Các thông tin này không cho biết bạn là ai.</p>
 <h2>Thay đổi</h2><p>Nếu phiên bản sau hoạt động khác đi, trang này sẽ được sửa trước và ngày mới sẽ ghi ở đầu trang.</p>
 <h2>Câu hỏi</h2><p>{contact_vi}</p></section>"""
+def lines(lang):
+    """The same text for the app itself (see App/PrivacyController.swift)."""
+    import html, re
+    t = body('Please use the contact on the App Store page of this game ("App Support").', 'Vui lòng dùng liên hệ trên trang App Store của game này (mục "Hỗ trợ ứng dụng").')
+    t = re.search(rf'<section lang="{lang}">(.*?)</section>', t, re.S)[1]
+    out = []
+    for tag, cls, s in re.findall(r'<(h1|h2|p|li)(?: class="(\w+)")?>(.*?)</\1>', t, re.S):
+        out.append({"h1": "#", "h2": "##", "li": "-"}.get(tag) or {"big": "!", "d": "~"}.get(cls, "."))
+        out[-1] += " " + html.unescape(s)
+    return "\n".join(out) + "\n"
+if __name__ == "__main__":
+    import pathlib, sys
+    for l in ["en", "vi"]: pathlib.Path(sys.argv[1], f"Privacy-{l}.txt").write_text(lines(l), "utf-8")

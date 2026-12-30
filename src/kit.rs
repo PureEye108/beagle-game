@@ -4,9 +4,10 @@ use macroquad::audio::{load_sound_from_bytes, play_sound, set_sound_volume, stop
 use macroquad::prelude::*;
 use std::collections::{BTreeMap, HashMap};
 
-/// Small bridge to the web page (see web/play.js).
-#[cfg(target_arch = "wasm32")]
+/// Small bridge to the web page (see web/play.js), or to the iPhone app (see ios/App/Game.swift).
+#[cfg(any(target_arch = "wasm32", target_os = "ios"))]
 mod web {
+    #[cfg(target_arch = "wasm32")]
     #[no_mangle]
     pub extern "C" fn cart_crate_version() -> u32 {
         1
@@ -14,6 +15,7 @@ mod web {
     extern "C" {
         fn cart_load(p: *mut u8, max: u32) -> u32;
         fn cart_save(p: *const u8, n: u32);
+        #[cfg(target_arch = "wasm32")]
         fn cart_ask(p: *const u8, n: u32, out: *mut u8, max: u32) -> i32;
         pub fn cart_vi() -> i32;
         fn cart_locale(out: *mut u8, max: u32) -> u32;
@@ -37,6 +39,11 @@ mod web {
     pub fn save(s: &str) {
         unsafe { cart_save(s.as_ptr(), s.len() as u32) }
     }
+    #[cfg(target_os = "ios")]
+    pub fn ask(_: &str) -> Option<String> {
+        None
+    }
+    #[cfg(target_arch = "wasm32")]
     pub fn ask(s: &str) -> Option<String> {
         let mut b = vec![0u8; 256];
         let n = unsafe { cart_ask(s.as_ptr(), s.len() as u32, b.as_mut_ptr(), 256) };
@@ -49,7 +56,7 @@ mod web {
 }
 /// The language of the computer, like "de-DE".
 fn locale() -> String {
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
     return web::locale();
     #[cfg(windows)]
     {
@@ -63,7 +70,7 @@ fn locale() -> String {
         let n = unsafe { LCIDToLocaleName(GetUserDefaultUILanguage() as u32, b.as_mut_ptr(), 85, 0) };
         return String::from_utf16_lossy(&b[..(n - 1).max(0) as usize]);
     }
-    #[cfg(not(any(windows, target_arch = "wasm32")))]
+    #[cfg(not(any(windows, target_arch = "wasm32", target_os = "ios")))]
     ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).unwrap_or_default()
 }
 /// One language of a game that speaks more than English and Vietnamese.
@@ -82,7 +89,8 @@ struct Tongues {
     words: HashMap<&'static str, &'static str>,
     lang: usize,
 }
-pub const WEB: bool = cfg!(target_arch = "wasm32");
+/// The page or the app around the game keeps the progress.
+pub const WEB: bool = cfg!(any(target_arch = "wasm32", target_os = "ios"));
 
 pub const W: f32 = 1280.;
 pub const H: f32 = 720.;
@@ -403,14 +411,14 @@ impl K {
             Some(Test { scene: p.first()?.parse().ok()?, frames: p.get(1)?.parse().ok()?, out: p.get(2)?.to_string() })
         });
         let dir = std::env::var_os("APPDATA").map(std::path::PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| std::path::PathBuf::from(h).join(".local/share")));
-        let file = dir.map(|d| d.join("CartoonGames")).filter(|_| test.is_none()).and_then(|d| {
+        let file = dir.map(|d| d.join("CartoonGames")).filter(|_| test.is_none() && !WEB).and_then(|d| {
             std::fs::create_dir_all(&d).ok()?;
             Some(d.join(format!("{name}.txt")))
         });
         let mut save = BTreeMap::new();
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         let text = Some(web::load());
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
         let text = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok());
         if let Some(s) = text {
             for l in s.lines() {
@@ -432,15 +440,15 @@ impl K {
             mus = load_sound_from_bytes(&synth::wav(&music())).await.ok();
         }
         // the web page knows the visitor's language; on a PC the first start is in Vietnamese
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         let vi = unsafe { web::cart_vi() } != 0;
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
         let vi = if test.is_some() { std::env::var("CARTOON_VI").is_ok() } else { save.get("lang").map(|s| s == "vi").unwrap_or(true) };
         let sound_on = save.get("sound").map(|s| s != "0").unwrap_or(true);
         if let Some(m) = &mus {
             play_sound(m, PlaySoundParams { looped: true, volume: if sound_on { 0.42 } else { 0. } });
         }
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         unsafe {
             web::cart_ready()
         };
@@ -531,7 +539,7 @@ impl K {
             if hit {
                 self.speak(i);
                 self.set("lang", l.code);
-                #[cfg(target_arch = "wasm32")]
+                #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
                 if i < 2 {
                     unsafe { web::cart_lang(i as i32) };
                 }
@@ -549,7 +557,7 @@ impl K {
     pub fn set(&mut self, k: &str, v: impl ToString) {
         self.save.insert(k.into(), v.to_string().replace('\n', " "));
         let s: String = self.save.iter().map(|(a, b)| format!("{a}={b}\n")).collect();
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         web::save(&s);
         if let Some(f) = &self.file {
             let _ = std::fs::write(f, s);
@@ -557,7 +565,7 @@ impl K {
     }
     /// Leaves the game: closes the program, or goes back to the website.
     pub fn leave(&mut self) {
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         unsafe {
             web::cart_quit()
         };
@@ -566,9 +574,9 @@ impl K {
     /// Web only: a text box from the browser, so phones show their keyboard.
     #[allow(unused_variables)]
     pub fn ask(&self, old: &str) -> Option<String> {
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
         return web::ask(old);
-        #[cfg(not(target_arch = "wasm32"))]
+        #[cfg(not(any(target_arch = "wasm32", target_os = "ios")))]
         None
     }
     pub fn play(&self, n: &str) {
@@ -869,7 +877,7 @@ impl K {
         } else if hit {
             self.vi = !self.vi;
             self.set("lang", if self.vi { "vi" } else { "en" });
-            #[cfg(target_arch = "wasm32")]
+            #[cfg(any(target_arch = "wasm32", target_os = "ios"))]
             unsafe {
                 web::cart_lang(self.vi as i32)
             };

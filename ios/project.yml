@@ -15,7 +15,12 @@ targets:
     platform: iOS
     sources:
       - path: App
-      - { path: game, type: folder, buildPhase: resources }
+    dependencies:
+      - { framework: BeagleEngine.xcframework, embed: false }
+      - { sdk: Metal.framework }
+      - { sdk: MetalKit.framework }
+      - { sdk: AudioToolbox.framework }
+      - { sdk: AVFoundation.framework }
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: art.pureeye.beaglegame
@@ -34,7 +39,7 @@ targets:
         CFBundleLocalizations: [en, vi, es, fr, de, bg, ru, zh-Hans, ja, ko]
         LSApplicationCategoryType: public.app-category.games
         ITSAppUsesNonExemptEncryption: false
-        UIRequiredDeviceCapabilities: [arm64]
+        UIRequiredDeviceCapabilities: [arm64, metal]
         UIStatusBarHidden: true
         UILaunchScreen: { UIColorName: Launch }
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

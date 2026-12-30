@@ -11,12 +11,14 @@ env:
   GH_TOKEN: ${{ github.token }}
 jobs:
   test:
+    if: ${{ !contains(github.event.head_commit.message, '[ios]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libasound2-dev
       - run: cargo test --release --lib -- --nocapture
   windows:
+    if: ${{ !contains(github.event.head_commit.message, '[ios]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +32,7 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/')
         run: gh release upload "$GITHUB_REF_NAME" out/Beagle-Game-Windows.zip --clobber
   windows-start:
+    if: ${{ !contains(github.event.head_commit.message, '[ios]') }}
     needs: windows
     runs-on: windows-latest
     steps:
@@ -43,6 +46,7 @@ jobs:
           if ($p.HasExited) { Write-Host "ended by itself, code $($p.ExitCode) (this computer has no graphics card)" } else { Write-Host "PASS running"; Stop-Process $p }
           if ($p.HasExited -and $p.ExitCode -in -1073741515, -1073741511) { throw "a library is missing" }
   linux:
+    if: ${{ !contains(github.event.head_commit.message, '[ios]') }}
     strategy:
       matrix:
         include:
@@ -67,6 +71,7 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/')
         run: gh release upload "$GITHUB_REF_NAME" out/*.tar.gz --clobber
   mac:
+    if: ${{ !contains(github.event.head_commit.message, '[ios]') }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -100,20 +105,21 @@ jobs:
           xcodebuild -project BeagleGame.xcodeproj -scheme BeagleGame -configuration Release -destination 'generic/platform=iOS' -archivePath ../out/BeagleGame.xcarchive CODE_SIGNING_ALLOWED=NO archive | tail -30
           cd ../out && mkdir -p Payload && cp -R BeagleGame.xcarchive/Products/Applications/BeagleGame.app Payload/ && zip -qry "BeagleGame-unsigned.ipa" Payload
           plutil -p Payload/BeagleGame.app/Info.plist; ls -laR Payload/BeagleGame.app | head -40; test -s BeagleGame-unsigned.ipa && echo "PASS ipa"
-          cd .. && cp -R ios "out/Xcode project" && rm -rf "out/Xcode project/build.sh" "out/Xcode project/prepare.py" "out/Xcode project/make_page.py" "out/Xcode project/page" && cd out && zip -qry "Xcode-project.zip" "Xcode project"
+          otool -L Payload/BeagleGame.app/BeagleGame | tee libs.txt; ! grep -i webkit libs.txt && echo "PASS no web view"; nm -u Payload/BeagleGame.app/BeagleGame | grep -E "stat|mach_abs|NSUserDef|statfs|activeInput" || true; mkdir -p ../give && mv libs.txt ../give/
+          cd .. && cp -R ios "out/Xcode project" && rm -rf "out/Xcode project/build.sh" "out/Xcode project/prepare.py" "out/Xcode project/engine" "out/Xcode project/privacy.py" && cd out && zip -qry "Xcode-project.zip" "Xcode project"
           mkdir -p ../give && mv BeagleGame-unsigned.ipa Xcode-project.zip ../give/
       - name: play it in the simulator
         continue-on-error: true
         run: |
-          mkdir -p give/sim; cd ios
+          mkdir -p give/sim /tmp/play; cd ios
           for want in "iPhone 1[678].* Pro Max" "iPad Pro 13"; do
             D=$(xcrun simctl list devices available | grep -E "$want" | head -1 | grep -oE '[0-9A-F-]{36}'); N=$(echo "$want" | cut -c1-6 | tr -d ' ')
             [ -z "$D" ] && { echo "no $want"; continue; }
             xcrun simctl boot $D; xcrun simctl bootstatus $D -b > /dev/null
             xcodebuild build-for-testing -project BeagleGame.xcodeproj -scheme BeagleGame -destination "id=$D" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -3
-            ( i=100; while true; do xcrun simctl io $D screenshot --type=jpeg /tmp/s.jpg >/dev/null 2>&1 && sips -Z 900 /tmp/s.jpg --out ../give/sim/$N-$i.jpg >/dev/null; i=$((i+1)); sleep 3; done ) & L=$!
+            ( i=100; while true; do xcrun simctl io $D screenshot --type=jpeg /tmp/s.jpg >/dev/null 2>&1 && sips -Z 900 /tmp/s.jpg --out ../give/sim/$N-$i.jpg >/dev/null; i=$((i+1)); sleep 15; done ) & L=$!
             xcodebuild test-without-building -project BeagleGame.xcodeproj -scheme BeagleGame -destination "id=$D" -derivedDataPath /tmp/dd | grep -E "Test|error|failed|passed" | tail -15 | tee ../give/sim/$N-test.txt
-            kill $L; xcrun simctl spawn $D log show --last 15m --predicate 'process == "BeagleGame" AND eventMessage CONTAINS "GAME"' --style compact | grep GAME | tail -80 > ../give/sim/$N-log.txt; cat ../give/sim/$N-log.txt | cut -c1-220 | sort | uniq -c | sort -rn | head -20
+            kill $L; for f in /tmp/play/*.png; do sips -Z 1100 -s format jpeg "$f" --out ../give/sim/$(basename "$f" .png).jpg >/dev/null; done; xcrun simctl spawn $D log show --last 15m --predicate 'process == "BeagleGame" AND eventMessage CONTAINS "GAME"' --style compact | grep GAME | tail -80 > ../give/sim/$N-log.txt; cat ../give/sim/$N-log.txt | cut -c1-220 | sort | uniq -c | sort -rn | head -20
             xcrun simctl shutdown $D
           done
           echo "PASS sim done"

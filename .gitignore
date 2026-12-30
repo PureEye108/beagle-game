@@ -6,6 +6,7 @@ keys/
 __pycache__/
 android/build/
 android/res/mipmap-*/
-ios/game/
+ios/*.xcframework
 ios/*.xcodeproj
 ios/App/Info.plist
+ios/App/Privacy-*.txt
