@@ -118,9 +118,12 @@ jobs:
             [ -z "$D" ] && { echo "no $want"; continue; }
             xcrun simctl boot $D; xcrun simctl bootstatus $D -b > /dev/null
             xcodebuild build-for-testing -project BeagleGame.xcodeproj -scheme BeagleGame -destination "id=$D" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO | tail -3
+            xcrun simctl install $D /tmp/dd/Build/Products/Debug-iphonesimulator/BeagleGame.app
+            (SIMCTL_CHILD_MTL_DEBUG_LAYER=1 SIMCTL_CHILD_MTL_DEBUG_LAYER_ERROR_MODE=nslog SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --console-pty $D art.pureeye.beaglegame > ../give/sim/$N-console.txt 2>&1 & C=$!; sleep 60; xcrun simctl io $D screenshot --type=jpeg ../give/sim/$N-first.jpg; xcrun simctl terminate $D art.pureeye.beaglegame; kill $C) || true
+            sleep 5; python3 ../crash.py ../give/sim/$N-crash1.txt || true; xcrun simctl uninstall $D art.pureeye.beaglegame || true
             ( i=100; while true; do xcrun simctl io $D screenshot --type=jpeg /tmp/s.jpg >/dev/null 2>&1 && sips -Z 900 /tmp/s.jpg --out ../give/sim/$N-$i.jpg >/dev/null; i=$((i+1)); sleep 15; done ) & L=$!
             xcodebuild test-without-building -project BeagleGame.xcodeproj -scheme BeagleGame -destination "id=$D" -derivedDataPath /tmp/dd | grep -E "Test|error|failed|passed" | tail -15 | tee ../give/sim/$N-test.txt
-            kill $L; for f in /tmp/play/*.png; do sips -Z 1100 -s format jpeg "$f" --out ../give/sim/$(basename "$f" .png).jpg >/dev/null; done; xcrun simctl spawn $D log show --last 15m --predicate 'process == "BeagleGame" AND eventMessage CONTAINS "GAME"' --style compact | grep GAME | tail -80 > ../give/sim/$N-log.txt; cat ../give/sim/$N-log.txt | cut -c1-220 | sort | uniq -c | sort -rn | head -20
+            kill $L || true; sleep 5; python3 ../crash.py ../give/sim/$N-crash.txt || true; for f in $(ls /tmp/play/*.png 2>/dev/null); do sips -Z 1100 -s format jpeg "$f" --out ../give/sim/$(basename "$f" .png).jpg >/dev/null; done; xcrun simctl spawn $D log show --last 15m --predicate 'process == "BeagleGame" AND eventMessage CONTAINS "GAME"' --style compact | grep GAME | tail -80 > ../give/sim/$N-log.txt || true; cat ../give/sim/$N-log.txt | cut -c1-220 | sort | uniq -c | sort -rn | head -20
             xcrun simctl shutdown $D
           done
           echo "PASS sim done"
