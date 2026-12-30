@@ -64,6 +64,7 @@ pub struct MetalContext {
     programs: Vec<Program>,
     pipelines: Vec<ObjcId>,
     textures: Vec<Option<Texture>>,
+    deleted: Vec<usize>,
 }
 
 unsafe fn error_text(e: ObjcId) -> String {
@@ -88,12 +89,12 @@ impl MetalContext {
             let device: ObjcId = msg_send![view, device];
             assert!(!device.is_null());
             let queue: ObjcId = msg_send![device, newCommandQueue];
-            MetalContext { view, device, queue, command: None, encoder: None, size: (0, 0), index: None, arenas: Default::default(), frame: 0, buffers: vec![], programs: vec![], pipelines: vec![], textures: vec![] }
+            MetalContext { view, device, queue, command: None, encoder: None, size: (0, 0), index: None, arenas: Default::default(), frame: 0, buffers: vec![], programs: vec![], pipelines: vec![], textures: vec![], deleted: vec![] }
         }
     }
     fn tex(&self, id: TextureId) -> &Texture {
         match id.0 {
-            TextureIdInner::Managed(i) => self.textures[i].as_ref().expect("deleted texture"),
+            TextureIdInner::Managed(i) => self.textures[i].as_ref().expect("this picture was deleted in an earlier frame"),
             TextureIdInner::Raw(_) => unimplemented!(),
         }
     }
@@ -175,15 +176,10 @@ impl RenderingBackend for MetalContext {
         }
         b.raw = nil;
     }
+    /// The game may still draw with it in this frame (the letter store grows while it draws), so it goes in commit_frame.
     fn delete_texture(&mut self, texture: TextureId) {
         if let TextureIdInner::Managed(i) = texture.0 {
-            if let Some(t) = self.textures[i].take() {
-                // a frame that is still being drawn keeps its own hold of the picture
-                unsafe {
-                    msg_send_![t.texture, release];
-                    msg_send_![t.sampler, release];
-                }
-            }
+            self.deleted.push(i);
         }
     }
     fn apply_viewport(&mut self, x: i32, y: i32, w: i32, h: i32) {
@@ -457,6 +453,15 @@ impl RenderingBackend for MetalContext {
             }
             self.arenas[self.frame].work = Some(c);
             self.frame = (self.frame + 1) % FRAMES;
+        }
+        for i in std::mem::take(&mut self.deleted) {
+            if let Some(t) = self.textures[i].take() {
+                // a frame that is still on its way keeps its own hold of the picture
+                unsafe {
+                    msg_send_![t.texture, release];
+                    msg_send_![t.sampler, release];
+                }
+            }
         }
     }
 }
