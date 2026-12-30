@@ -91,7 +91,8 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/')
         run: gh release upload "$GITHUB_REF_NAME" out/Beagle-Game-Mac.zip --clobber
   ios:
-    runs-on: macos-26
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15] } }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
@@ -125,4 +126,4 @@ jobs:
           echo "PASS sim done"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots-ios, path: give, if-no-files-found: ignore }
+        with: { name: 'shots-ios-${{ matrix.os }}', path: give, if-no-files-found: ignore }
