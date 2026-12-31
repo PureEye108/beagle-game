@@ -1,5 +1,10 @@
 # The Beagle Game
 
+> [!IMPORTANT]
+> **Not distributed in Vietnam.** This game is not offered to people in Vietnam. Please do not download, play or share it there. The browser version is closed for Vietnamese addresses.
+>
+> **Không phát hành tại Việt Nam.** Trò chơi này không dành cho người chơi ở Việt Nam. Vui lòng không tải về, không chơi và không chia sẻ tại Việt Nam.
+
 Snoopy, Joy, Winnie, Jenny and Puppy live with a man and a woman. Twelve small cartoon games about five beagles, 360 levels, free, no ads, no internet needed.
 
 **[Play in the browser](https://pureeye.art/games/beagle-game)** · **[Download](https://github.com/PureEye108/beagle-game/releases/latest)**
@@ -30,7 +35,7 @@ Languages: English, Tiếng Việt, Español, Français, Deutsch, Българс
 
 ## Tiếng Việt
 
-**Gia Đình Beagle**: mười hai trò chơi nhỏ về năm chú beagle, 360 màn, miễn phí, không quảng cáo, chơi được khi không có mạng. Trên điện thoại cầm dọc hay ngang đều chơi được. [Chơi ngay trên web](https://pureeye.art/games/beagle-game) hoặc [tải về máy](https://github.com/PureEye108/beagle-game/releases/latest). Trên iPhone: mở trang web bằng Safari, bấm Chia sẻ, "Thêm vào MH chính", rồi mở một lần khi có mạng.
+**Gia Đình Beagle**: mười hai trò chơi nhỏ về năm chú beagle, 360 màn, miễn phí, không quảng cáo, chơi được khi không có mạng. Trên điện thoại cầm dọc hay ngang đều chơi được.
 
 ## Build it yourself
 
